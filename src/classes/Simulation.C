@@ -90,4 +90,6 @@ void Simulation::execute()
     GrainBoundaryVenting();
 
     InterGranularBubbleBehavior();
+
+    GasRelease();
 }
