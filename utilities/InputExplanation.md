@@ -64,10 +64,12 @@ Use `iIntraGranularBubbleBehavior=4` with `iDiffusionSolver=2`. The complete
 working configuration for stable Xe/Kr in UO2. The model fixes Carnahan–Starling
 pressure and `Vd=nd*omega(T)+nv*Omega`, with `omega(T)=2*pi*dHS(T)^3/3`.
 The default uses cylindrical radial line capture with a fast-region outer
-radius of `50b = 19.25 nm` and direct capture at `R_d + 0.21 nm`.
+radius of `50b = 19.25 nm`, finite Robin incorporation, and direct capture at
+`R_d + 0.21 nm`.
 The selected constants are `K=1.6e6 m^-1` and
-`Dv=30 Dvbulk`, with vacancy uptake at and above 1500 K when the bubble
-pressure exceeds equilibrium. The three trailing coarsening scaling factors
+`Dv=30 Dvbulk` at 1550 K. Relative thermal vacancy activity scales the
+coefficient continuously, and uptake occurs under positive bubble overpressure.
+The three trailing coarsening scaling factors
 default to one.
 
 After the four optional NUS entries (indices 25–28), two optional selectors
@@ -76,7 +78,7 @@ apply to model 4:
 | Index | Setting | `0` | `1` (CLI default for model 4) |
 | ---: | --- | --- | --- |
 | 29 | `iDislocationDensity` | Constant Barani (2020) density | Nicodemo (2026) density fit |
-| 30 | `iCoarseningLineCapture` | Barani (2020) Eq. (6) | Nicodemo (2026) cylindrical cell |
+| 30 | `iCoarseningLineCapture` | Barani (2020) Eq. (6) | Nicodemo (2026) cylindrical cell with Robin incorporation |
 
 Keep the density entry when specifying the line-capture entry. The two
 selectors are independent. `sf_coarsening_D` multiplies the selected line

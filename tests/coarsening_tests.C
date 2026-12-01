@@ -116,11 +116,19 @@ int main(int argc, char** argv)
     auto cellState              = cold;
     cellState.temperature       = 2000.;
     cellState.fissionRate       = 1e19;
-    // Independent quadrature at rho = 4e13 m^-2, a = 5b and delta = 50b.
-    close(observe(eos, cellState, stationaryCell).lineCapture / 0.0057650305822767155,
-          1.,
-          1e-12,
-          "Two-region cylindrical diffusion cell");
+    // Independent radial quadrature at rho = 4e13 m^-2, a = 5b and delta = 50b.
+    // Use the surface balance to combine it with the Robin coefficient.
+    const auto       cell = observe(eos, cellState, stationaryCell);
+    constexpr double b = .385e-9, fixedRho = 4e13;
+    const double     area     = 1 / (std::acos(-1.) * fixedRho) - 25 * b * b;
+    const double     fraction = 2 * (cell.largeRadius + .21e-9) * eos.largeNumber / fixedRho;
+    require(fraction > 0. && fraction < 1., "Robin test has partial line coverage");
+    const double robinRate       = (10 * b * fraction / area) * b * 1e12 * std::exp(-2.65 / (8.617333262145e-5 * 2000));
+    const double expectedCapture = 1 / (1 / 0.0057650305822767155 + 1 / robinRate);
+    close(
+        cell.lineCapture / expectedCapture, 1., 1e-11, "Robin incorporation in series with the two-region radial cell");
+    require(observe(initialState(), cellState, stationaryCell).lineCapture == 0.,
+            "Robin line capture requires an existing dislocation bubble");
     scaled = p;
     scaled.vacancyDiffusivityMultiplier *= 2.;
     close(vacancyDiffusivity(2080., scaled) / vacancyDiffusivity(2080., p),
@@ -222,7 +230,11 @@ int main(int argc, char** argv)
     require(rejected, "Invalid scaling rejected");
     close(gasOnlyObservation.packingFraction, .25, 1e-14, "Physical ytilde upper bound");
     require(dense.packingFraction < .25 && dense.packingFraction > 0., "Vacancies reduce ytilde");
-    require(vacancyRate(0., 1e6, 1e18, cold, p) == 0., "Vacancy threshold blocks cold uptake only");
+    auto coldOverpressure   = cold;
+    coldOverpressure.stress = gasOnlyObservation.equilibriumPressure + cold.stress - .5 * gasOnlyObservation.pressure;
+    require(vacancyRate(0., 1e6, 1e18, coldOverpressure, p) > 0., "Cold overpressure permits continuous uptake");
+    const double mobilityAtReference = 30 * 7.12e-7 * std::exp(-4.72 / (8.617333262145e-5 * 1550));
+    close(vacancyDiffusivity(1550., p) / mobilityAtReference, 1., 1e-11, "Normalized vacancy activity at 1550 K");
     double previousVacancyDiffusivity = 0.;
     for (double T : {800., 1500., 2080., 2500.})
     {
@@ -231,5 +243,5 @@ int main(int argc, char** argv)
                 "Positive vacancy mobility increases with temperature");
         previousVacancyDiffusivity = value;
     }
-    std::cout << "Coarsening EOS, conservation, density-driven nucleation, vacancy gate and refinement passed\n";
+    std::cout << "Coarsening EOS, conservation, density-driven nucleation, Robin capture and refinement passed\n";
 }

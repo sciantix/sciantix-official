@@ -7,11 +7,11 @@ diff, not only the last changes relative to the development branch.
 ## Retained model
 
 `iIntraGranularBubbleBehavior=4` uses radial line capture from a cylindrical
-cell with two diffusion regions and a fast-region outer radius of
+cell with two diffusion regions, Robin incorporation and a fast-region outer radius of
 `50b = 19.25 nm`. It combines direct capture at `R_d + 0.21 nm` with the
 original spatial coalescence law. Its defaults include
-`iDislocationDensity=1`, `iCoarseningLineCapture=1`, K=1.6e6 m^-1, D_v=30 D_v,bulk and a 1500 K
-vacancy threshold. The optional scaling factors default to one. Density
+`iDislocationDensity=1`, `iCoarseningLineCapture=1`, K=1.6e6 m^-1 and continuous
+vacancy uptake with D_v=30 D_v,bulk at 1550 K. The optional scaling factors default to one. Density
 option 0 supplies a constant 4e13 m^-2 for the same coarsening model.
 Line-capture option 0 supplies Barani's Eq. (6) within the same solver.
 Original SCIANTIX options remain available.

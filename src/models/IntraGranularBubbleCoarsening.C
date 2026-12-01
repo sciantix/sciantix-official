@@ -22,7 +22,9 @@ namespace coarsening
             const double packing = gasCoVolume(temperature) * atoms / (4 * volume);
             if (!std::isfinite(packing) || packing < 0. || packing >= 1.)
                 throw std::runtime_error("Coarsening Carnahan-Starling packing fraction outside [0,1)");
-            const double Z = (1 + packing + packing * packing - packing * packing * packing) / std::pow(1 - packing, 3);
+            const double freeFraction = 1 - packing;
+            const double Z            = (1 + packing + packing * packing - packing * packing * packing) /
+                             (freeFraction * freeFraction * freeFraction);
             return atoms * kB * temperature / volume * Z;
         }
     }  // namespace
@@ -66,7 +68,8 @@ namespace coarsening
                5.64e-25 * std::sqrt(e.fissionRate) * std::exp(-1.91e-19 / (kB * e.temperature)) + 8e-40 * e.fissionRate;
     }
     // #COARSENING
-    static double lineCaptureRate(const Environment& e, double rho, LineCaptureModel model)
+    static double
+    lineCaptureRate(const Environment& e, double rho, LineCaptureModel model, double number, double bubbleRadius)
     {
         constexpr double burgersMagnitude = .385e-9;
         constexpr double coreRadius       = 5 * burgersMagnitude;
@@ -98,13 +101,30 @@ namespace coarsening
             return std::log(hi / lo) - (hi2 - lo2) + (hi2 * hi2 - lo2 * lo2) / 4;
         };
         const double resistance = geometry(core, interface) / nearCore + geometry(interface, 1.) / bulk;
-        return 2 * pi * rho * (1 - core * core) / resistance;
+        const double transport  = 2 * pi * rho * (1 - core * core) / resistance;
+        if (number <= 0.)
+            return 0.;
+
+        constexpr double attemptFrequency    = 1e12;
+        constexpr double incorporationEnergy = 2.65 * eV;
+        constexpr double captureOffset       = .21e-9;
+        const double     velocity =
+            burgersMagnitude * attemptFrequency * std::exp(-incorporationEnergy / (kB * e.temperature));
+        // Homogenize the intercepted part of the dislocation line as reactive surface.
+        const double coverage = std::min(1., 2 * (bubbleRadius + captureOffset) * number / rho);
+        const double incorporation =
+            2 * coreRadius * coverage * velocity / (cellRadius * cellRadius - coreRadius * coreRadius);
+        return incorporation / (1 + incorporation / transport);
     }
     // #COARSENING
     double vacancyDiffusivity(double T, const Parameters& p)
     {
-        // #COARSENING: bulk vacancy law with an explicit effective prefactor.
-        return p.vacancyDiffusivityMultiplier * 7.12e-7 * std::exp(-4.72 * eV / (kB * T));
+        constexpr double referenceTemperature = 1550.;
+        constexpr double formationPerVacancy  = 5.3 * eV / 3.;
+        const double     bulk = p.vacancyDiffusivityMultiplier * 7.12e-7 * std::exp(-4.72 * eV / (kB * T));
+        // Relative vacancy activity for a dilute stoichiometric Schottky reaction.
+        const double activity = std::exp(-formationPerVacancy / kB * (1 / T - 1 / referenceTemperature));
+        return bulk * activity;
     }
     // #COARSENING
     double resolution(double R, double F)
@@ -126,8 +146,9 @@ namespace coarsening
         // #COARSENING: reciprocal of printed Barani Eq.9. The dilute limit
         // gives 4*pi*Dv*R*(p-peq)/(kT), the isolated-sphere diffusion flux.
         // Factor the numerator to avoid cancellation as x approaches one.
-        const double numerator = (1 - x) * (5 - 4 * x + x * x + std::pow(x, 3) + std::pow(x, 4) + std::pow(x, 5));
-        const double zeta      = numerator / (10 * x * (1 + std::pow(x, 3)));
+        const double x3        = x * x * x;
+        const double numerator = (1 - x) * (5 - 4 * x + x * x + x3 * (1 + x + x * x));
+        const double zeta      = numerator / (10 * x * (1 + x3));
         const double pressure = gasPressure(atoms, volume, e.temperature), peq = 1.4 / R - e.stress;
         return 2 * pi * vacancyDiffusivity(e.temperature, p) * delta / (kB * e.temperature * zeta) *
                std::max(pressure - peq, 0.);
@@ -150,7 +171,8 @@ namespace coarsening
             o.equilibriumPressure = 1.4 / o.largeRadius - e.stress;
         }
         if (o.rho > 0. && p.lineCaptureMultiplier > 0.)
-            o.lineCapture = p.lineCaptureMultiplier * lineCaptureRate(e, o.rho, p.lineCaptureModel);
+            o.lineCapture =
+                p.lineCaptureMultiplier * lineCaptureRate(e, o.rho, p.lineCaptureModel, s.largeNumber, o.largeRadius);
         return o;
     }
 }  // namespace coarsening

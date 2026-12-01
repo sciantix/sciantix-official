@@ -23,7 +23,7 @@ namespace coarsening
         dislocation_density::Model densityModel     = dislocation_density::Model::Nicodemo2026;
         LineCaptureModel           lineCaptureModel = LineCaptureModel::Nicodemo2026;
         double                     K = 1600000, lineCaptureMultiplier = 1, vacancyDiffusivityMultiplier = 30;
-        double                     vacancyActivationTemperature = 1500.;
+        double                     vacancyActivationTemperature = 0.;
         double                     relativeTolerance            = 2e-5;
     };
     struct State

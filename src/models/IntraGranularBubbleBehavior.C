@@ -20,6 +20,7 @@
 #include "IntraGranularBubbleCoarsening.h"
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 
 // #COARSENING: three implicit gas equations, vacancy uptake, density-driven births and
@@ -108,16 +109,23 @@ namespace coarsening
                     throw std::runtime_error("Coarsening porosity exceeds cell");
                 auto residual = [&](double nv)
                 { return nv - nv0 - h * vacancyRate(nv, atoms, s.largeNumber, middle, p); };
-                if (residual(nv0) < 0.)
+                const double explicitGain = -residual(nv0);
+                if (explicitGain > 0.)
                 {
-                    double lo = nv0, hi = std::min(cell, std::max(1., 2 * nv0));
+                    // Use the explicit estimate as a bracket candidate, then solve implicitly.
+                    double lo = nv0;
+                    double hi = std::min(cell, std::max(nv0 + explicitGain, std::nextafter(nv0, cell)));
+                    if (residual(hi) < 0.)
+                        hi = std::min(cell, std::max(1., 2 * hi));
                     for (unsigned j = 0; residual(hi) < 0.; ++j)
                     {
                         if (j > 100)
                             throw std::runtime_error("Cannot bracket transient vacancy root");
                         hi = std::min(cell, 2 * hi);
                     }
-                    for (unsigned j = 0; j < 65; ++j)
+                    const auto converged = [&]
+                    { return hi - lo <= 8 * std::numeric_limits<double>::epsilon() * std::max(1., hi); };
+                    for (unsigned j = 0; j < 65 && !converged(); ++j)
                     {
                         const double m = .5 * (lo + hi);
                         if (residual(m) > 0.)
@@ -125,6 +133,8 @@ namespace coarsening
                         else
                             lo = m;
                     }
+                    if (!converged())
+                        throw std::runtime_error("Vacancy bisection did not converge");
                     s.vacancies = .5 * (lo + hi) * s.largeNumber;
                 }
             }

@@ -1,8 +1,8 @@
 # Selected intragranular coarsening model - Nicodemo 2026
 
 The additional model is `iIntraGranularBubbleBehavior=4`. Its selected defaults
-are K=1.6e6 m^-1, Dv=30 Dvbulk and a 1500 K vacancy-uptake threshold.
-Gas trapping uses radial line capture and a direct capture radius of
+are K=1.6e6 m^-1 and continuous vacancy uptake with Dv=30 Dvbulk at 1550 K.
+Gas trapping uses radial line capture with finite Robin incorporation and a direct capture radius of
 R_d + 0.21 nm. The original three-dimensional coalescence applies.
 The optional scaling factors for K, line capture and vacancy mobility retain
 their input positions and default to one. Barani 2020 supplies published
@@ -79,18 +79,21 @@ Nd is never reset to K*rho after number loss.
 
 ## Gas capture and vacancy kinetics
 
-For `iCoarseningLineCapture=1` (default), the line-capture coefficient is the ratio of a uniform source to the mean
-concentration in the stationary cylindrical cell. The core is absorbing and
-the outer boundary is reflecting. The diffusion resistances of the inner
-annulus and the surrounding matrix add in series.
+For `iCoarseningLineCapture=1` (default), the stationary cylindrical cell has a
+reflecting outer boundary and a Robin condition at the core. The two radial
+transport resistances and the finite Xe incorporation resistance add in series.
 
 ```text
 L = 1/sqrt(pi*rho)
 a = 5*b = 1.925 nm
 delta = min(50*b, L), with 50*b = 19.25 nm
 G(u,v) = log(v/u) - (v^2-u^2) + (v^4-u^4)/4
-beta_line = 2*pi*rho*(1-(a/L)^2) /
-            (G(a/L,delta/L)/D_d + G(delta/L,1)/D_bulk)
+beta_rad = 2*pi*rho*(1-(a/L)^2) /
+           (G(a/L,delta/L)/D_d + G(delta/L,1)/D_bulk)
+theta = min(1, 2*(R_d + 0.21 nm)*N_d/rho)
+kappa = b*1e12 s^-1 * exp[-2.65 eV/(kB*T)]
+beta_inc = 2*a*theta*kappa/(L^2-a^2)
+beta_line = (1/beta_rad + 1/beta_inc)^-1
 beta_d = 4*pi*D_bulk*(R_d + 0.21 nm)*N_d
 ```
 
@@ -98,6 +101,9 @@ The inner annulus uses the Murphy Xe diffusivity
 `D_d=7.74e-6 exp[-1.21e-19 J/(kB*T)]`. Its application to radial transport
 up to 50b is a modeling assumption. The outer annulus uses the SCIANTIX
 bulk gas diffusivity, which also governs direct trapping.
+The intercepted line fraction `theta` sets the reactive surface. The 2.65 eV
+barrier and the `1e12 s^-1` attempt frequency describe effective
+incorporation at the bubbles.
 
 `iCoarseningLineCapture=0` uses Eq. (6) of [Barani et al. (2020)](https://doi.org/10.1016/j.jnucmat.2020.152195),
 `beta_line = 2*pi*rho*D_d/(log(L/a) - 3/5)`, with `D_d` from Table 1.
@@ -106,21 +112,21 @@ The optional `sf_coarsening_D` multiplies the selected line-capture coefficient 
 The gas balance adds both trapping paths whenever dislocation bubbles are
 present, throughout the irradiation and ramp.
 
-Vacancy diffusivity uses the bulk law with an explicit effective prefactor:
+The effective vacancy transport coefficient includes relative thermal activity:
 
 ```
 Dv_bulk = 7.12e-7 exp[-4.72 eV/(kB*T)]
-Dv = 30 * Dv_bulk
+Dv = 30 * Dv_bulk * exp[-(5.3 eV/3)/kB * (1/T - 1/(1550 K))]
 ```
 
-The factor30 preserves the preceding calibrated kinetics with less than0.5%
-change in the38 final swelling predictions. It is a kinetic calibration,
-not an independently measured material prefactor. No pipe mixing exponent
-is retained. Uptake is
-enabled only for **T>=1500 K** and positive CS overpressure. No temperature
-threshold acts on gas capture or gas re-solution. The gate crossing is split
-at its exact time within an interpolated history interval. There is no
-vacancy-emission law and no per-call radius-growth cap.
+The activity law uses dilute stoichiometric Schottky mass action. The 5.3 eV
+value is an effective estimate close to the 5.2 eV reported for separated
+charged defects by [Vathonne et al.](https://doi.org/10.1088/0953-8984/26/32/325501).
+The coefficient recovers the calibrated factor of 30 at 1550 K. Uptake is
+continuous in temperature and driven by positive Carnahan–Starling overpressure.
+The implicit update uses bisection in a sign-changing bracket with a width-based
+stopping criterion. The bulk nanobubbles use the native Turnbull law for both
+atomic re-solution and number loss.
 
 The vacancy rate is `2*pi*Dv*delta*(P-Peq)/(kB*T*zeta)` for positive overpressure,
 with x=R/delta and the corrected geometry

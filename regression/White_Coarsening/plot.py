@@ -429,18 +429,22 @@ def plot_all(results, observations):
         "The merit figures compare Nicodemo 2026, SCIANTIX single-size and the published Barani 2020 predictions against White measurements for 38 ramp histories. "
         "Barani 2020 supplies radius, density and intragranular swelling endpoints. The table does not supply intergranular swelling or gas inventories.",
         "",
-        "The regression template sets `iCoarseningLineCapture=1` for the Nicodemo cylindrical cell. "
+        "The regression template sets `iCoarseningLineCapture=1` for the Nicodemo cylindrical cell with Robin incorporation. "
         "The verification also exercises `0`, the Barani Eq. (6) line coefficient within the same coarsening solver.",
         "",
         "The selected Nicodemo 2026 model uses Carnahan–Starling pressure for dislocation bubbles, "
         "with the same pressure driving vacancy uptake. The volume is V=n*omega(T)+nv*Omega, "
         "where omega(T)=2*pi*dHS(T)^3/3 is the additive hard-sphere gas co-volume; "
         "K=1.6e+06 m^-1 is constant, with nu_d=K*positive full density generation during irradiation, excluding cooling rebound. "
-        "Fresh Nd starts at zero. A stationary cylindrical cell supplies the line capture, with near-core and bulk "
-        "resistances in series. Direct trapping uses the bulk diffusivity and the capture radius R_d + 0.21 nm. "
+        "Fresh Nd starts at zero. A stationary cylindrical cell supplies the line capture, with near-core, bulk "
+        "and Robin incorporation resistances in series. The incorporation barrier is 2.65 eV and the reactive surface "
+        "is proportional to the fraction of line intercepted by bubbles. Direct trapping uses the bulk diffusivity "
+        "and the capture radius R_d + 0.21 nm. "
         "Both paths remain active throughout the history. The model retains three-dimensional coalescence. "
         "Atomic re-solution has no phi; effective number disappearance and coalescence reduce Nd. "
-        "Vacancy uptake requires T>=1500 K and positive CS overpressure; Dv is 30 times the bulk vacancy diffusivity, with an explicitly calibrated effective prefactor. "
+        "Bulk bubbles use Turnbull for gas re-solution and number loss. "
+        "Vacancy uptake is continuous for positive CS overpressure. The effective coefficient combines bulk mobility with "
+        "relative Schottky activity and equals 30 times the bulk value at 1550 K. The implicit vacancy equation uses bisection. "
         "The density uses the frozen Veshchunov-White refit documented in context/dislocation_density. Parameters are globally selected closures, not independently measured constants. "
         "The effective hard-sphere diameter is that of Xe for the combined stable Xe/Kr inventory.",
         "The fast region extends to 50b (19.25 nm) as a model assumption. The vacancy mobility uses the calibrated effective "
@@ -534,20 +538,24 @@ def plot_all(results, observations):
         HERE / "manifest.json",
         dict(
             official_base="2344575b7d246d02205f503b541b74f914f5f6b3",
-            physical_model="Nicodemo 2026 with density-driven nucleation, cylindrical radial line capture, Carnahan–Starling and gas co-volume, and vacancy uptake above 1500 K",
+            physical_model="Nicodemo 2026 with Robin incorporation, Carnahan–Starling and continuous vacancy uptake normalized at 1550 K",
             site_closure=dict(
                 K_per_m=1600000,
                 initial="Nd=0 for fresh full histories; no automatic seed",
                 source="K*positive density generation during irradiation, excluding cooling rebound",
                 number_loss="coalescence and alpha_d*phi_d*Nd; phi only in number loss, proportional vacancy return",
                 capture=dict(
-                    line="Stationary cylindrical diffusion cell with two radial resistances in series",
+                    line="Stationary cylindrical diffusion cell with two radial resistances and Robin incorporation in series",
                     core_radius_m=1.925e-9,
                     fast_region_radius_b=50,
                     fast_region_radius_m=19.25e-9,
+                    incorporation_energy_eV=2.65,
+                    attempt_frequency_s_inv=1e12,
                     direct="4*pi*Dbulk*(Rd + 0.21 nm)*Nd",
                 ),
             ),
+            vacancy_kinetics=dict(reference_temperature_K=1550, reference_bulk_multiplier=30,
+                                  schottky_energy_eV=5.3, solver="Implicit update with bisection"),
             pressure_eos=dict(
                 name="Carnahan-Starling",
                 effective_species="Xe for combined stable Xe/Kr",
