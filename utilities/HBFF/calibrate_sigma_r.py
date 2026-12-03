@@ -5,7 +5,7 @@ MMM in input_hbs_shat.txt) run on the NFIR case for several sigma_R, against the
 @ author: E.Cappellari, POLIMI-CEA 2026
 @ date:   November 2026
 
-For every load of LOADS (pk; unit until 02/12/2026: no unit runs since the stress-free pk runs of 27/11) of
+For every load of LOADS (pk: the surrogate of the stress-free pk runs) of
 mmm_outputs/surrogate_<load>_sciantix.txt (written by mmm_surrogate.py --fit):
 1.  scan of sigma_R (SCAN), one SCIANTIX run each, in a temporary copy of the inputs of the J19 case of NFIR;
 2.  the calibrated sigma_R: the one that minimises the rms distance of the release curve from the measured one, at the
@@ -48,7 +48,7 @@ SCIANTIX = os.path.join(ROOT, "build", "sciantix.x")
 NFIR = os.path.join(ROOT, "regression", "hbs_nfir")
 J19_CASE = os.path.join(NFIR, "test_UO2HBS_frag_j19damage")  # its inputs are those of every run
 OUT_DIR = os.path.join(HERE, "mmm_outputs")
-LOADS = ("pk",)  # the surrogate_unit of 26/11/2026 is kept as it is (no unit runs since 27/11)
+LOADS = ("pk",)
 # (Pa) the pores of the NFIR state of SCIANTIX are at about 1/4 of the pressures of D5.2: sigma_R about 70 MPa
 # (02/12/2026; 150-350 MPa, the scan until then, broke no pore)
 SCAN = tuple(v * 1e6 for v in (30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 300))
@@ -56,8 +56,8 @@ TOL = 0.5e6  # (Pa) of the searches
 WORKERS = 4  # SCIANTIX runs at the same time
 SURROGATE = "input_hbs_shat.txt"  # the file option 4 reads in the folder of a case
 BLUE, ORANGE, GREEN, GREY, GRID = "#2a78d6", "#eb6834", "#2f9e6e", "#898781", "#e1e0d9"  # as pore_distribution.py
-COLOR = {"unit": BLUE, "pk": GREEN}
-MARKER = {"unit": "o", "pk": "s"}
+COLOR = {"pk": GREEN}
+MARKER = {"pk": "s"}
 
 # %% ------------------------------------------------------------------------------------------------------------------
 # Functions
