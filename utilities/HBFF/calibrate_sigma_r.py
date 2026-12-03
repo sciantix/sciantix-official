@@ -5,19 +5,20 @@ MMM in input_hbs_shat.txt) run on the NFIR case for several sigma_R, against the
 @ author: E.Cappellari, POLIMI-CEA 2026
 @ date:   November 2026
 
-For every load (unit, pk) of mmm_outputs/surrogate_<load>_sciantix.txt (written by mmm_surrogate.py --fit):
+For every load of LOADS (pk; unit until 02/12/2026: no unit runs since the stress-free pk runs of 27/11) of
+mmm_outputs/surrogate_<load>_sciantix.txt (written by mmm_surrogate.py --fit):
 1.  scan of sigma_R (SCAN), one SCIANTIX run each, in a temporary copy of the inputs of the J19 case of NFIR;
 2.  the calibrated sigma_R: the one that minimises the rms distance of the release curve from the measured one, at the
     measured times (bounded search around the best point of the scan); for comparison, the sigma_R that gives the
     measured release at the end of the anneal;
 3.  at the calibrated sigma_R: D, G, T at 10 % and 50 % of the final release, and the share of the rows of the heat-up
-    whose state (xi, s, eta_bar) lies outside the range of the runs of the surrogate (SCIANTIX clips it).
+    whose state (xi, s) lies outside the range of the runs of the surrogate (option 4 breaks no new pore there).
 The J19 case (mean field, 21 MPa) is run too, as the reference.
 
 The calibrated sigma_R is written into regression/hbs_nfir/test_UO2HBS_frag_mmm_<load>/input_hbs_shat.txt (the case is
 made with the inputs of the J19 case). Its output_gold.txt is not touched: after a check, re-bless it with
     python3 -m regression.runner --hbs_nfir.mmm_<load> --mode-gold 1
-Writes mmm_outputs/calibration_nfir.txt/png. About 10 minutes (one SCIANTIX run is 12 s).
+Writes mmm_outputs/calibration_nfir.txt/png. About 15 minutes (one SCIANTIX run is 12 s).
 
 usage
     python3 utilities/HBFF/calibrate_sigma_r.py
@@ -41,14 +42,16 @@ from scipy.optimize import brentq, minimize_scalar
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
-from pore_distribution import classes_of_row, read_output, state_of_row, transient_start, xe_volume  # noqa: E402
+from pore_distribution import classes_of_row, read_output, state_of_row, transient_start  # noqa: E402
 
 SCIANTIX = os.path.join(ROOT, "build", "sciantix.x")
 NFIR = os.path.join(ROOT, "regression", "hbs_nfir")
 J19_CASE = os.path.join(NFIR, "test_UO2HBS_frag_j19damage")  # its inputs are those of every run
 OUT_DIR = os.path.join(HERE, "mmm_outputs")
-LOADS = ("unit", "pk")
-SCAN = tuple(v * 1e6 for v in (150, 175, 200, 225, 250, 275, 300, 350))  # (Pa)
+LOADS = ("pk",)  # the surrogate_unit of 26/11/2026 is kept as it is (no unit runs since 27/11)
+# (Pa) the pores of the NFIR state of SCIANTIX are at about 1/4 of the pressures of D5.2: sigma_R about 70 MPa
+# (02/12/2026; 150-350 MPa, the scan until then, broke no pore)
+SCAN = tuple(v * 1e6 for v in (30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 300))
 TOL = 0.5e6  # (Pa) of the searches
 WORKERS = 4  # SCIANTIX runs at the same time
 SURROGATE = "input_hbs_shat.txt"  # the file option 4 reads in the folder of a case
@@ -170,8 +173,7 @@ def main():
         out = 0
         for k in rows:
             st = state_of_row(o, k)
-            state = {"xi": st["xi"], "s": classes_of_row(o, k)["sigma"],
-                     "eta_bar": st["n"] * xe_volume(st["T"]) / st["V"]}
+            state = {"xi": st["xi"], "s": classes_of_row(o, k)["sigma"]}
             out += any(not lower[q] <= state[q] <= upper[q] for q in names if q in state)
         clipped[load] = 100.0 * out / max(len(rows), 1)
 
@@ -199,7 +201,7 @@ def main():
         lines.append(row(f"{load} rms", get(load, best), best))
         lines.append(row(f"{load} final", get(load, root), root) if np.isfinite(root) else f"  {load} final: no root in the scan")
     lines += ["#", "# == 3. Rows of the heat-up (gas retained >= 1 %) with the state outside the range of the runs of the "
-              "surrogate, at the calibrated sigma_R: SCIANTIX clips them =="]
+              "surrogate, at the calibrated sigma_R: option 4 breaks no new pore there =="]
     lines += [f"  {load:<12s}{clipped[load]:6.1f} %" for load in LOADS]
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "calibration_nfir.txt"), "w") as fh:
