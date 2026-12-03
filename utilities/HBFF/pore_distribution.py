@@ -647,7 +647,6 @@ def normalised(a_, cv_n_, eta_bar, T_=1000.0, R_V_=0.35e-6):
 # every run, and the stresses of a state of the closure are f times those of its run. The gas of a state (mean packing
 # fraction eta_bar) only sets that f, so the runs need no gas: the design is a Latin hypercube in (xi, s), MMM_DESIGN
 # (until 27/11 a third factor eta_bar, which only set f).
-# The unit runs (the same pressure 1 in every class) are not the load of any state of the pressure closure.
 # Confinement: the runs have P_h = MMM_PH = 0.
 # Reference: the NFIR disc before the anneal. The run NFIR is the log-normal fit of its measured pores; the runs of the hypercube take its R_V and the T of MMM_STATE, the end of the base irradiation, which only sets c_dp of the load.
 # The side of the cube, the repulsion distance and the mesh size of Merope/merope_pore_pressure.py are in um.

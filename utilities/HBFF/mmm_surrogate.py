@@ -12,9 +12,8 @@ Output:
     - Surrogate performance tables and validation plots.
     - Surrogate parameter files for SCIANTIX (surrogate_<load>_sciantix.txt).
     
-Two load configurations:
-    unit: uniform pressure across all pores; s_hat characterizes the pore geometry.
-    pk:   class-dependent pressure; s_hat is evaluated at the pressure of each pore's own class.
+Load: the stress-free pk runs (pk_matrix), the pressure of its class in every pore, s_hat at the pressure of the pore.
+The RVE tests at pressure 1 in every pore (e.g. run_NFIR) are characterized run by run only, with no surrogate.
 
 Workflow
     1. MMM characterization
@@ -35,8 +34,8 @@ Workflow
 usage
     python3 utilities/HBFF/mmm_surrogate.py <run folder> [<run folder> ...]     classes of the runs, and their plots
     python3 utilities/HBFF/mmm_surrogate.py --fit <folder> [<folder> ...]       surrogates over the runs
-    --fit reads the pores.csv of every run folder at or below the folders given (e.g. the tree of the hypercube and
-    results/<test>/run_NFIR) and fits every load with at least 5 runs of the hypercube; run NFIR, if given, is the test.
+    --fit reads the pores.csv of every run folder at or below the folders given (the tree of the hypercube) and fits
+    the pk runs, at least 5 of the hypercube; a pk run NFIR, if given, is the test.
 """
 
 #%%
@@ -63,8 +62,7 @@ SIGMA_R_J19 = 21.0e6    # (Pa) J19 Table 4, pairs with the mean-field s_hat = xi
 LEVELS = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90)  # levels of FGR of the checks
 BOOT, BOOT_SEED = 1000, 1                       # bootstrap of the cubes
 
-FIT_INPUTS = {"unit": ("xi", "s", "u"), "pk": ("xi", "s", "u")}  # inputs of the surrogate of every load (pk: eta_bar
-                                                                  # until 27/11/2026, the f of the loads, now 1)
+FIT_INPUTS = {"pk": ("xi", "s", "u")}  # inputs of the surrogate (eta_bar until 27/11/2026, the f of the loads, now 1)
 MAIN_SHARE = 0.05       # classes with at least this share of the pore volume: the "main" classes of the checks
 MC_DRAWS, MC_SEED = 300, 2  # Monte Carlo of the spread of x from the spread of mu_k and ln sig_k of a run
 LEARN_SIZES, LEARN_REPEATS, LEARN_SEED = (8, 11, 14, 17), 5, 3  # learning curve: runs fitted, random draws of them
@@ -725,7 +723,10 @@ def main():
             print(__doc__)
             return 1
         classes = read_classes(sys.argv[2:], index)
-        return max(fit(load, classes[load], index) for load in FIT_INPUTS if load in classes)
+        loads = [load for load in FIT_INPUTS if load in classes]
+        if not loads:
+            raise SystemExit(f"no pk run at or below {', '.join(sys.argv[2:])}: the surrogate is fitted on the pk runs only")
+        return max(fit(load, classes[load], index) for load in loads)
     for folder in sys.argv[1:]:
         analyse(folder, index)
     return 0

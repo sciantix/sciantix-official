@@ -32,8 +32,8 @@ cubes of random pores that have the size distribution SCIANTIX sees, with its sc
 | tests of the RVE on run NFIR: cube size, mesh rule, mesh size, search distance δ | done: 10 cubes of 30 µm, three mesh rules, four mesh sizes, two δ |
 | $\hat s$ of run NFIR as SCIANTIX needs it (log-normal per class) | [TBC, FUTURE] done (`mmm_surrogate.py <run_NFIR>` prints the classes); the open-loop replay of the anneal ($\sigma_R$ ≈ 219–224 MPa) was removed on 17/11 (section 9.8) |
 | Latin hypercube: geometry | 20 cubes written at unit pressure (`.geo`) and 20 with the class pressures; **gmsh running on Pleiades (10/11)**; nothing solved yet. **02/12: all 35 runs solved** at f = 1 (one cube of 30 µm each): pk at zero strain, then the stress-free state `pk_matrix` (section 4), `results/lhs_2dec` |
-| surrogate over the 20 runs (unit and pk), its metrics | done 17/11 (section 9.9); **02/12: pk surrogate of (ξ, s, u) on the 35 stress-free runs**, error of x 1.53 % rms (noise of the tables 0.80 %) |
-| surrogate in the C++ (closed loop), $\sigma_R$ on NFIR | done 17/11: option 4 reads `input_hbs_shat.txt`; $\sigma_R$ = 237 MPa (unit), 222 MPa (pk), cases `test_UO2HBS_frag_mmm_unit/_pk` (section 9.10); 18/11: closure $a=3$ with the unit surrogate, no new MMM run: $\sigma_R$ = 188 MPa and the closest release curve so far (case `_mmm_unit_a3`, removed 24/11 with the gas closure). **24/11: these $\sigma_R$ belong to the gas closure with $P_h$ = 70 MPa; with the current NFIR case (pressure closure, $P_h=0$, nucleation × 0.12) both MMM cases release nothing, and its ξ = 0.255 is outside the 20 runs (ξ ≤ 0.18: the surrogate is clipped) (section 3.4): $\sigma_R$ to recalibrate**. 26/11: surrogates refitted with $p_m$; `calibrate_sigma_r.py` finds no release in its whole scan (150–350 MPa) and stops at the lower edge, 150.3 MPa, now in both cases (a placeholder, not a calibration). **02/12:** with the pk surrogate of the 35 runs the clipped surrogate broke every pore at the onset of the HBS below 71 MPa; option 4 now breaks no new pore while (ξ, s) is outside the range of the runs: $\sigma_R$ = **68.3 MPa** (pk), rms 2.91 points against 7.36 for J19, release 27.4 % (29.8 % measured); the same surrogate the way of D5.2 gives 308.5 MPa (section 9.10) |
+| surrogate over the runs of the hypercube, its metrics | done 17/11 on the 20 runs (section 9.9); **02/12: pk surrogate of (ξ, s, u) on the 35 stress-free runs**, error of x 1.53 % rms (noise of the tables 0.80 %) |
+| surrogate in the C++ (closed loop), $\sigma_R$ on NFIR | done 17/11: option 4 reads `input_hbs_shat.txt`; $\sigma_R$ = 222 MPa (pk), case `test_UO2HBS_frag_mmm_pk` (section 9.10). **24/11: this $\sigma_R$ belongs to the gas closure with $P_h$ = 70 MPa; with the current NFIR case (pressure closure, $P_h=0$, nucleation × 0.12) the MMM case releases nothing, and its ξ = 0.255 is outside the 20 runs (ξ ≤ 0.18: the surrogate is clipped) (section 3.4): $\sigma_R$ to recalibrate**. 26/11: surrogate refitted with $p_m$; `calibrate_sigma_r.py` finds no release in its whole scan (150–350 MPa) and stops at the lower edge, 150.3 MPa (a placeholder, not a calibration). **02/12:** with the pk surrogate of the 35 runs the clipped surrogate broke every pore at the onset of the HBS below 71 MPa; option 4 now breaks no new pore while (ξ, s) is outside the range of the runs: $\sigma_R$ = **68.3 MPa** (pk), rms 2.91 points against 7.36 for J19, release 27.4 % (29.8 % measured); the same surrogate the way of D5.2 gives 308.5 MPa (section 9.10). 03/12: the unit surrogate and its case `_mmm_unit` removed: SCIANTIX uses the pk surrogate of the hypercube |
 | $\sigma_R$ on a second test (Hiernaut 2008) | not started |
 
 **Decisions taken.**
@@ -71,7 +71,7 @@ Three repositories and one results folder, all under `~/mmm`.
 │   ├── mmm_surrogate.py          pores.csv of a run → log-normal of s_hat per class (printed, plot); --fit: from the
 │   │                             pores.csv of the runs, surrogate, its metrics, the file for SCIANTIX
 │   ├── calibrate_sigma_r.py      sigma_R of the s_hat of MMM on the NFIR anneal, closed loop (SCIANTIX runs)
-│   ├── mmm_outputs/              surrogate_unit/pk.txt/png, surrogate_unit/pk_sciantix.txt (input_hbs_shat.txt),
+│   ├── mmm_outputs/              surrogate_pk.txt/png, surrogate_pk_sciantix.txt (input_hbs_shat.txt),
 │   │                             calibration_nfir.txt/png
 │   ├── data/                     measured pores (Noirot 2014, Dowek 2021)
 │   ├── figures/                  classes_*.png, mmm_*.png (png are git-ignored in this repository)
@@ -121,7 +121,7 @@ Three repositories and one results folder, all under `~/mmm`.
 | 8 | per-pore analysis | `break_order.py ROOT` | 2 + 6 | `pores.csv` (one row per pore: the interface with SCIANTIX), `break_order.txt/png` |
 | 9 | comparisons | `mesh_compare.py REF OTHER`, `npoint.py ROOT` | 2 + 6, job logs | `mesh_compare.txt/png`, `npoint.txt/png` |
 | 10 | reduction, check of one run | `mmm_surrogate.py ROOT` (HBFF) | `pores.csv`, `index.txt` | printed: u = ln(R/R_V), μ, σ of ln ŝ per class, closure, cubes per run; `mmm_outputs/shat_<id>.png` |
-| 11 | surrogate | `mmm_surrogate.py --fit LHS run_NFIR` (HBFF) | `pores.csv` of the runs (the reduction of 10), `index.txt` | `surrogate_unit.txt/png`, `surrogate_pk.txt/png`, `surrogate_<load>_sciantix.txt`: leave one run out, baselines, noise, learning curve (section 9.9) |
+| 11 | surrogate | `mmm_surrogate.py --fit LHS` (HBFF) | `pores.csv` of the runs (the reduction of 10), `index.txt` | `surrogate_pk.txt/png`, `surrogate_pk_sciantix.txt`: leave one run out, baselines, noise, learning curve (section 9.9) |
 | 12 | C++ | `src/models/HighBurnupStructureFragmentation.C` (option 4) | `input_hbs_shat.txt` in the folder of the case (= `surrogate_<load>_sciantix.txt`) | b*_i of every class from the surrogate, closed loop; without the file the mean field of J19 |
 | 13 | $\sigma_R$ | `calibrate_sigma_r.py` (HBFF) | `surrogate_<load>_sciantix.txt`, inputs of the J19 case of NFIR | `calibration_nfir.txt/png`; the calibrated file in `regression/hbs_nfir/test_UO2HBS_frag_mmm_<load>/` |
 
@@ -158,7 +158,7 @@ with ξ = 0.305 and $6.6\times10^{17}$ pores/m³ of $R_V$ = 0.48 µm, and with o
 MWd/kgUO2; with × 0.12 the pore density and $R_V$ come near those of the disc, the porosity and the gas density do not
 (section 3.4). Gates:
 
-1. gold files: `python3 -m regression.runner --hbs_nfir.j19damage` (and `--hbs_nfir.mmm_unit`, `--hbs_nfir.mmm_pk`: the same inputs with the ŝ of MMM, section 9.10). Without `input_hbs_shat.txt` the J19 case is identical byte by byte to its gold of before the MMM criterion (checked 17/11);
+1. gold files: `python3 -m regression.runner --hbs_nfir.j19damage` (and `--hbs_nfir.mmm_pk`: the same inputs with the ŝ of MMM, section 9.10). Without `input_hbs_shat.txt` the J19 case is identical byte by byte to its gold of before the MMM criterion (checked 17/11);
 2. until 17/11, a transcription: `pore_distribution.py` replayed the case and compared C++ and Python at every step (agreement $2\times10^{-7}$). Removed on 17/11 so that the equations of option 4 are written once, in the C++; `pore_distribution.py` now checks only its `STATES` against `output.txt` (it also rewrites `mmm_inputs/`: see the warning in section 11.4);
 3. options 1, 2, 3 do not use the classes: their outputs are identical byte by byte with and without option 4.
 
@@ -221,7 +221,7 @@ as a pair: the stress measure and the strength calibrated with it.
 | pair | $\hat s$ | $\sigma_R$ | $\mathrm dP_{cr}/\mathrm dP_h=1+1/\hat s$ | status |
 |---|---|---|---|---|
 | mean field, J19 Eq. 22 **[P]** | $\xi/(1-\xi)$ = 0.12 at ξ = 0.11, the same for all the pores | 21 MPa | ≈ 9.5 | in the code |
-| MMM **[P]** | per pore, with $p_m$ (26/11); run NFIR: mean 0.93–1.02 per class, 5th–95th percentile 0.72–1.42 (with $h$: 1.18–1.28, 0.89–1.77); over the hypercube: surrogate of (ξ, s, u), or (ξ, s, $\bar\eta$, u) with the class pressures | 275 MPa in D5.2 (monodisperse), 288 MPa the same way on our cubes; on the NFIR release, closed loop: 237 MPa (unit), 222 MPa (pk) with $h$ and the gas closure (section 9.10), to recalibrate | ≈ 2.0 | in the code with `input_hbs_shat.txt` in the folder of the case (17/11) |
+| MMM **[P]** | per pore, with $p_m$ (26/11); run NFIR: mean 0.93–1.02 per class, 5th–95th percentile 0.72–1.42 (with $h$: 1.18–1.28, 0.89–1.77); over the hypercube: surrogate of (ξ, s, u), or (ξ, s, $\bar\eta$, u) with the class pressures | 275 MPa in D5.2 (monodisperse), 288 MPa the same way on our cubes; on the NFIR release, closed loop: 222 MPa (pk) with $h$ and the gas closure (section 9.10), to recalibrate | ≈ 2.0 | in the code with `input_hbs_shat.txt` in the folder of the case (17/11) |
 
 The two pairs put the first ruptures at nearly the same pressure without confinement (J19: every class at 165 MPa;
 MMM with 275 MPa: FGR 5 % at 168 MPa, 50 % at 225 MPa, 90 % at 281 MPa, `mmm_surrogate.py`) and differ by a factor 5 in
@@ -307,15 +307,14 @@ NFIR case with the mean-field pair (J19), release of the transient in % of the g
 With the closure at the current state, $P_h=0$ and nucleation × 0.12 the release of the anneal is 28.1 % against
 29.8 % measured, but it starts about 230 K before the measured one (rms distance of the curve 7.4 points), and 2.6 %
 of the pores break in the base irradiation from 71 MWd/kgUO2 (f ≈ 1: the classes sit at the punching limit $Gb/R$).
-The two MMM cases (`_mmm_unit`, `_mmm_pk`) carry since 26/11 the surrogates of the 20 runs refitted with $p_m$
+The MMM case `_mmm_pk` carried since 26/11 the surrogate of the 20 runs refitted with $p_m$
 (ξ ≤ 0.18, clipped at the ξ = 0.255 of the state) and $\sigma_R$ = 150.3 MPa, the lower edge of the scan of
-`calibrate_sigma_r.py`: no $\sigma_R$ of the scan (150–350 MPa) releases anything (release 0.1 % unit, 0 pk), so it is
-a placeholder (until 26/11: 237 and 222 MPa of 17/11, $P_h$ = 70 MPa, gas closure, $h$; release 0). Their $\sigma_R$
+`calibrate_sigma_r.py`: no $\sigma_R$ of the scan (150–350 MPa) releases anything, so it is
+a placeholder (until 26/11: 222 MPa of 17/11, $P_h$ = 70 MPa, gas closure, $h$; release 0). Its $\sigma_R$
 has to be calibrated again (section 9.10), with a scan that reaches lower values and on runs that cover the ξ of the
 state; not done. **02/12:** `_mmm_pk` carries the pk surrogate of the 35 stress-free runs (ξ 0.024–0.296, the state is
 inside) and $\sigma_R$ = 68.3 MPa: release 27.4 %, T at 10 % / 50 % of it 1240 / 1387 K, rms 2.91 points (section
-9.10). `_mmm_unit` keeps the unit surrogate of 26/11 (ξ ≤ 0.176) and 150.3 MPa: with the range limit of 02/12 it breaks
-no pore on NFIR, and only checks that the unit path runs.
+9.10).
 
 ### 3.5 Limitations (short register)
 
@@ -932,8 +931,8 @@ radius $(1+k)R$, $k$ a free parameter for the cracked zone.
 
 ### 9.8 SCIANTIX with the MMM table: open-loop replay of the NFIR anneal (removed on 17/11)
 
-**Removed on 17/11/2026**, with `section_mmm_replay` and `mmm_surrogate.py --replay` (which had added the unit and pk
-surrogates on 12/11: $\sigma_R$ = 222.6 and 223.9 MPa, rms distance of the release curve 9.9 and 6.4 points, 20 % of
+**Removed on 17/11/2026**, with `section_mmm_replay` and `mmm_surrogate.py --replay` (which had added the pk
+surrogate on 12/11: $\sigma_R$ = 223.9 MPa, rms distance of the release curve 6.4 points, 20 % of
 the steps outside the hypercube). Open loop, and it needed the equations of the C++ written a second time in Python.
 Kept as a record: $\sigma_R$ was recalibrated in closed loop on 17/11, with the surrogate in the C++ (section 9.10).
 
@@ -961,13 +960,13 @@ So $\sigma_R$ = 275 MPa of D5.2 (monodisperse pores at the measured pressure) gi
 here; 219 MPa matches its final value. This is a fit of one number on one test with the *modelled* pore state (0.7
 times the measured gas density), not a validation.
 
-### 9.9 Surrogate over the hypercube: how good it is (`mmm_outputs/surrogate_unit.txt`, `surrogate_pk.txt`, 17/11)
+### 9.9 Surrogate over the hypercube: how good it is (`mmm_outputs/surrogate_pk.txt`, 17/11)
 
 20 runs × 1 cube of 30 µm (graded mesh 0.15 µm, `R_FINE` 0.45, δ = 0.15), solved for both loads by 12/11; 138
 classes with ≥ 3 pores per load. `mmm_surrogate.py --fit` predicts every run with the surrogate fitted on the other 19
 (leave one run out) and compares the load $x=p_{ref}/\sigma_R$ at FGR 5–90 % and the largest difference of the FGR curve.
-Refitted on 26/11 with $p_m$ (`analyse_lhs.sh`): unit error of x rms 1.68 %, worst −5.3 % (R01), FGR curve 3.4 / 9.1
-points; pk 6.55 %, worst +31.1 % (R05), FGR curve 7.2 / 14.7 points (R17).
+Refitted on 26/11 with $p_m$ (`analyse_lhs.sh`): pk error of x rms 6.55 %, worst +31.1 % (R05), FGR curve 7.2 / 14.7
+points (R17).
 
 **02/12: pk on the 35 stress-free runs** (`results/lhs_2dec/pk_matrix`, one cube of 30 µm per run, f = 1; inputs
 (ξ, s, u), $\bar\eta$ out; 243 classes with ≥ 3 pores; `analyse_lhs.sh`, `mmm_outputs/surrogate_pk.txt`): error of x
@@ -978,43 +977,37 @@ flat from 17. Inputs: μ grows with u (+0.23 per standard deviation) and ξ (+0.
 run of NFIR (`NFIR_RUN` empty in `analyse_lhs.sh`: its run is at one pressure). The table below is the fit of 17/11
 (with $h$):
 
-| | unit (ξ, s, u) | pk (ξ, s, $\bar\eta$, u) |
-|---|---|---|
-| surrogate: error of x, rms / worst | 1.72 % / −5.2 % (R01) | 5.99 % / +23.9 % (R05) |
-| largest difference of the FGR curve, rms / worst | 3.7 / 9.5 points (R01) | 7.7 / 17.5 points (R17) |
-| linear trend only (no Gaussian process): error of x, rms | 4.07 % | 16.5 % |
-| no state (μ, σ against u only: one table for every state): error of x, rms | 19.8 % | 26.6 % |
-| noise of the tables (pores of the classes of one cube): x, rms | 0.85 % | 1.38 % |
-| error above the noise, $\sqrt{\mathrm{rms}^2-\mathrm{noise}^2}$ | 1.49 % | 5.83 % |
-| skill against no state, $1-\mathrm{mse}/\mathrm{mse}_{\text{no state}}$ | 0.992 | 0.949 |
-| errors within 2 predicted std (95 % if the spread is right); rms of error/std | 85 %; 1.30 | 82 %; 1.54 |
-| learning curve: rms of x with 8 / 11 / 14 / 17 / 19 runs fitted | 2.7 / 2.3 / 1.8 / 2.5 / 1.7 % | 10.1 / 9.9 / 6.8 / 6.9 / 6.0 % |
-| run NFIR (10 cubes, outside the design): error of x | ≤ 0.26 % | no pk run of NFIR |
+| | pk (ξ, s, $\bar\eta$, u) |
+|---|---|
+| surrogate: error of x, rms / worst | 5.99 % / +23.9 % (R05) |
+| largest difference of the FGR curve, rms / worst | 7.7 / 17.5 points (R17) |
+| linear trend only (no Gaussian process): error of x, rms | 16.5 % |
+| no state (μ, σ against u only: one table for every state): error of x, rms | 26.6 % |
+| noise of the tables (pores of the classes of one cube): x, rms | 1.38 % |
+| error above the noise, $\sqrt{\mathrm{rms}^2-\mathrm{noise}^2}$ | 5.83 % |
+| skill against no state, $1-\mathrm{mse}/\mathrm{mse}_{\text{no state}}$ | 0.949 |
+| errors within 2 predicted std (95 % if the spread is right); rms of error/std | 82 %; 1.54 |
+| learning curve: rms of x with 8 / 11 / 14 / 17 / 19 runs fitted | 10.1 / 9.9 / 6.8 / 6.9 / 6.0 % |
+| run NFIR (10 cubes, outside the design): error of x | no pk run of NFIR |
 
 - **Noise floor.** A table of one cube is itself noisy, so a surrogate right on average still misses it. The noise of
   every run comes from the pores of its classes ($\mathrm{var}\,\mu_k=\sigma_k^2/n_k$, $\mathrm{var}\ln\sigma_k=1/(2(n_k-1))$)
   carried to x by Monte Carlo. On run NFIR it gives 0.7–0.9 % for one cube, against 0.6–1.0 % measured between its 10
   cubes: the estimate holds.
-- **unit.** The state matters (one table for every state misses x by 20 %, the trend alone by 4 %); the surrogate is
-  1.5 % above the noise. The worst runs are the sparse ones (R01, R17, R13, ξ ≤ 0.04: fewest pores, largest noise).
-  The learning curve is nearly flat from 11 runs on (the point at 17 rests on 3 predicted runs per draw): more unit
-  runs would gain little, more cubes in the sparse runs would lower their noise.
 - **pk.** Four inputs on 20 runs: 6 % above the noise, worst on R05 (+24 % at FGR 5 %), R04 (+13 %) and R17 (−15 %
   at 50 %). The learning curve still falls (10 → 6 %): more pk runs will help. The approximate superposition of the
   two maxima (item 7) is inside these tables.
-- **Spread.** The Gaussian process underestimates its error by 30–50 % (85 and 82 % within 2 std instead of 95 %):
+- **Spread.** The Gaussian process underestimates its error by about 50 % (82 % within 2 std instead of 95 %):
   its white noise is independent per class while the classes of a run err together, and the uncertainty of the trend
   is left out. Its std is not yet an error bar.
-- **Inputs** (block 5 of the files, surrogate of all the runs). unit: μ grows with ξ (+0.19 per standard deviation of
-  ξ over the runs) and hardly with s (+0.001); s acts on σ (+0.12 on ln σ). pk: μ depends on the class (+0.36 per
-  standard deviation of u, −0.02 in unit), since the pressure of the class enters ŝ; $\bar\eta$ acts on σ only
-  (+0.09 on ln σ).
+- **Inputs** (block 5 of the files, surrogate of all the runs). μ depends on the class (+0.36 per standard deviation
+  of u), since the pressure of the class enters ŝ; $\bar\eta$ acts on σ only (+0.09 on ln σ).
 
 The leave-one-run-out numbers are those of 12/11 (same rms at every level): the new blocks are added to the same fit.
 
-![surrogate unit](mmm_outputs/surrogate_unit.png)
+![surrogate pk](mmm_outputs/surrogate_pk.png)
 
-> `surrogate_unit.png` and `surrogate_pk.png` (`mmm_surrogate.py --fit`): top, μ and σ of the classes predicted
+> `surrogate_pk.png` (`mmm_surrogate.py --fit`): top, μ and σ of the classes predicted
 > against the tables and the error of x against ξ (leave one run out); bottom, per run the error of the surrogate,
 > of the trend alone and of one table for every state against the noise of the table, the learning curve, and the
 > error against the std the Gaussian process predicts.
@@ -1041,19 +1034,19 @@ new pore while ξ or s of the state is outside the range of the runs (section 3.
   heat-up is inside the runs.
 - **Open loop, the way of D5.2.** FGR$(x=p/\sigma_R)$ of the pk surrogate at the classes of run NFIR against the
   bubble pressures of D5.2 (182.9–245.5 MPa, Fig. 6): $\sigma_R$ = 308.5 MPa, rms 2.8 points (D5.2: 275 MPa; 26/11
-  unit with $p_m$: 288.2 MPa); the tables of the cubes nearest to NFIR give 298.4 (R03), 301.3 (R04), 309.8 MPa (R11).
+  run NFIR at one pressure with $p_m$: 288.2 MPa); the tables of the cubes nearest to NFIR give 298.4 (R03), 301.3 (R04), 309.8 MPa (R11).
 - **Why 68 and not 308 MPa.** f is not bounded and grows with T, but the pores of SCIANTIX hold less pressure: at the
   peak of the anneal (1474 K) f = 1.91 and $p_{ref}$ = 56 MPa (net, volume mean of the classes) against 183–245 MPa
   in D5.2; before the anneal (293 K) f = 0.28, $p_{ref}$ = 9.8 MPa. The state has ξ = 0.254 and $R_V$ = 0.87 µm against
   0.114 and 0.73 µm on the disc (f 4.57 at 903 K): the same gas in a larger pore volume (item 9 of section 10). The
   $\sigma_R$ of the closed loop absorbs that state; it is not a property of the material.
 
-The regression case `_mmm_pk` holds this surrogate and 68.3 MPa (gold of 02/12); `_mmm_unit` keeps the 26/11 unit
-surrogate (section 3.4). The text below is of 26/11 and 17/11.
+The regression case `_mmm_pk` holds this surrogate and 68.3 MPa (gold of 02/12); the case with the unit surrogate
+(`_mmm_unit`) was removed on 03/12: SCIANTIX uses the pk surrogate of the hypercube. The text below is of 26/11 and 17/11.
 
-26/11: `calibration_nfir.txt` is rewritten with the surrogates refitted with $p_m$, on the current NFIR case (pressure
+26/11: `calibration_nfir.txt` is rewritten with the surrogate refitted with $p_m$, on the current NFIR case (pressure
 closure, $P_h$ = 0, nucleation × 0.12, ξ = 0.255 outside the runs: every row of the heat-up clipped). No $\sigma_R$ of the
-scan releases gas (unit 0.12 % at 150 MPa, pk 0; J19 28.1 %): the least rms stops at the lower edge, 150.3 MPa. The
+scan releases gas (pk 0; J19 28.1 %): the least rms stops at the lower edge, 150.3 MPa. The
 table below is that of 17/11 ($h$, gas closure, $P_h$ = 70 MPa).
 
 Option 4 reads the surrogate of section 9.9 (`input_hbs_shat.txt`, exported by `mmm_surrogate.py --fit`) and the
@@ -1065,56 +1058,36 @@ the transient in % of the gas produced; measured: 29.8 % at the end, 10 % of it 
 | case | $\sigma_R$ (MPa) | release | rms (points) | D | G | T at 10 % / 50 % of the release (K) |
 |---|---|---|---|---|---|---|
 | J19 mean field | 21 | 41.9 % | 19.9 | 0.709 | 0.522 | 771 / 1113 |
-| MMM unit, least rms | **236.8** | 23.3 % | 7.6 | 0.462 | 0.294 | 828 / 1198 |
-| MMM unit, final release | 217.3 | 29.8 % | 9.9 | 0.553 | 0.376 | 800 / 1176 |
 | MMM pk, least rms | **222.2** | 26.2 % | 4.4 | 0.456 | 0.328 | 1146 / 1353 |
 | MMM pk, final release | 218.3 | 29.9 % | 5.5 | 0.504 | 0.374 | 1140 / 1349 |
-| MMM unit with $a=3$, least rms (18/11) | **188.3** | 27.7 % | **2.5** | 0.367 | 0.346 | 1257 / 1394 |
-| MMM unit with $a=3$, final release | 187.0 | 29.8 % | 3.1 | 0.394 | 0.373 | 1254 / 1393 |
 | measured (Kr-85) | | 29.8 % | | | | 1293 / 1426 |
 
-- **pk fits the shape, unit does not.** With pk the two $\sigma_R$ (curve and final value) agree within 4 MPa and the
-  curve is 4.4 points from the data; with unit they differ by 20 MPa and the release starts 465 K too early (10 of its
-  23 % are out before the measured release begins, at 68 min): the class pressures delay the rupture of the small
-  pores, which the unit ŝ breaks first.
+- **pk fits the shape.** The two $\sigma_R$ (curve and final value) agree within 4 MPa and the curve is 4.4 points
+  from the data: the class pressures delay the rupture of the small pores (17/11: this is why pk was kept; the unit
+  surrogate, one pressure in every pore, started the release 465 K too early).
 - **Still early, and it stops at the peak.** pk reaches 10 % and 50 % of its release 150 K and 70 K before the
   measurement (2.9 % is out at 68 min). The measured release goes from 14 to 29 % between 90 and 96 min, across the
   peak of temperature (94 min); pk follows it up to the peak and stops at 26 % (least rms), with nothing after it.
-- **Sensitivity.** The release falls fast with $\sigma_R$: pk from 50 % at 200 MPa to 9 % at 250 MPa (unit: 37 % to 20 %).
+- **Sensitivity.** The release falls fast with $\sigma_R$: pk from 50 % at 200 MPa to 9 % at 250 MPa.
 - **Inside the hypercube.** At the calibrated $\sigma_R$ no row of the heat-up (gas retained ≥ 1 %) has its state
   (ξ, s, $\bar\eta$) outside the range of the runs: SCIANTIX never clips it (the open loop clipped 20 % of the steps).
-- **Against the open loop** (section 9.8): 219–224 MPa there, 218–237 MPa here; at 275 MPa the release is 14.0 %
-  (unit) and 3.5 % (pk) against 16.3 % open loop with the table of run NFIR.
+- **Against the open loop** (section 9.8): 219–224 MPa there, 218–222 MPa here; at 275 MPa the release is 3.5 % (pk)
+  against 16.3 % open loop with the table of run NFIR.
 - One test, one parameter: the calibrated $\sigma_R$ is a fit, not a validation (decision 7). It also absorbs the
   modelled pore state (0.7 times the measured gas density, L11) and the gas balance of item 11.
-- **Closure $a=3$ with the unit ŝ** (18/11, `calibrate_sigma_r_a3.py`, `calibration_nfir_a3.txt`; both in `archive/`
-  since 24/11, when the gas closure and `sf_hbs_closure_exponent` were removed from the C++). With
-  $a=3$ every class has the same gas density, hence the same pressure: the load of the unit runs. The unit surrogate
-  is then the exact ŝ, $P_h$ a rescaling up to $2\gamma/R$, and a pk run would only be the unit run times $p$: no new
-  MMM run. Unit with $a=2$ is a hybrid (the class pressures in the criterion, one pressure for the neighbours in ŝ);
-  with $a=2$ only pk is consistent. Result: the closest curve so far, rms 2.5 points, 10 % and 50 % of the release
-  36 K and 32 K before the measurement, the two $\sigma_R$ within 1.3 MPa; on the heat-up $s$ = 0.159–0.163 (inside
-  the runs, no clipping). But: the release is about twice as steep in $\sigma_R$ as with pk (52 % at 175 MPa, 13 % at
-  200 MPa: the pores share one pressure and only the upper tail of ŝ breaks), it still stops at the peak (27.7 %),
-  the modelled width falls to 0.16 against 0.36 measured (0.25 with $a=2$), and $a=2$ has a physical reason (the
-  $1/R$ shape of the punching overpressure) that $a=3$ lacks. One test does not choose $a$ (decision 1).
 
-The regression cases `regression/hbs_nfir/test_UO2HBS_frag_mmm_unit` and `_mmm_pk` hold these $\sigma_R$ (least rms)
-and their gold (17/11, made again on 18/11: section 12, item 30; on 24/11 with $P_h=0$ and the pressure closure, with
-the same $\sigma_R$, which no longer fits: section 3.4). `_mmm_unit_a3` (the $\sigma_R$ of $a=3$) was removed on 24/11.
+The regression case `regression/hbs_nfir/test_UO2HBS_frag_mmm_pk` held this $\sigma_R$ (least rms) and its gold
+(17/11, made again on 18/11: section 12, item 30; on 24/11 with $P_h=0$ and the pressure closure, with the same
+$\sigma_R$, which no longer fits: section 3.4).
 
 **All the numbers of this section are of the gas closure with $P_h$ = 70 MPa** (before 24/11).
 
 ![calibration](mmm_outputs/calibration_nfir.png)
 
-> `calibration_nfir.png` (`calibrate_sigma_r.py`): top, the release of the anneal (J19, MMM unit and pk at the
+> `calibration_nfir.png` (`calibrate_sigma_r.py`): top, the release of the anneal (J19, MMM pk at the
 > calibrated $\sigma_R$, Kr-85 measured) and D, G on the heat-up; bottom, the rms distance of the release curve and the
 > final release against $\sigma_R$ (scan and search points).
 
-![calibration a = 3](archive/calibration_nfir_a3.png)
-
-> `archive/calibration_nfir_a3.png` (`calibrate_sigma_r_a3.py`): the same with unit and $a=3$, against the regression cases
-> unit and pk with $a=2$ at their $\sigma_R$ (dashed lines, squares).
 
 ---
 
@@ -1137,13 +1110,13 @@ the NFIR case (item 9), which sets the gap between the two $\sigma_R$; a second 
 
 | # | decision | options | what the results say | recommendation |
 |---|---|---|---|---|
-| 1 | **Load of the hypercube runs** | (a) unit only: ŝ depends on (ξ, s), 2 factors; (b) unit + pk ("plan B"): ŝ with the class pressures, 3 factors (ξ, s, $\bar\eta$) | The pk cubes cost one more MMM job on the same split (≈ 22 core-h each), no mesh. With $a=2$ the class pressures of run NFIR span 54–7647 MPa: the neighbours' load is far from uniform, so (a) may miss a first-order effect. Both loads solved (12/11) and fitted: unit 1.7 % rms on x (noise 0.85 %), pk 6.0 % (four inputs on 20 runs, learning curve still falling); the superposition of the two maxima stays approximate (item 7). 18/11: the choice is the closure $a$. Unit is the exact ŝ for $a=3$ (one pressure), pk the consistent one for $a=2$; on NFIR $a=3$ + unit gives rms 2.5 points against 4.4 for $a=2$ + pk, $\sigma_R$ 188 against 222 MPa (section 9.10) | 17/11: go on with both into the C++, pk as a trial of the whole chain. **To discuss (18/11):** $a=3$ + unit (3 inputs, 1.7 %, no pk run, $P_h$ exact up to $2\gamma/R$) or $a=2$ + pk (4 inputs, more runs, approximate superposition); run both pairs on the second test (decision 7) before new pk runs (by doubling the hypercube, decision 2). **Taken 24/11: pressure closure, pk load** (the shape $R_V/R_k$): since the evening of 24/11 (closure at every state) the load is exactly pk in-pile and in a transient; ŝ of (ξ, s, u), $\bar\eta$ out of the surrogate, the unit runs for the geometry and the zero-stress correction only (section 4). Pk runs to solve again on the same meshes |
+| 1 | **Load of the hypercube runs** | (a) unit only: ŝ depends on (ξ, s), 2 factors; (b) unit + pk ("plan B"): ŝ with the class pressures, 3 factors (ξ, s, $\bar\eta$) | The pk cubes cost one more MMM job on the same split (≈ 22 core-h each), no mesh. With $a=2$ the class pressures of run NFIR span 54–7647 MPa: the neighbours' load is far from uniform, so (a) may miss a first-order effect. Both loads solved (12/11) and fitted: unit 1.7 % rms on x (noise 0.85 %), pk 6.0 % (four inputs on 20 runs, learning curve still falling); the superposition of the two maxima stays approximate (item 7). 18/11: the choice is the closure $a$. Unit is the exact ŝ for $a=3$ (one pressure), pk the consistent one for $a=2$; on NFIR $a=3$ + unit gives rms 2.5 points against 4.4 for $a=2$ + pk, $\sigma_R$ 188 against 222 MPa (`archive/calibration_nfir_a3.txt`) | 17/11: go on with both into the C++, pk as a trial of the whole chain. **To discuss (18/11):** $a=3$ + unit (3 inputs, 1.7 %, no pk run, $P_h$ exact up to $2\gamma/R$) or $a=2$ + pk (4 inputs, more runs, approximate superposition); run both pairs on the second test (decision 7) before new pk runs (by doubling the hypercube, decision 2). **Taken 24/11: pressure closure, pk load** (the shape $R_V/R_k$): since the evening of 24/11 (closure at every state) the load is exactly pk in-pile and in a transient; ŝ of (ξ, s, u), $\bar\eta$ out of the surrogate, the unit runs for the geometry and the zero-stress correction only (section 4). Pk runs to solve again on the same meshes |
 | 2 | **Cubes per run** | 1 cube per run (20 cubes) or more seeds for the wide runs | FGR 5–95 %: one 30 µm cube gives ≈ 2–6 % (the 1.4–4.3 % estimated for 10–90 % by scaling run NFIR with the number of pores, times 3.5/2.6 for the 5 % level; not recomputed run by run): just above 5 % at the 5 % level for the runs with the fewest pores (R01, R17, R13). The largest class with ≥ 5 % of the volume needs more for 5 %: R13 11 cubes, R05 7, R09 6, R11 5, NFIR/R04 4, R00/R03 3 | 1 cube per run, pass the per-class noise ($2D$, from the number of pores of the class) to the fit; add seeds only where the surrogate shows it needs them. Densify by doubling the hypercube (new runs appended), **not** by raising `MMM_RUNS`, which rewrites the whole design |
 | 3 | **δ** | keep 0.15 µm, or 0.05 µm | residual at 0.15: ≤ 6 % on class 1.70, ≤ 0.5–1 % on the FGR | keep 0.15 for the hypercube (chosen 10/11); δ only needs a new MMM job on the same split if it is revisited. In dense runs 38 % of the pores have a gap < 0.35 µm (17 % in NFIR): keep δ < distMin/2 |
 | 4 | **Error of the 0.15 µm mesh** | (a) accept; (b) fourth mesh at 0.106 µm on seed 1 (6.36 M vertices, split 38.7 GB, MMM with 2 cores per process); (c) change the quantity (stress on the wall, or an average over a small volume, instead of the maximum over Gauss points) | (b) done 16/11 (section 9.4): from 0.15 to 0.106 µm the classes of the verdict move by ≤ 1.15 %, $x_c$ of the FGR by ≤ 1 %; against h → 0 ≈ 2–3.5 % (Richardson on the large classes, orders 1.0–1.9; not possible on 0.436 and on the classes of 11 pores), always an overestimate and nearly the same in every class | **taken 16/11: (a)**, 0.15 µm for the hypercube, the common bias goes into $\sigma_R$; (c) only if absolute values of ŝ must be quoted to better than ≈ 3 % |
 | 5 | **distMin** | keep 0.3 µm; or one sensitivity run (0.2, 0.4 µm) on NFIR | the onset of the release is made by pores at gaps ≈ distMin; D5.2 never tested it; the hypercube keeps 0.3 µm while $R_V$ is fixed, so distMin/$R_V$ is constant in the design but not in SCIANTIX (0.75 $R_V$ at the modelled radius) | one sensitivity on run NFIR (2 × 1 cube, ≈ 55 core-h) before the surrogate is frozen; report the onset (FGR < 10 %) as uncertain meanwhile |
 | 6 | **Surrogate** | Gaussian process of μ and σ of ln ŝ on (ξ, s, u) [+ $\bar\eta$ with plan B], tabulated on a regular grid for a linear interpolation in the C++ | on run NFIR μ varies by 0.07 and σ by 0.06 over the classes: a smooth, weak dependence on u; the 7 log-normals reproduce the FGR within 4.4 points | **taken 17/11**: the Gaussian process is evaluated in the C++ (no grid: SCIANTIX uses the model the metrics of section 9.9 describe), from `input_hbs_shat.txt` written by `mmm_surrogate.py --fit`, with test points checked at reading; the criterion is written only in the C++ (the Python transcription was removed on 17/11) |
-| 7 | **$\sigma_R$** | 275 (D5.2) or recalibrated | closed loop on NFIR (17/11, section 9.10): 236.8 MPa (unit, rms 7.6 points), 222.2 MPa (pk, rms 4.4); pk gets the shape, unit starts 450 K early. 02/12 (35 stress-free pk runs, current case): 68.3 MPa closed loop (rms 2.91), 308.5 MPa open loop as D5.2 | a second test before any claim: Hiernaut 2008 (digitised in `regression/hbs_hiernaut`, no option 4 case yet), the inner and outer parts with their ξ |
+| 7 | **$\sigma_R$** | 275 (D5.2) or recalibrated | closed loop on NFIR (17/11, section 9.10): 222.2 MPa (pk, rms 4.4), pk gets the shape. 02/12 (35 stress-free pk runs, current case): 68.3 MPa closed loop (rms 2.91), 308.5 MPa open loop as D5.2 | a second test before any claim: Hiernaut 2008 (digitised in `regression/hbs_hiernaut`, no option 4 case yet), the inner and outer parts with their ξ |
 | 8 | **Fragment size** | keep $d=2R_{WS}/D$, or use the MMM geometry | SCIANTIX's $d$ corresponds to a cracked zone ≈ $R_{WS}$; broken pores are grouped | redo `npoint.py` with δ = 0.15; test $k_i$ = gap/R from `pores.csv` (no free parameter) |
 | 9 | **Porosity of the NFIR case** (24/11) | (a) keep $P_h=0$ + nucleation × 0.12 and extend the runs in ξ; (b) revise the porosity model (gas and vacancies of the pores); (c) an in-pile $P_h$ | with $P_h=0$ SCIANTIX gives ξ = 0.255 (0.305 without the factor) against 0.114 measured, and η = 0.055 against 0.155: 2.2 times the pore volume with a third of the gas density; the release of the anneal is close (28.1 against 29.8 %) but starts ≈ 230 K early | to discuss with the authors of the porosity model; meanwhile (a): R20–R34 written (section 4) |
 
@@ -1221,15 +1194,15 @@ inverted elements (`inverted_elements.py`), then `-v 1` and `-li 20000`.
 
 ```bash
 cd ~/mmm/sciantix-official && ./utilities/HBFF/runHBFF.sh     # build, NFIR cases against their gold, STATES against output.txt, figures
-python3 utilities/HBFF/mmm_surrogate.py --fit LHS RUN_NFIR     # metrics (9.9) and mmm_outputs/surrogate_<load>_sciantix.txt (≈ 3.5 min)
+python3 utilities/HBFF/mmm_surrogate.py --fit LHS              # metrics (9.9) and mmm_outputs/surrogate_pk_sciantix.txt (≈ 3.5 min)
 python3 utilities/HBFF/calibrate_sigma_r.py                    # sigma_R on NFIR (9.10, ≈ 3 min with 4 runs at a time; needs build/sciantix.x)
-python3 -m regression.runner --hbs_nfir.mmm_unit --hbs_nfir.mmm_pk --mode-gold 1   # their gold, after a check
+python3 -m regression.runner --hbs_nfir.mmm_pk --mode-gold 1   # its gold, after a check
 ```
 `LHS` is the tree of the hypercube (since 02/12 the stress-free trees `<tree>_matrix`, with `run_<id>/pores.csv`;
-`analyse_lhs.sh` calls `--fit` on them), `RUN_NFIR` the run folder of the RVE test (its classes are the test of the
-surrogate; none for pk since 02/12).
-`calibrate_sigma_r.py` writes the calibrated `input_hbs_shat.txt` into the MMM case of every load of `LOADS` (pk
-since 02/12, ≈ 15 min); the gold of the cases is left to the
+`analyse_lhs.sh` calls `--fit` on them); a pk run of NFIR, if given, is the test of the surrogate (none yet: run NFIR
+of the RVE test is at one pressure and is left out of the fit).
+`calibrate_sigma_r.py` writes the calibrated `input_hbs_shat.txt` into the MMM case `_mmm_pk` (≈ 15 min); the gold
+of the case is left to the
 runner (`archive/calibrate_sigma_r_a3.py` was the same for $a=3$, removed from the C++ on 24/11). The runner always uses `build/sciantix.x`: build first.
 **Warning:** `pore_distribution.py` (called by `runHBFF.sh`) rewrites `mmm_inputs/` at every run. With the same
 settings the files are identical (24/11: the pressure closure changed only the load column, radii and porosities
