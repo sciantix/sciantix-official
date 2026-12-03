@@ -6,30 +6,23 @@
 # == 1. Scan ==
 # case           sigma_R  release_%     rms       D       G  T_10_K  T_50_K
   J19               21.0      28.14    7.36  0.5596  0.3626    1065    1282
-  unit             150.0       0.12   22.85  0.0057  0.0015    1226    1388
-  unit             175.0       0.02   22.93  0.0011  0.0002    1256    1400
-  unit             200.0       0.00   22.95  0.0002  0.0000    1280    1409
-  unit             225.0       0.00   22.95  0.0000  0.0000    1300    1416
-  unit             250.0       0.00   22.95  0.0000  0.0000    1317    1422
-  unit             275.0       0.00   22.95  0.0000  0.0000    1331    1427
-  unit             300.0       0.00   22.95  0.0000  0.0000    1343    1431
-  unit             350.0       0.00   22.95  0.0000  0.0000    1362    1438
-  pk               150.0       0.00   22.95  0.0000  0.0000    1368    1439
-  pk               175.0       0.00   22.95  0.0000  0.0000    1387    1444
-  pk               200.0       0.00   22.95  0.0000  0.0000    1410    1451
-  pk               225.0       0.00   22.95  0.0000  0.0000     nan     nan
-  pk               250.0       0.00   22.95  0.0000  0.0000     nan     nan
-  pk               275.0       0.00   22.95  0.0000  0.0000     nan     nan
+  pk                30.0       0.00   22.95  0.8682  0.8682     nan     nan
+  pk                40.0      26.10   12.11  1.0000  1.0000     910     938
+  pk                50.0      77.71   55.99  0.9988  0.9965     999    1132
+  pk                60.0      66.26   36.48  0.9001  0.8308    1159    1324
+  pk                70.0      21.07    6.07  0.4187  0.2664    1250    1392
+  pk                80.0       3.63   20.04  0.1113  0.0460    1290    1411
+  pk                90.0       0.51   22.54  0.0228  0.0065    1317    1422
+  pk               100.0       0.06   22.90  0.0039  0.0008    1309    1426
+  pk               120.0       0.00   22.95  0.0002  0.0000    1339    1425
+  pk               150.0       0.00   22.95  0.0000  0.0000    1428    1459
+  pk               200.0       0.00   22.95  0.0000  0.0000     nan     nan
   pk               300.0       0.00   22.95  0.0000  0.0000     nan     nan
-  pk               350.0       0.00   22.95  0.0000  0.0000     nan     nan
 #
 # == 2. Calibrated: sigma_R of the least rms of the curve (written into the regression case), and the sigma_R of the measured final release ==
 # case           sigma_R  release_%     rms       D       G  T_10_K  T_50_K
-  unit rms         150.3       0.12   22.85  0.0055  0.0015    1227    1388
-  unit final: no root in the scan
-  pk rms           150.3       0.00   22.95  0.0000  0.0000    1368    1439
-  pk final: no root in the scan
+  pk rms            68.3      27.43    2.91  0.5038  0.3464    1240    1387
+  pk final          67.7      29.97    3.67  0.5354  0.3782    1236    1385
 #
-# == 3. Rows of the heat-up (gas retained >= 1 %) with the state outside the range of the runs of the surrogate, at the calibrated sigma_R: SCIANTIX clips them ==
-  unit         100.0 %
-  pk           100.0 %
+# == 3. Rows of the heat-up (gas retained >= 1 %) with the state outside the range of the runs of the surrogate, at the calibrated sigma_R: option 4 breaks no new pore there ==
+  pk             0.0 %
