@@ -81,8 +81,10 @@
 //           bubbles in one population (Dowek 2021) has a gas far less dependent on R than any closure;
 //           without input_hbs_shat.txt the stress concentration factor is the mean-field one of J19 (porosity only,
 //           no dependence on the class and no scatter); with it, the s_hat of MMM is a surrogate of RVE runs at zero
-//           macroscopic stress (P_h enters through the net pressure only), its inputs are clipped to the range of
-//           the runs, and its sigma_R is calibrated on the NFIR anneal; the relaxation time tau = 2 s is borrowed from
+//           macroscopic stress (P_h enters through the net pressure only), no new pore breaks while the state (xi, s)
+//           is outside the range of the runs (the onset of the HBS, xi < 0.024, is: below it the clipped surrogate
+//           broke every pore in the base irradiation for sigma_R < 71 MPa, 02/12/2026), u of the classes is clipped
+//           to it, and its sigma_R is calibrated on the NFIR anneal; the relaxation time tau = 2 s is borrowed from
 //           the J19 interconnection and microcracking modes (J19 rupture is instantaneous); the pores do not interact
 //           after a break; the classes keep their rank in the size distribution while the moments evolve, and the
 //           unvented moments follow the retained ones in proportion between two steps.
@@ -101,7 +103,8 @@ namespace
     // s_hat of MMM for option 4 [P] [N]: the surrogate over the Latin hypercube of utilities/HBFF/mmm_surrogate.py
     // --fit, read from input_hbs_shat.txt in the folder of the case. Without that file option 4 keeps the mean field of
     // J19. In every class of pores ln s_hat ~ normal(mu, sig), with mu and ln sig = f(z), z_d = (x_d - mean_d) / std_d,
-    // the inputs x_d (xi, s, eta_bar, u) clipped to the range of the runs:
+    // the inputs x_d (xi, s, eta_bar, u; the pk surrogate has xi, s, u since 02/12/2026) clipped to the range of the
+    // runs (option 4 breaks no new pore while xi or s of the state is outside it):
     //    f(z) = beta_0 + sum_d beta_d z_d + scale * amplitude2 * sum_j alpha_j exp(-0.5 sum_d ((z_d - z_jd) /
     //    length_d)^2)
     // (linear trend + Gaussian process with an RBF kernel). The file carries sigma_R (Pa), which pairs with this s_hat.
@@ -890,6 +893,21 @@ void Simulation::HighBurnupStructureFragmentation()
                     }
                 }
 
+                // [?] with the s_hat of MMM, no new pore breaks while the state (xi, s) is outside the range of the
+                // runs of the surrogate (lower, upper of input_hbs_shat.txt): no extrapolation of the state; u of the
+                // classes is clipped (the end nodes of the log-normal go beyond the classes of the runs)
+                bool in_range = true;
+                if (mmm.active)
+                    for (std::size_t k = 0; k < mmm.inputs.size(); ++k)
+                    {
+                        const std::string& input = mmm.inputs[k];
+                        if (input != "xi" && input != "s")
+                            continue;
+                        const double value = input == "xi" ? xi : sigma;
+                        if (value < mmm.lower[k] || value > mmm.upper[k])
+                            in_range = false;
+                    }
+
                 double gas_broken = 0.0, kept_old = 0.0, kept_new = 0.0, kept2_old = 0.0, kept2_new = 0.0;
                 for (int i = 0; i < HBFF_N_CLASSES; ++i)
                 {
@@ -902,14 +920,14 @@ void Simulation::HighBurnupStructureFragmentation()
                     // b*_i, the share of the class that meets it: 1 for xi >= xi_perc [E] (J19 vents only the excess
                     // over c_dp / R); 0 or 1 with the mean field of J19; with the s_hat of MMM
                     //     b*_i = Phi((mu_i - ln t_i) / sig_i),   t_i = (sigma_R + P_h) / (p_i - 2 gamma / R_i - P_h),
-                    // and 0 if the net pressure is not positive.
+                    // and 0 if the net pressure is not positive or the state is outside the range of the runs.
                     const double net    = p_i - 2.0 * gamma / r_i - Ph;
                     double       b_star = 0.0;
                     if (xi >= xi_perc)
                         b_star = 1.0;
                     else if (!mmm.active)
                         b_star = s_hat * net >= sigma_r + Ph ? 1.0 : 0.0;
-                    else if (net > 0.0)
+                    else if (net > 0.0 && in_range)
                         b_star = sigma_r + Ph <= 0.0 ? 1.0
                                                      : 0.5 * std::erfc(-(mu_node[i] - std::log((sigma_r + Ph) / net)) /
                                                                        (sig_node[i] * std::sqrt(2.0)));
