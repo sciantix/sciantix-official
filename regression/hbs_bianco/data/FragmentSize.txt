@@ -1,0 +1,8 @@
+# Fig. 13 (Bianco et al. 2015). Accumulated weight below each sieve size, rods 1 and 2, digitised (log-log axes). Rod 2 at 4 mm is at 100 %; no rod 1 point at 4 mm.
+Size (mm);Rod 1 (%);Rod 2 (%)
+0.125;1.33;0.25
+0.25;1.58;0.34
+0.5;1.96;0.50
+1;2.88;0.87
+2;6.40;1.96
+4;nan;101.50

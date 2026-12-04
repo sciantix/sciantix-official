@@ -1,0 +1,51 @@
+Fragmentation model - validation
+
+**Out-of-pile LOCA heat-up of three segments at 52 MWd/kgU (Halden hot cell, Kjeller)**
+*Source*:
+    -   A. Bianco, C. Vitanza, M. Seidl, A. Wensauer, W. Faber, R. Macian-Juan, JNM 465 (2015) 260-267, doi:10.1016/j.jnucmat.2015.05.035 (B15), Secs 2-4, Tables 1-3, Figs 5, 6, 13.
+
+Experiment
+-   Three segments cut from one rod irradiated in a commercial LWR in the 1990s: segment average burnup 52 MWd/kgU, Zr-4, density 96.1 % TD, enrichment 3.8 %, grain diameter 8.5 um, pellet o.d. 9.12 mm, pellet length 11 mm, diametral gap 170 um (Table 1).
+-   Thin HBS: micron-sized intergranular closed pores at the rim of an archive pellet (Fig. 4); TRANSURANUS gives about 0.35 mm including the transition HBS.
+-   Each segment in a capsule with He at 0.1 MPa; the rig is lowered at 50 s into an electric oven at 900 C; heat-up about 1.2 C/s, plateau about 890 C, oven off at 1510 s, record to about 2450 s (Fig. 6).
+-   Rods designed with ATHLET and TRANSURANUS to separate the restraint of the cladding from that of the rod internal pressure:
+                                   Rod 1                    Rod 2                          Rod 3
+    active fuel length (cm)        11                       14                             11
+    fill pressure (MPa)            1.00                     2.50                           0.07
+    upper free volume (cm3)        1                        5                              5
+    cladding                       balloon, no burst        balloon and burst at 729 s     no deformation (< 0.03 mm)
+                                   (whole length)           (capsule about 843 C, rod
+                                                            about 4 MPa, hoop strain 8 %),
+                                                            balloon only near the burst
+    fuel                           cracks along the whole   3 pellets fragmented near      no fragmentation,
+                                   length, powder at the    the burst, cracks elsewhere,   no relocation
+                                   bottom, no fragmentation some relocation into the gap
+                                   in neutron radiography
+                                   (resolution about 40 um)
+    transient FGR (Table 3)        6.0 %                    7.3 %                          3.5 %          (uncertainty about 30 %)
+    mass below 2 mm (Fig. 13)      6.4 %                    2.0 %                          -
+
+Data
+-   CapsuleTemperature.txt  Fig. 6, mean of the two capsule thermocouples, digitised on the time grid of the cases.
+-   RodPressure.txt         Fig. 5, TRANSURANUS rod pressures (pre-test prediction), rod 2 from 732 s = measured capsule 2 pressure (Fig. 6).
+-   TransientRelease.txt    Table 3: released and generated gas (umol), fractional transient FGR.
+-   FragmentSize.txt        Fig. 13: accumulated weight below each sieve size, rods 1 and 2.
+
+Simulation set-up
+-   Initial conditions from Table 1: grain radius 4.25 um, density 10532.6 kg/m3 (96.1 % of 10960), U235 3.8 % of heavy atoms.
+-   Base irradiation - no power history in B15, assumed:
+        -   rim local burnup 78 MWd/kgU, 1.5 x the segment average (as hbs_ifa650);
+        -   constant fission rate 2e19 fiss/m3/s (as hbs_hiernaut) for 27850 h (3.2 y);
+        -   rim temperature 600 K and confining stress 20 MPa (compression) (as hbs_ifa650).
+-   Discharge and storage - assumed: 293.15 K, 0.1 MPa, 1 h. Nothing evolves at room temperature without fission: the years between the irradiation and the test are not modelled.
+-   Test, t = 0 at the start of the record of Fig. 6, fission rate 0:
+        -   rim temperature = capsule temperature, mean of the two thermocouples;
+        -   confining stress = rod internal pressure: TRANSURANUS of Fig. 5 for each rod;
+
+Conditions reported in B15, not imposed in the cases
+-   IFA-650 cross sections near balloon and burst, by rod burnup (Sec. 2.1): cracks up to 40-50 MWd/kgU (countable fragments, mostly 3-4 mm); coherent fragmentation from 40-50 to 70-80 MWd/kgU (about uniform sizes 0.1-4 mm at the upper limit); pulverisation above 70-80 MWd/kgU (0.1-1 mm, more with burnup); the two limits tied to the start and the completion of the HBS.
+-   Heating rate 1.2 C/s against 1.9-9 C/s (IFA-650) and about 5 C/s (NRC Studsvik); NUREG-2121 does not indicate the heating rate as a first-order parameter.
+-   Cladding: Zr-4 yield stress about 700 MPa at 300 C and 50 MPa at 900 C (PNNL); beta fraction about 60 % at 900 C (TRANSURANUS); the weakened cladding of rod 3 still limits the pellet cracking.
+-   NRC Studsvik 198 (55 MWd/kgU): about 30 % of the mass below 4 mm against below 5 % for rod 2; hoop strain about 12 % against 8 %, rod pressure at burst about 7.4 against 4 MPa.
+-   IFA-650.12 (72 MWd/kgU, balloon and burst): transient FGR about 15 % against 7.3 % (rod 2); release from the matrix by heating and cracking at most about 5 %; gas in the HBS before the test about 10 % (rods of 650.12) against 2 % (B15).
+-   Burst opening about 2.5 mm x 0.3 mm; mass below the opening width (0.3 mm) below 2 %.

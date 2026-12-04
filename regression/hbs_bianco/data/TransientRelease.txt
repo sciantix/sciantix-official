@@ -1,0 +1,5 @@
+# Table 3 (Bianco et al. 2015). Transient fission gas release: released and generated (umol, generated from TRANSURANUS), fraction (%), uncertainty about 30 %.
+Rod;Released (umol);Generated (umol);FGR (%)
+1;293.8;4923.9;6.0
+2;458.0;6266.8;7.3
+3;170.3;4923.9;3.5
