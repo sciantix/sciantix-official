@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--hbs_nfir", action="store_true")
 #    parser.add_argument("--hbs_hiernaut", action="store_true")
     parser.add_argument("--hbs_ifa650", action="store_true")
+    parser.add_argument("--hbs_bianco", action="store_true")
     parser.add_argument("--vercors", action="store_true")
     parser.add_argument("--pulse", action="store_true")
     parser.add_argument("--analytics", action="store_true")
@@ -102,6 +103,7 @@ def main():
         ("hbs_nfir", "test_UO2HBS_frag"),
 #        ("hbs_hiernaut", "test_UO2HBS_frag"),
         ("hbs_ifa650", "test_UO2HBS_frag"),
+        ("hbs_bianco", "test_UO2HBS_frag"),
         ("vercors", "test_Vercors"),
         ("analytics", "test_"), # 'pulse'/'analytics' arg; broad prefix covers all analytics cases
         ("gpr", "test_GPR"),
