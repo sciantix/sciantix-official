@@ -33,6 +33,7 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                                                          bool toOutputLandauSubstructure,
                                                          bool toOutputFragmentation,
                                                          bool toOutputFragmentationClasses,
+                                                         bool toOutputMacroCrack,
                                                          // end of author: E.Cappellari, POLIMI-CEA 2026
                                                          bool toOutputStoichiometryDeviation,
                                                          bool toOutputChromiumContent);

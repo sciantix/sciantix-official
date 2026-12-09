@@ -393,29 +393,40 @@ void InputReading(int                  Sciantix_options[],
     }
 
     // author: E.Cappellari, POLIMI-CEA 2026
-    // Optional entry "<value> # sf_hbs_pore_nucleation_rate": scaling factor of the HBS pore nucleation rate of
-    // iHighBurnupStructurePorosity = 2 and 3 (it sets the pore number density and the mean radius, not the porosity).
-    // Looked up by name, as the optional entries of input_settings.txt, so that the files that do not declare it keep
-    // the value 1. It must be placed after the positional entries above, on one line.
-    Sciantix_scaling_factors[9] = 1.0;
+    // Optional entries "<value> # <name>", looked up by name, as the optional entries of input_settings.txt, so that
+    // the files that do not declare them keep the value 1. They must be placed after the positional entries above, one
+    // per line:
+    //   sf_hbs_pore_nucleation_rate: HBS pore nucleation rate of iHighBurnupStructurePorosity = 2 and 3 (it sets the
+    //     pore number density and the mean radius, not the porosity);
+    //   sf_hbs_athermal_vacancy_diffusivity: athermal term 1e-39 F of the grain-boundary vacancy diffusivity of the HBS
+    //     matrix (vacancy intake of the HBS pores under irradiation).
     {
-        std::ifstream sf_lookup(TestPath + "input_scaling_factors.txt", std::ios::in);
-        std::string   line;
-        while (std::getline(sf_lookup, line))
+        const std::vector<std::pair<std::string, int>> optional_factors = {
+            {"sf_hbs_pore_nucleation_rate", 9},
+            {"sf_hbs_athermal_vacancy_diffusivity", 10},
+        };
+        for (const auto& entry : optional_factors)
         {
-            if (line.find("sf_hbs_pore_nucleation_rate") == std::string::npos)
-                continue;
+            Sciantix_scaling_factors[entry.second] = 1.0;
 
-            std::istringstream line_stream(line);
-            double             value(0.0);
-            if (line_stream >> value && value > 0.0)
-                Sciantix_scaling_factors[9] = value;
-            else
-                ErrorMessages::Fatal("InputReading.C",
-                                     "malformed value for the optional input entry \"sf_hbs_pore_nucleation_rate\"");
+            std::ifstream sf_lookup(TestPath + "input_scaling_factors.txt", std::ios::in);
+            std::string   line;
+            while (std::getline(sf_lookup, line))
+            {
+                if (line.find(entry.first) == std::string::npos)
+                    continue;
+
+                std::istringstream line_stream(line);
+                double             value(0.0);
+                if (line_stream >> value && value > 0.0)
+                    Sciantix_scaling_factors[entry.second] = value;
+                else
+                    ErrorMessages::Fatal("InputReading.C",
+                                         "malformed value for the optional input entry \"" + entry.first + "\"");
+            }
+            input_check << entry.first << " = " << Sciantix_scaling_factors[entry.second] << std::endl;
         }
     }
-    input_check << "sf_hbs_pore_nucleation_rate = " << Sciantix_scaling_factors[9] << std::endl;
     // end of author: E.Cappellari, POLIMI-CEA 2026
 
     input_check.close();

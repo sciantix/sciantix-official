@@ -562,6 +562,20 @@ void Simulation::HighBurnupStructurePorosity()
                     sciantix_variable["Xe in HBS pores"].getFinalValue() /
                     sciantix_variable["HBS pore density"].getFinalValue());
 
+            // author: E.Cappellari, POLIMI-CEA 2026
+            // Nucleated pores are born without vacancies (2 Xe atoms, the volume of their gas): the vacancies of the
+            // pores are conserved at nucleation, n_v N_old = n_v,start N_new. Without this every new pore inherited
+            // the mean n_v of the old ones (README HBFF, error 37: once F_sat stopped the vacancy flux, the cloned
+            // vacancies were most of the porosity).
+            double vacancies_start = sciantix_variable["Vacancies per HBS pore"].getInitialValue();
+            {
+                const double N_old = sciantix_variable["HBS pore density"].getInitialValue();
+                const double N_new = sciantix_variable["HBS pore density"].getFinalValue();
+                if (N_new > N_old && N_new > 0.0)
+                    vacancies_start *= N_old / N_new;
+            }
+            // end of author: E.Cappellari, POLIMI-CEA 2026
+
             // HBS pore volume
             double XeHSDiameter =
                 4.45e-10 * (0.8542 - 0.03996 * log(history_variable["Temperature"].getFinalValue() / 231.2));
@@ -570,7 +584,7 @@ void Simulation::HighBurnupStructurePorosity()
 
             sciantix_variable["HBS pore volume"].setInitialValue(
                 sciantix_variable["Xe atoms per HBS pore"].getFinalValue() * gasVolumeInPore +
-                sciantix_variable["Vacancies per HBS pore"].getInitialValue() * fuel_.getSchottkyVolume());
+                vacancies_start * fuel_.getSchottkyVolume()); // author: E.Cappellari, POLIMI-CEA 2026
             sciantix_variable["HBS pore radius"].setInitialValue(
                 0.620350491 * pow(sciantix_variable["HBS pore volume"].getInitialValue(), (1.0 / 3.0)));
 
@@ -583,7 +597,7 @@ void Simulation::HighBurnupStructurePorosity()
                 double D_gb_v_eff  = fuel_.getGrainBoundaryVacancyDiffusivity() * tilt_factor * saturation_factor;
                 double growth_rate(0.0), equilibrium_term(0.0);
                 sciantix_variable["Vacancies per HBS pore"].setFinalValue(
-                    ImplicitVacanciesPerPore(sciantix_variable["Vacancies per HBS pore"].getInitialValue(),
+                    ImplicitVacanciesPerPore(vacancies_start, // author: E.Cappellari, POLIMI-CEA 2026
                                              sciantix_variable["Xe atoms per HBS pore"].getFinalValue(),
                                              sciantix_variable["HBS pore density"].getFinalValue(),
                                              gasVolumeInPore,

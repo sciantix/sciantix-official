@@ -50,7 +50,8 @@ void Matrix::setGrainBoundaryMobility(int input_value, SciantixArray<SciantixVar
 
 void Matrix::setGrainBoundaryVacancyDiffusivity(int                              input_value,
                                                 SciantixArray<SciantixVariable>& history_variable,
-                                                SciantixArray<SciantixVariable>& sciantix_variable)
+                                                SciantixArray<SciantixVariable>& sciantix_variable,
+                                                double                           athermal_factor) // author: E.Cappellari, POLIMI-CEA 2026
 {
     switch (input_value)
     {
@@ -99,7 +100,7 @@ void Matrix::setGrainBoundaryVacancyDiffusivity(int                             
             // Base D_gb^v (White 2004 + a-thermal term).
             grain_boundary_vacancy_diffusivity =
                 8.86e-6 * exp(-5.75e-19 / (boltzmann_constant * history_variable["Temperature"].getFinalValue())) +
-                1e-39 * history_variable["Fission rate"].getFinalValue();
+                athermal_factor * 1e-39 * history_variable["Fission rate"].getFinalValue();  // author: E.Cappellari, POLIMI-CEA 2026: factor
             reference +=
                 "iGrainBoundaryVacancyDiffusivity: from White, JNM, 325 (2004), 61-77 / BARANI HBS part 2, 2022\n\t";
 

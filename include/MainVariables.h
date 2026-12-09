@@ -42,13 +42,20 @@ constexpr int N_MODE_BLOCKS                 = 18;
 constexpr int SCIANTIX_DIFFUSION_MODES_SIZE = N_MODE_BLOCKS * N_DIFFUSION_MODES;
 
 // author: E.Cappellari, POLIMI-CEA 2026
-// Pore classes of iHighBurnupStructureFragmentation = 4. The broken fraction of each class is a state of the
-// model, kept in Sciantix_variables[HBFF_CLASS_OFFSET ... HBFF_CLASS_OFFSET + HBFF_N_CLASSES - 1] and written to
-// output.txt when that option is active.
-constexpr int HBFF_N_CLASSES    = 81;
+// Pore classes of iHighBurnupStructureFragmentation = 2 and 4: nodes of the log-normal radius in [-4, 4] standard
+// deviations, spacing 0.5 (the edges of the 7 classes of the MMM runs fall on nodes). The broken fraction of each
+// class of option 4 is a state of the model, kept in Sciantix_variables[HBFF_CLASS_OFFSET ... HBFF_CLASS_OFFSET +
+// HBFF_N_CLASSES - 1] and written to output.txt when that option is active.
+constexpr int HBFF_N_CLASSES    = 17;
 constexpr int HBFF_CLASS_OFFSET = 213;
 static_assert(HBFF_CLASS_OFFSET + HBFF_N_CLASSES <= SCIANTIX_VARIABLES_SIZE,
               "the pore classes of the HBS fragmentation model do not fit in Sciantix_variables");
+// Macro-crack diagnostics of option 4 (network ratio, macro-crack load, macro-crack radius, fragmentation onset),
+// after the classes.
+constexpr int HBFF_MACRO_OFFSET = HBFF_CLASS_OFFSET + HBFF_N_CLASSES;
+constexpr int HBFF_MACRO_SIZE   = 4;
+static_assert(HBFF_MACRO_OFFSET + HBFF_MACRO_SIZE <= SCIANTIX_VARIABLES_SIZE,
+              "the macro-crack diagnostics of the HBS fragmentation model do not fit in Sciantix_variables");
 // end of author: E.Cappellari, POLIMI-CEA 2026
 
 extern int    Sciantix_options[SCIANTIX_OPTIONS_SIZE];

@@ -133,6 +133,10 @@ std::map<int, std::string> update_sciantix_variable = {
     {210, "HBFF reference hydrostatic pressure"},
     {211, "HBFF transient flag"},
     {212, "HBS gas retention fraction - second moment"},
+    {HBFF_MACRO_OFFSET, "HBS network ratio"},
+    {HBFF_MACRO_OFFSET + 1, "HBS macro-crack load"},
+    {HBFF_MACRO_OFFSET + 2, "HBS macro-crack radius"},
+    {HBFF_MACRO_OFFSET + 3, "HBS fragmentation onset"},
     // end of author: E.Cappellari, POLIMI-CEA 2026
 };
 

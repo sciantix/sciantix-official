@@ -44,6 +44,7 @@ void Simulation::setVariables(int    Sciantix_options[],
         toOutputLandauSubstructure    = input_variable["iHighBurnupStructureFormation"].getValue() == 4,
          toOutputFragmentation        = input_variable["iHighBurnupStructureFragmentation"].getValue() != 0,
          toOutputFragmentationClasses = input_variable["iHighBurnupStructureFragmentation"].getValue() == 4,
+         toOutputMacroCrack = toOutputFragmentationClasses && HighBurnupStructureMacroCrack(),
          // end of author: E.Cappellari, POLIMI-CEA 2026
         toOutputStoichiometryDeviation = input_variable["iStoichiometryDeviation"].getValue() > 0,
          toOutputChromiumContent       = input_variable["iChromiumSolubility"].getValue() > 0;
@@ -72,6 +73,7 @@ void Simulation::setVariables(int    Sciantix_options[],
                                         toOutputLandauSubstructure,
                                         toOutputFragmentation,
                                         toOutputFragmentationClasses,
+                                        toOutputMacroCrack,
                                         // end of author: E.Cappellari, POLIMI-CEA 2026
                                         toOutputStoichiometryDeviation,
                                         toOutputChromiumContent);

@@ -14,10 +14,10 @@
 //                                                                                  //
 //////////////////////////////////////////////////////////////////////////////////////
 
-#include "MainVariables.h"
+#include "MainVariables.h" // author: E.Cappellari, POLIMI-CEA 2026
 #include "SciantixVariable.h"
 #include "SetVariablesFunctions.h"
-#include <string>
+#include <string> // author: E.Cappellari, POLIMI-CEA 2026
 #include <vector>
 
 /**
@@ -108,6 +108,8 @@ initializeHistoryVariable(double Sciantix_history[], double Sciantix_scaling_fac
  * @param toOutputFragmentationClasses Flag for the state of the pore classes of the HBS fragmentation model
  *        (iHighBurnupStructureFragmentation = 4): broken fraction of each class and retained fraction of the
  *        second moment of the gas per pore.
+ * @param toOutputMacroCrack Flag for the macro-crack diagnostics of option 4 (input_hbs_shat.txt with K_high and
+ *        D_perc).
  * end of author: E.Cappellari, POLIMI-CEA 2026
  * @param toOutputStoichiometryDeviation Flag for outputting stoichiometry deviation information.
  * @return A vector of SciantixVariable objects initialized with the given values and flags.
@@ -123,6 +125,7 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                                                          bool toOutputLandauSubstructure,
                                                          bool toOutputFragmentation,
                                                          bool toOutputFragmentationClasses,
+                                                         bool toOutputMacroCrack,
                                                          // end of author: E.Cappellari, POLIMI-CEA 2026
                                                          bool toOutputStoichiometryDeviation,
                                                          bool toOutputChromiumContent)
@@ -415,6 +418,32 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                          Sciantix_variables[212],
                          Sciantix_variables[212],
                          toOutputFragmentationClasses),
+        // diagnostics of option 4, set at every step (not a state: no slot in Sciantix_variables): f and s of the
+        // pressure closure, number mean of the class medians of s_hat, 1 if (xi, s) is in the range of the MMM runs
+        SciantixVariable("HBS closure fraction", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
+        SciantixVariable("HBS pore radius width", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
+        SciantixVariable("HBS stress concentration factor", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
+        SciantixVariable("HBS surrogate in range", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
+        SciantixVariable("HBS network ratio",
+                         "(/)",
+                         Sciantix_variables[HBFF_MACRO_OFFSET],
+                         Sciantix_variables[HBFF_MACRO_OFFSET],
+                         toOutputMacroCrack),
+        SciantixVariable("HBS macro-crack load",
+                         "(/)",
+                         Sciantix_variables[HBFF_MACRO_OFFSET + 1],
+                         Sciantix_variables[HBFF_MACRO_OFFSET + 1],
+                         toOutputMacroCrack),
+        SciantixVariable("HBS macro-crack radius",
+                         "(m)",
+                         Sciantix_variables[HBFF_MACRO_OFFSET + 2],
+                         Sciantix_variables[HBFF_MACRO_OFFSET + 2],
+                         toOutputMacroCrack),
+        SciantixVariable("HBS fragmentation onset",
+                         "(/)",
+                         Sciantix_variables[HBFF_MACRO_OFFSET + 3],
+                         Sciantix_variables[HBFF_MACRO_OFFSET + 3],
+                         toOutputMacroCrack),
         // end of author: E.Cappellari, POLIMI-CEA 2026
 
         SciantixVariable(
@@ -485,7 +514,8 @@ std::vector<std::string> getScalingFactorsNames()
         "Diffusion-based release",
         "Helium production rate",
         "Dummy",
-        "HBS pore nucleation rate",  // author: E.Cappellari, POLIMI-CEA 2026
+        "HBS pore nucleation rate",          // author: E.Cappellari, POLIMI-CEA 2026
+        "HBS athermal vacancy diffusivity",  // author: E.Cappellari, POLIMI-CEA 2026
     };
 
     return names;

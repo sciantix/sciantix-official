@@ -120,7 +120,9 @@ Matrix UO2HBS(SciantixArray<Matrix>&           matrices,
     matrix_.setLenticularShapeFactor(0.168610764);
     matrix_.setGrainRadius(150e-9);                                                         // (m)
     matrix_.setHealingTemperatureThreshold(1273.15);                                        // K
-    matrix_.setGrainBoundaryVacancyDiffusivity(3, history_variable, sciantix_variable);     // (m2/s)
+    // author: E.Cappellari, POLIMI-CEA 2026: athermal term times sf_hbs_athermal_vacancy_diffusivity (default 1)
+    matrix_.setGrainBoundaryVacancyDiffusivity(
+        3, history_variable, sciantix_variable, scaling_factor["HBS athermal vacancy diffusivity"].getValue());  // (m2/s)
     matrix_.setGrainBoundarySingleAtomDiffusivity(1, history_variable, sciantix_variable);  // (m2/s)
     matrix_.setPoreNucleationRate(sciantix_variable);
     matrix_.setPoreResolutionRate(sciantix_variable, history_variable, scaling_factor);
