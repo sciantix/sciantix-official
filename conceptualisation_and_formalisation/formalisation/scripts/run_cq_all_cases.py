@@ -1,5 +1,9 @@
 # python3 scripts/run_cq_all_cases.py            (from the folder formalisation/)
 # python3 scripts/run_cq_all_cases.py cq1 cq5    (only some competency questions)
+# python3 scripts/run_cq_all_cases.py --group baker   (another dataset with a
+#     regression/<group>/dataset.toml: its JSON-LD plus the code metadata of
+#     regression/white/metadata (variables, models, sources); results in
+#     results/<group>/ and data/derived/<group>/, White files untouched)
 #
 # Builds the validation graph of all the White cases, with the same content
 # as the GraphDB repository:
@@ -25,12 +29,29 @@ import pyoxigraph as ox
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # formalisation/
 P = lambda *a: os.path.join(ROOT, *a)
-WHITE = os.path.normpath(P("..", "..", "regression", "white"))
+REGRESSION = os.path.normpath(P("..", "..", "regression"))
+WHITE = os.path.join(REGRESSION, "white")
 
 TBOX = P("ontology", "sciantix_validation_tbox.ttl")
 RULES = [P("rules", "derive_cq1_cq5.rq"), P("rules", "derive_validation_domain.rq")]
-DERIVED = P("data", "derived", "sciantix_validation_abox_derived.ttl")
-TRIG = P("results", "NEO4MAT_SCIANTIX_validation_graph_v0.6.trig")
+
+# dataset: White by default (same paths as before); --group <name> for another
+GROUP = "white"
+if "--group" in sys.argv:
+    i = sys.argv.index("--group")
+    GROUP = sys.argv[i + 1]
+    del sys.argv[i:i + 2]
+GROUP_DIR = os.path.join(REGRESSION, GROUP)
+CASE_GLOB = "test_White2004_*"
+if GROUP != "white":
+    import tomllib
+    with open(os.path.join(GROUP_DIR, "dataset.toml"), "rb") as fh:
+        CASE_GLOB = tomllib.load(fh)["dataset"]["case_prefix"] + "*"
+SUB = () if GROUP == "white" else (GROUP,)
+DERIVED = P("data", "derived", *SUB, "sciantix_validation_abox_derived.ttl")
+RESULTS = P("results", *SUB)
+TRIG = os.path.join(RESULTS, "NEO4MAT_SCIANTIX_validation_graph_v0.6.trig" if GROUP == "white"
+                    else f"NEO4MAT_SCIANTIX_validation_graph_{GROUP}.trig")
 
 # vocabularies of vocab/ and the named graph of each one (as in GraphDB)
 VOCABS = {
@@ -71,12 +92,23 @@ PREFIXES = {
     "unit": "http://qudt.org/vocab/unit/",
 }
 
+if GROUP != "white":   # prefix of the measurements of the dataset (TriG and Turtle only)
+    with open(os.path.join(GROUP_DIR, "dataset.toml"), "rb") as fh:
+        _m = tomllib.load(fh)["measurements"]
+    PREFIXES[_m["prefix"]] = _m["namespace"]
+
 
 def abox_files():
-    """The JSON-LD of regression/white: shared files, then every case."""
-    return (sorted(glob.glob(os.path.join(WHITE, "metadata", "*", "*.jsonld")))
-            + sorted(glob.glob(os.path.join(WHITE, "test_White2004_*", "case_metadata.jsonld")))
-            + sorted(glob.glob(os.path.join(WHITE, "test_White2004_*", "output.jsonld"))))
+    """The JSON-LD of the dataset: shared files, then every case. For a group
+    other than White, also the code metadata kept under regression/white
+    (variable catalog, model catalog, authoritative sources)."""
+    code = [] if GROUP == "white" else sorted(
+        f for sub in ("variables", "models", "sources")
+        for f in glob.glob(os.path.join(WHITE, "metadata", sub, "*.jsonld")))
+    return (code
+            + sorted(glob.glob(os.path.join(GROUP_DIR, "metadata", "*", "*.jsonld")))
+            + sorted(glob.glob(os.path.join(GROUP_DIR, CASE_GLOB, "case_metadata.jsonld")))
+            + sorted(glob.glob(os.path.join(GROUP_DIR, CASE_GLOB, "output.jsonld"))))
 
 
 def build_store(verbose=True):
@@ -88,7 +120,7 @@ def build_store(verbose=True):
         g = Graph()
         g.parse(f, format="json-ld" if f.endswith(".jsonld") else "turtle")
         store.load(g.serialize(format="nt", encoding="utf-8"), format=ox.RdfFormat.N_TRIPLES)
-    ncases = len(glob.glob(os.path.join(WHITE, "test_White2004_*", "case_metadata.jsonld")))
+    ncases = len(glob.glob(os.path.join(GROUP_DIR, CASE_GLOB, "case_metadata.jsonld")))
     if verbose:
         print(f"{len(store)} triples loaded: TBox + {len(files) - 1} JSON-LD files ({ncases} cases)")
     derived = []
@@ -135,7 +167,7 @@ def write_outputs(store, derived):
 
 
 def run_queries(store, only=()):
-    os.makedirs(P("results"), exist_ok=True)
+    os.makedirs(RESULTS, exist_ok=True)
     for q in sorted(glob.glob(P("queries", "cq*.rq"))):
         name = os.path.basename(q)
         if only and not any(name.startswith(o) for o in only):
@@ -148,9 +180,9 @@ def run_queries(store, only=()):
         for r in rows:
             print(" | ".join(r))
         print()
-        with open(P("results", name.replace(".rq", ".csv")), "w", newline="") as fh:
+        with open(os.path.join(RESULTS, name.replace(".rq", ".csv")), "w", newline="") as fh:
             csv.writer(fh).writerows([head] + rows)
-    print("CSV tables written in results/")
+    print(f"CSV tables written in {os.path.relpath(RESULTS, ROOT)}/")
 
 
 if __name__ == "__main__":

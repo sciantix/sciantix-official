@@ -1,0 +1,729 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "ssn-system": "http://www.w3.org/ns/ssn/systems/",
+    "p-plan": "http://purl.org/net/p-plan#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "schema": "https://schema.org/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "nmunit": "https://w3id.org/nm-kos/unit#",
+    "nmkos": "https://w3id.org/nm-kos/terms#",
+    "model": "https://w3id.org/nm-kos/sciantix/model#",
+    "sciantix-variable": "https://w3id.org/nm-kos/sciantix/variable#",
+    "white-measurement": "https://w3id.org/nm-kos/sciantix/white-measurement#",
+    "val": "https://w3id.org/sciantix/validation#",
+    "d": "https://w3id.org/sciantix/validation/data/",
+    "baker-measurement": "https://w3id.org/nm-kos/sciantix/baker-measurement#"
+  },
+  "@graph": [
+    {
+      "@id": "d:baker-1977-case-1973K-output",
+      "@type": "val:Output",
+      "skos:prefLabel": {
+        "@value": "output, case 1973K",
+        "@language": "en"
+      },
+      "schema:contentUrl": "output.txt",
+      "dcterms:format": "text/tab-separated-values",
+      "nmkos:sha256": "efd54daa91c2144411d4be2d387612ff32c1aece4b692f0b6b463774ea768666",
+      "dcat:byteSize": 37020,
+      "dcterms:hasFormat": "output.jsonld",
+      "schema:numberOfItems": 34,
+      "csvw:column": [
+        {
+          "@id": "d:baker-1977-case-1973K-out-time"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-temperature"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-fission-rate"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-hydrostatic-stress"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-grain-radius"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-xe-produced"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-xe-in-grain"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-xe-in-intragranular-solution"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-xe-in-intragranular-bubbles"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-xe-at-grain-boundary"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-xe-released"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-kr-produced"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-kr-in-grain"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-kr-in-intragranular-solution"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-kr-in-intragranular-bubbles"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-kr-at-grain-boundary"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-kr-released"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-fission-gas-release"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intragranular-bubble-concentration"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intragranular-bubble-radius"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intragranular-gas-bubble-swelling"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-concentration"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-atoms-per-bubble"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-vacancies-per-bubble"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-radius"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-area"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-volume"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-fractional-coverage"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-saturation-fractional-coverage"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-gas-swelling"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-intergranular-fractional-intactness"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-burnup"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-u235"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K-out-u238"
+        }
+      ],
+      "prov:atLocation": {
+        "@id": "https://github.com/sciantix/sciantix-official/blob/eea39a7c78a942d8410b5425b8a579a7ea850c2f/regression/baker/test_Baker1977__1973K/output.txt"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-time",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Time",
+      "schema:name": "Time (h)",
+      "schema:position": 0,
+      "schema:unitText": "h",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/HR"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:history_variable:time"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-temperature",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Temperature",
+      "schema:name": "Temperature (K)",
+      "schema:position": 1,
+      "schema:unitText": "K",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/K"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:history_variable:temperature"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-fission-rate",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Fission rate",
+      "schema:name": "Fission rate (fiss / m3 s)",
+      "schema:position": 2,
+      "schema:unitText": "fiss / m3 s",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#FissionPerM3PerSec"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:history_variable:fission-rate"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-hydrostatic-stress",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Hydrostatic stress",
+      "schema:name": "Hydrostatic stress (MPa)",
+      "schema:position": 3,
+      "schema:unitText": "MPa",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/MegaPA"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:history_variable:hydrostatic-stress"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-grain-radius",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Grain radius",
+      "schema:name": "Grain radius (m)",
+      "schema:position": 4,
+      "schema:unitText": "m",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/M"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:grain-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-xe-produced",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Xe produced",
+      "schema:name": "Xe produced (at/m3)",
+      "schema:position": 5,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:xe-produced"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-xe-in-grain",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Xe in grain",
+      "schema:name": "Xe in grain (at/m3)",
+      "schema:position": 6,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:xe-in-grain"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-xe-in-intragranular-solution",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Xe in intragranular solution",
+      "schema:name": "Xe in intragranular solution (at/m3)",
+      "schema:position": 7,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:xe-in-intragranular-solution"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-xe-in-intragranular-bubbles",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Xe in intragranular bubbles",
+      "schema:name": "Xe in intragranular bubbles (at/m3)",
+      "schema:position": 8,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:xe-in-intragranular-bubbles"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-xe-at-grain-boundary",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Xe at grain boundary",
+      "schema:name": "Xe at grain boundary (at/m3)",
+      "schema:position": 9,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:xe-at-grain-boundary"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-xe-released",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Xe released",
+      "schema:name": "Xe released (at/m3)",
+      "schema:position": 10,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:xe-released"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-kr-produced",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Kr produced",
+      "schema:name": "Kr produced (at/m3)",
+      "schema:position": 11,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:kr-produced"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-kr-in-grain",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Kr in grain",
+      "schema:name": "Kr in grain (at/m3)",
+      "schema:position": 12,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:kr-in-grain"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-kr-in-intragranular-solution",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Kr in intragranular solution",
+      "schema:name": "Kr in intragranular solution (at/m3)",
+      "schema:position": 13,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:kr-in-intragranular-solution"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-kr-in-intragranular-bubbles",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Kr in intragranular bubbles",
+      "schema:name": "Kr in intragranular bubbles (at/m3)",
+      "schema:position": 14,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:kr-in-intragranular-bubbles"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-kr-at-grain-boundary",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Kr at grain boundary",
+      "schema:name": "Kr at grain boundary (at/m3)",
+      "schema:position": 15,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:kr-at-grain-boundary"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-kr-released",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Kr released",
+      "schema:name": "Kr released (at/m3)",
+      "schema:position": 16,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:kr-released"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-fission-gas-release",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Fission gas release",
+      "schema:name": "Fission gas release (/)",
+      "schema:position": 17,
+      "schema:unitText": "/",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:fission-gas-release"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intragranular-bubble-concentration",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intragranular bubble concentration",
+      "schema:name": "Intragranular bubble concentration (bub/m3)",
+      "schema:position": 18,
+      "schema:unitText": "bub/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#BubblePerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intragranular-bubble-radius",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intragranular bubble radius",
+      "schema:name": "Intragranular bubble radius (m)",
+      "schema:position": 19,
+      "schema:unitText": "m",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/M"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intragranular-gas-bubble-swelling",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intragranular gas bubble swelling",
+      "schema:name": "Intragranular gas bubble swelling (/)",
+      "schema:position": 20,
+      "schema:unitText": "/",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-concentration",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular bubble concentration",
+      "schema:name": "Intergranular bubble concentration (bub/m2)",
+      "schema:position": 21,
+      "schema:unitText": "bub/m2",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#BubblePerM2"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-bubble-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-atoms-per-bubble",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular atoms per bubble",
+      "schema:name": "Intergranular atoms per bubble (at/bub)",
+      "schema:position": 22,
+      "schema:unitText": "at/bub",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerBubble"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-atoms-per-bubble"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-vacancies-per-bubble",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular vacancies per bubble",
+      "schema:name": "Intergranular vacancies per bubble (vac/bub)",
+      "schema:position": 23,
+      "schema:unitText": "vac/bub",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#VacancyPerBubble"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-vacancies-per-bubble"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-radius",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular bubble radius",
+      "schema:name": "Intergranular bubble radius (m)",
+      "schema:position": 24,
+      "schema:unitText": "m",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/M"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-bubble-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-area",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular bubble area",
+      "schema:name": "Intergranular bubble area (m2)",
+      "schema:position": 25,
+      "schema:unitText": "m2",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/M2"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-bubble-area"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-bubble-volume",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular bubble volume",
+      "schema:name": "Intergranular bubble volume (m3)",
+      "schema:position": 26,
+      "schema:unitText": "m3",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/M3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-bubble-volume"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-fractional-coverage",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular fractional coverage",
+      "schema:name": "Intergranular fractional coverage (/)",
+      "schema:position": 27,
+      "schema:unitText": "/",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-fractional-coverage"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-saturation-fractional-coverage",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular saturation fractional coverage",
+      "schema:name": "Intergranular saturation fractional coverage (/)",
+      "schema:position": 28,
+      "schema:unitText": "/",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-saturation-fractional-coverage"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-gas-swelling",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular gas swelling",
+      "schema:name": "Intergranular gas swelling (/)",
+      "schema:position": 29,
+      "schema:unitText": "/",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-intergranular-fractional-intactness",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Intergranular fractional intactness",
+      "schema:name": "Intergranular fractional intactness (/)",
+      "schema:position": 30,
+      "schema:unitText": "/",
+      "qudt:unit": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:intergranular-fractional-intactness"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-burnup",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "Burnup",
+      "schema:name": "Burnup (MWd/kgUO2)",
+      "schema:position": 31,
+      "schema:unitText": "MWd/kgUO2",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#MWdPerKgUO2"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:burnup"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-u235",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "U235",
+      "schema:name": "U235 (at/m3)",
+      "schema:position": 32,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:u235"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-out-u238",
+      "@type": [
+        "csvw:Column",
+        "prov:Entity"
+      ],
+      "skos:prefLabel": "U238",
+      "schema:name": "U238 (at/m3)",
+      "schema:position": 33,
+      "schema:unitText": "at/m3",
+      "qudt:unit": {
+        "@id": "https://w3id.org/nm-kos/unit#AtomPerM3"
+      },
+      "dcterms:references": {
+        "@id": "sciantix-variable:state_variable:u238"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+# Validation dataset: Baker (1977), intragranular bubbles, 9 cases (1273-2073 K).
+# Read by regression/core/semantic (export.py, preflight.py).
+#
+# Decisions of E. Cappellari (4/12/2026): all three quantities of
+# parity_plot.py; no observation subclasses; same criterion as White;
+# only source: Baker (1977). The DOI below is the one of Pizzocri et al.
+# (2020), ref. [79], and is still to verify: the same paper gives it also to
+# ref. [120]. Uncertainties of the measured values: to take from Baker (1977),
+# not yet in this file.
+
+[dataset]
+case_prefix = "test_Baker1977__"     # case test_Baker1977__1273K -> 1273K
+node_prefix = "baker-1977-"          # d:baker-1977-case-1273K, d:baker-1977-validation-procedure (not used for slug IRIs)
+slug = "baker-1977"
+title = "Baker 1977"
+sources = [
+  "https://doi.org/10.1016/0022-3115(77)90195-7",   # C. Baker, J. Nucl. Mater. 66 (1977) 283-291 (DOI to verify)
+]
+publication_label = "Baker (1977)"
+matrix_source = "https://doi.org/10.1016/0022-3115(77)90195-7"
+matrix_comment = "Members: the Baker cases of regression/baker with an output.txt."
+procedure_label = "separate-effect validation of SCIANTIX on Baker (1977)"
+comparison_description = "Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x scale (100 for the swelling, 1 for bubble radius and concentration)."
+
+[measurements]
+prefix = "baker-measurement"
+namespace = "https://w3id.org/nm-kos/sciantix/baker-measurement#"   # provisional, as D1
+key = '__(\d+)K$'                    # temperature in the folder name = first column of the files
+output = "baker_experimental_measurements.jsonld"
+label = "Baker intragranular bubble validation targets for SCIANTIX regression cases"
+identifier = "baker-1977-intragranular-bubble-validation-targets"
+description = "Intragranular gas bubble swelling, bubble radius and bubble concentration at the end of irradiation, per irradiation temperature, used by the SCIANTIX Baker regression parity workflow."
+
+[validation]
+output = "baker_validation.jsonld"
+
+[provenance]
+repository = "https://github.com/sciantix/sciantix-official"
+ref = "HEAD"
+
+[criterion]                          # same as White (E. Cappellari, 4/12/2026)
+iri = "d:criterion-factor-2"
+label = "factor-2 band"
+min = "-50.0"
+max = "100.0"
+comment = "-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (regression/core/plot.py, lines 68-71)."
+
+[[observable]]
+suffix = "-swelling"
+label = "intragranular gas bubble swelling"
+variable = "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+column = "Intragranular gas bubble swelling (/)"
+scale = "100"
+unit = "unit:PERCENT"
+file = "data/ig_swelling.txt"
+scope_note = "The code gives the swelling as a fraction, not as a percentage (column 'Intragranular gas bubble swelling (/)'); the computed value is multiplied by 100."
+
+[[observable]]
+suffix = "-radius"
+label = "intragranular bubble radius"
+variable = "sciantix-variable:state_variable:intragranular-bubble-radius"
+column = "Intragranular bubble radius (m)"
+scale = "1"
+unit = "unit:M"
+file = "data/ig_radius.txt"
+
+[[observable]]
+suffix = "-concentration"
+label = "intragranular bubble concentration"
+variable = "sciantix-variable:state_variable:intragranular-bubble-concentration"
+column = "Intragranular bubble concentration (bub/m3)"
+scale = "1"
+unit = "nmunit:BubblePerM3"
+file = "data/ig_density.txt"

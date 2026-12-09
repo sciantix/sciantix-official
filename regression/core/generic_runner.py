@@ -37,13 +37,13 @@ def run_single_case(args):
 
             ### NEO4MAT - SCIANTIX-DIVA
             # Kept outside the physics try/except: a metadata problem must never
-            # be reported as a failed regression test.
-            if group_name == "white":
+            # be reported as a failed regression test. Every group with a
+            # regression/<group>/dataset.toml is exported (White, Baker, ...).
+            from regression.core.semantic.dataset import has_config
+            if has_config(group_name):
                 try:
-                    from regression.white.semantic_export import (
-                        export_white_case_semantic_outputs,
-                    )
-                    export_white_case_semantic_outputs(case)
+                    from regression.core.semantic import dataset, export
+                    export.export_case(dataset.load(group_name), case)
                 except Exception as error:
                     semantic_error = f"{type(error).__name__}: {error}"
                     print(f"WARNING: semantic export failed for {test_id} -> {semantic_error}")
@@ -112,15 +112,19 @@ def run_group(group_name: str, prefix: str, mode_gold: int, jobs: int = 1):
     print(f"Running {len(tasks)} cases in {group_name} with {jobs} threads...")
 
     ### NEO4MAT - SCIANTIX-DIVA
-    if group_name == "white":
+    # Shared files of the dataset: measurements and validation layer. The
+    # variable catalog describes the code, not a dataset: it is written once,
+    # under regression/white/metadata, when the White group runs.
+    from regression.core.semantic.dataset import has_config
+    if has_config(group_name):
         try:
-            from regression.white.semantic_export import (
-                export_white_experimental_measurements,
-            )
-            from regression.white.variable_metadata_export import export_variable_catalog
-
-            export_white_experimental_measurements(base)
-            export_variable_catalog(base)
+            from regression.core.semantic import dataset, export
+            d = dataset.load(group_name)
+            export.export_measurements(d)
+            if group_name == "white":
+                from regression.white.variable_metadata_export import export_variable_catalog
+                export_variable_catalog(base)
+            export.export_validation_layer(d)
         except Exception as error:
             print(f"WARNING: semantic catalog export failed -> {error}")
             SEMANTIC_FAILURES.append((f"{group_name}/<catalogs>", f"{type(error).__name__}: {error}"))

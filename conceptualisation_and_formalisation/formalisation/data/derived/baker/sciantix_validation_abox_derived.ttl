@@ -1,0 +1,462 @@
+@prefix baker-measurement: <https://w3id.org/nm-kos/sciantix/baker-measurement#> .
+@prefix white-measurement: <https://w3id.org/nm-kos/sciantix/white-measurement#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix d: <https://w3id.org/sciantix/validation/data/> .
+@prefix sciantix-variable: <https://w3id.org/nm-kos/sciantix/variable#> .
+@prefix model: <https://w3id.org/nm-kos/sciantix/model#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix val: <https://w3id.org/sciantix/validation#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssn-system: <http://www.w3.org/ns/ssn/systems/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix nmkos: <https://w3id.org/nm-kos/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix nmunit: <https://w3id.org/nm-kos/unit#> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix schema: <https://schema.org/> .
+d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 2073K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-2073K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 2073K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-2073K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -3.6424 ;
+	skos:prefLabel "deviation, case 2073K"@en ;
+	a val:Deviation .
+d:baker-1977-case-2073K-comparison-radius prov:generated d:baker-1977-case-2073K-comparison-radius-deviation .
+d:baker-1977-case-2073K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 2073K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-2073K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-2073K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-2073K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 2073K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-2073K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-27.776578947368414"^^xsd:double ;
+	skos:prefLabel "deviation, case 2073K"@en ;
+	a val:Deviation .
+d:baker-1977-case-2073K-comparison-concentration prov:generated d:baker-1977-case-2073K-comparison-concentration-deviation .
+d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 2073K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-2073K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 2073K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-2073K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -35.199741935483870967 ;
+	skos:prefLabel "deviation, case 2073K"@en ;
+	a val:Deviation .
+d:baker-1977-case-2073K-comparison-swelling prov:generated d:baker-1977-case-2073K-comparison-swelling-deviation .
+d:baker-1977-case-1973K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1973K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1973K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1973K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1973K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1973K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1973K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1973K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1973K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -22.09075 ;
+	skos:prefLabel "deviation, case 1973K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1973K-comparison-swelling prov:generated d:baker-1977-case-1973K-comparison-swelling-deviation .
+d:baker-1977-case-1973K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1973K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1973K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1973K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1973K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1973K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1973K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1973K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1973K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-35.09215909090909"^^xsd:double ;
+	skos:prefLabel "deviation, case 1973K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1973K-comparison-concentration prov:generated d:baker-1977-case-1973K-comparison-concentration-deviation .
+d:baker-1977-case-1973K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1973K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1973K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1973K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1973K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1973K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1973K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1973K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1973K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue 5.502181818181818181 ;
+	skos:prefLabel "deviation, case 1973K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1973K-comparison-radius prov:generated d:baker-1977-case-1973K-comparison-radius-deviation .
+d:baker-1977-case-1873K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1873K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1873K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1873K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1873K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1873K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1873K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue 9.649897959183673469 ;
+	skos:prefLabel "deviation, case 1873K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1873K-comparison-radius prov:generated d:baker-1977-case-1873K-comparison-radius-deviation .
+d:baker-1977-case-1873K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1873K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1873K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1873K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1873K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1873K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1873K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -10.635777777777777777 ;
+	skos:prefLabel "deviation, case 1873K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1873K-comparison-swelling prov:generated d:baker-1977-case-1873K-comparison-swelling-deviation .
+d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1873K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1873K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1873K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1873K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-35.52316666666666"^^xsd:double ;
+	skos:prefLabel "deviation, case 1873K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1873K-comparison-concentration prov:generated d:baker-1977-case-1873K-comparison-concentration-deviation .
+d:baker-1977-case-1773K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1773K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1773K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1773K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1773K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1773K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1773K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-35.66911320754716"^^xsd:double ;
+	skos:prefLabel "deviation, case 1773K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1773K-comparison-concentration prov:generated d:baker-1977-case-1773K-comparison-concentration-deviation .
+d:baker-1977-case-1773K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1773K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1773K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1773K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1773K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1773K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1773K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -11.563866666666666666 ;
+	skos:prefLabel "deviation, case 1773K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1773K-comparison-swelling prov:generated d:baker-1977-case-1773K-comparison-swelling-deviation .
+d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1773K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1773K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1773K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1773K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue 10.873977272727272727 ;
+	skos:prefLabel "deviation, case 1773K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1773K-comparison-radius prov:generated d:baker-1977-case-1773K-comparison-radius-deviation .
+d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1673K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1673K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1673K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1673K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-32.84931578947368"^^xsd:double ;
+	skos:prefLabel "deviation, case 1673K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1673K-comparison-concentration prov:generated d:baker-1977-case-1673K-comparison-concentration-deviation .
+d:baker-1977-case-1673K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1673K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1673K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1673K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1673K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1673K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1673K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue 7.9964 ;
+	skos:prefLabel "deviation, case 1673K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1673K-comparison-radius prov:generated d:baker-1977-case-1673K-comparison-radius-deviation .
+d:baker-1977-case-1673K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1673K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1673K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1673K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1673K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1673K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1673K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -13.835083333333333333 ;
+	skos:prefLabel "deviation, case 1673K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1673K-comparison-swelling prov:generated d:baker-1977-case-1673K-comparison-swelling-deviation .
+d:baker-1977-case-1573K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1573K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1573K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1573K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1573K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1573K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1573K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue 6.111842857142857142 ;
+	skos:prefLabel "deviation, case 1573K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1573K-comparison-radius prov:generated d:baker-1977-case-1573K-comparison-radius-deviation .
+d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1573K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1573K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1573K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1573K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-31.629640624999997"^^xsd:double ;
+	skos:prefLabel "deviation, case 1573K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1573K-comparison-concentration prov:generated d:baker-1977-case-1573K-comparison-concentration-deviation .
+d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1573K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1573K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1573K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1573K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -16.539744444444444444 ;
+	skos:prefLabel "deviation, case 1573K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1573K-comparison-swelling prov:generated d:baker-1977-case-1573K-comparison-swelling-deviation .
+d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1473K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1473K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1473K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1473K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -30.5919125 ;
+	skos:prefLabel "deviation, case 1473K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1473K-comparison-swelling prov:generated d:baker-1977-case-1473K-comparison-swelling-deviation .
+d:baker-1977-case-1473K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1473K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1473K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1473K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1473K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1473K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1473K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -0.497061538461538461 ;
+	skos:prefLabel "deviation, case 1473K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1473K-comparison-radius prov:generated d:baker-1977-case-1473K-comparison-radius-deviation .
+d:baker-1977-case-1473K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1473K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1473K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1473K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1473K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1473K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1473K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-30.005228571428574"^^xsd:double ;
+	skos:prefLabel "deviation, case 1473K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1473K-comparison-concentration prov:generated d:baker-1977-case-1473K-comparison-concentration-deviation .
+d:baker-1977-case-1373K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1373K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1373K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1373K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1373K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1373K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1373K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1373K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1373K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-31.293064102564102"^^xsd:double ;
+	skos:prefLabel "deviation, case 1373K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1373K-comparison-concentration prov:generated d:baker-1977-case-1373K-comparison-concentration-deviation .
+d:baker-1977-case-1373K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1373K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1373K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1373K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1373K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1373K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1373K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1373K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1373K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -39.153757142857142857 ;
+	skos:prefLabel "deviation, case 1373K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1373K-comparison-swelling prov:generated d:baker-1977-case-1373K-comparison-swelling-deviation .
+d:baker-1977-case-1373K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1373K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1373K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1373K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1373K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1373K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1373K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1373K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1373K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -4.229566666666666666 ;
+	skos:prefLabel "deviation, case 1373K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1373K-comparison-radius prov:generated d:baker-1977-case-1373K-comparison-radius-deviation .
+d:baker-1977-case-1273K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-swelling-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1273K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1273K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1273K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1273K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1273K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1273K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -48.775283333333333333 ;
+	skos:prefLabel "deviation, case 1273K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1273K-comparison-swelling prov:generated d:baker-1977-case-1273K-comparison-swelling-deviation .
+d:baker-1977-case-1273K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-concentration-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1273K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1273K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1273K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1273K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1273K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1273K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-32.00109195402298"^^xsd:double ;
+	skos:prefLabel "deviation, case 1273K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1273K-comparison-concentration prov:generated d:baker-1977-case-1273K-comparison-concentration-deviation .
+d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-judgment ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1273K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1273K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1273K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1273K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -9.327072727272727272 ;
+	skos:prefLabel "deviation, case 1273K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1273K-comparison-radius prov:generated d:baker-1977-case-1273K-comparison-radius-deviation .
+d:baker-1977-validation-domain-temperature dcterms:description "minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+	qudt:unit unit:K ;
+	schema:maxValue 2073 ;
+	schema:minValue 1273 ;
+	schema:propertyID sciantix-variable:history_variable:temperature ;
+	skos:prefLabel "temperature range, Baker 1977 validation domain"@en ;
+	a val:Range .
+d:baker-1977-validation-domain ssn-system:inCondition d:baker-1977-validation-domain-temperature .
+d:baker-1977-validation-domain-fission-rate dcterms:description "minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+	qudt:unit nmunit:FissionPerM3PerSec ;
+	schema:maxValue "10000000000000000000"^^xsd:double ;
+	schema:minValue "10000000000000000000"^^xsd:double ;
+	schema:propertyID sciantix-variable:history_variable:fission-rate ;
+	skos:prefLabel "fission rate range, Baker 1977 validation domain"@en ;
+	a val:Range .
+d:baker-1977-validation-domain ssn-system:inCondition d:baker-1977-validation-domain-fission-rate .
+d:baker-1977-validation-domain-time dcterms:description "minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+	qudt:unit unit:HR ;
+	schema:maxValue 5500 ;
+	schema:minValue 5500 ;
+	schema:propertyID sciantix-variable:history_variable:time ;
+	skos:prefLabel "time range, Baker 1977 validation domain"@en ;
+	a val:Range .
+d:baker-1977-validation-domain ssn-system:inCondition d:baker-1977-validation-domain-time .
+d:baker-1977-validation-domain-hydrostatic-stress dcterms:description "minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
+	qudt:unit unit:MegaPA ;
+	schema:maxValue 0 ;
+	schema:minValue 0 ;
+	schema:propertyID sciantix-variable:history_variable:hydrostatic-stress ;
+	skos:prefLabel "hydrostatic stress range, Baker 1977 validation domain"@en ;
+	a val:Range .
+d:baker-1977-validation-domain ssn-system:inCondition d:baker-1977-validation-domain-hydrostatic-stress .

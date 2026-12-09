@@ -1,0 +1,28 @@
+caseId,quantity,measured,computed,deviationPct
+test_Baker1977__1273K,Intragranular bubble concentration,8.700e+23,5.916e+23,-32.001
+test_Baker1977__1273K,Intragranular bubble radius,0.000,0.000,-9.327
+test_Baker1977__1273K,Intragranular gas bubble swelling,0.060,0.031,-48.775
+test_Baker1977__1373K,Intragranular bubble concentration,7.800e+23,5.359e+23,-31.293
+test_Baker1977__1373K,Intragranular bubble radius,0.000,0.000,-4.230
+test_Baker1977__1373K,Intragranular gas bubble swelling,0.070,0.043,-39.154
+test_Baker1977__1473K,Intragranular bubble concentration,7.000e+23,4.900e+23,-30.005
+test_Baker1977__1473K,Intragranular bubble radius,0.000,0.000,-0.497
+test_Baker1977__1473K,Intragranular gas bubble swelling,0.080,0.056,-30.592
+test_Baker1977__1573K,Intragranular bubble radius,0.000,0.000,6.112
+test_Baker1977__1573K,Intragranular bubble concentration,6.400e+23,4.376e+23,-31.630
+test_Baker1977__1573K,Intragranular gas bubble swelling,0.090,0.075,-16.540
+test_Baker1977__1673K,Intragranular bubble concentration,5.700e+23,3.828e+23,-32.849
+test_Baker1977__1673K,Intragranular bubble radius,0.000,0.000,7.996
+test_Baker1977__1673K,Intragranular gas bubble swelling,0.120,0.103,-13.835
+test_Baker1977__1773K,Intragranular bubble concentration,5.300e+23,3.410e+23,-35.669
+test_Baker1977__1773K,Intragranular gas bubble swelling,0.150,0.133,-11.564
+test_Baker1977__1773K,Intragranular bubble radius,0.000,0.000,10.874
+test_Baker1977__1873K,Intragranular bubble radius,0.000,0.000,9.650
+test_Baker1977__1873K,Intragranular bubble concentration,4.800e+23,3.095e+23,-35.523
+test_Baker1977__1873K,Intragranular gas bubble swelling,0.180,0.161,-10.636
+test_Baker1977__1973K,Intragranular bubble radius,0.000,0.000,5.502
+test_Baker1977__1973K,Intragranular bubble concentration,4.400e+23,2.856e+23,-35.092
+test_Baker1977__1973K,Intragranular gas bubble swelling,0.240,0.187,-22.091
+test_Baker1977__2073K,Intragranular gas bubble swelling,0.310,0.201,-35.200
+test_Baker1977__2073K,Intragranular bubble radius,0.000,0.000,-3.642
+test_Baker1977__2073K,Intragranular bubble concentration,3.800e+23,2.744e+23,-27.777

@@ -1,0 +1,50 @@
+# Validation dataset: White (2004), intergranular gas swelling, 43 cases.
+# Read by regression/core/semantic (export.py, preflight.py). The values
+# reproduce the files written by semantic_export.py of mapping/v0.6.
+
+[dataset]
+case_prefix = "test_White2004_"
+node_prefix = ""                     # d:case-4000-1, d:validation-procedure, ...
+slug = "white-2004"                  # d:white-2004-dataset, -validation-matrix, -validation-domain
+title = "White 2004"                 # "White 2004 validation matrix"
+# first = publication (primary source of the measured values)
+sources = [
+  "https://doi.org/10.1016/j.jnucmat.2003.10.008",            # White (2004)
+  "https://www.oecd-nea.org/tools/abstract/detail/nea-1705",  # IFPE/CAGR-UOX-SWELL
+]
+publication_label = "White (2004)"
+matrix_source = "https://www.oecd-nea.org/tools/abstract/detail/nea-1705"
+matrix_comment = "Members: the White cases of regression/white with an output.txt."
+procedure_label = "separate-effect validation of SCIANTIX on White (2004)"
+comparison_description = "Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x 100."
+
+[measurements]
+prefix = "white-measurement"
+namespace = "https://w3id.org/nm-kos/sciantix/white-measurement#"   # provisional (D1)
+key = "case_id"                      # first column of the files = case folder name
+output = "white_experimental_measurements.jsonld"
+label = "White intergranular swelling validation targets for SCIANTIX regression cases"
+identifier = "white-2004-intergranular-swelling-validation-targets"
+description = "Case-level intergranular gas swelling values used by the SCIANTIX White regression parity workflow."
+
+[validation]
+output = "white_validation.jsonld"
+
+[provenance]
+repository = "https://github.com/sciantix/sciantix-official"
+ref = "HEAD"                         # or a commit; env SCIANTIX_EXPORT_REF or --ref override it
+
+[criterion]
+iri = "d:criterion-factor-2"
+label = "factor-2 band"
+min = "-50.0"
+max = "100.0"
+comment = "-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (regression/core/plot.py, lines 68-71)."
+
+[[observable]]
+variable = "sciantix-variable:state_variable:intergranular-gas-swelling"
+column = "Intergranular gas swelling (/)"
+scale = "100"
+unit = "unit:PERCENT"
+file = "data/ig_swelling.txt"
+scope_note = "The code gives the swelling as a fraction, not as a percentage (column 'Intergranular gas swelling (/)'); the computed value is multiplied by 100."

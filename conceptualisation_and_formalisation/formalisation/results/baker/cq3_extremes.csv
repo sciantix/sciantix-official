@@ -1,0 +1,109 @@
+parameter,caseId,deviationPct,outcome,peak,rangeMin,rangeMax,position
+Fission rate,test_Baker1977__1273K,-32.001,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1273K,-9.327,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1273K,-48.775,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1373K,-39.154,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1373K,-4.230,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1373K,-31.293,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1473K,-0.497,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1473K,-30.592,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1473K,-30.005,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1573K,6.112,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1573K,-31.630,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1573K,-16.540,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1673K,-32.849,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1673K,7.996,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1673K,-13.835,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1773K,-11.564,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1773K,10.874,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1773K,-35.669,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1873K,9.650,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1873K,-10.636,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1873K,-35.523,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1973K,-22.091,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1973K,5.502,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__1973K,-35.092,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__2073K,-35.200,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__2073K,-3.642,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Fission rate,test_Baker1977__2073K,-27.777,satisfactory,1.000e+19,1.000e+19,1.000e+19,
+Hydrostatic stress,test_Baker1977__1273K,-48.775,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1273K,-32.001,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1273K,-9.327,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1373K,-4.230,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1373K,-31.293,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1373K,-39.154,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1473K,-0.497,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1473K,-30.592,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1473K,-30.005,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1573K,-31.630,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1573K,6.112,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1573K,-16.540,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1673K,7.996,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1673K,-32.849,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1673K,-13.835,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1773K,-35.669,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1773K,-11.564,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1773K,10.874,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1873K,9.650,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1873K,-10.636,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1873K,-35.523,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1973K,-22.091,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1973K,5.502,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__1973K,-35.092,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__2073K,-3.642,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__2073K,-27.777,satisfactory,0,0,0,
+Hydrostatic stress,test_Baker1977__2073K,-35.200,satisfactory,0,0,0,
+Temperature,test_Baker1977__1273K,-9.327,satisfactory,1273,1273,2073,0.000
+Temperature,test_Baker1977__1273K,-48.775,satisfactory,1273,1273,2073,0.000
+Temperature,test_Baker1977__1273K,-32.001,satisfactory,1273,1273,2073,0.000
+Temperature,test_Baker1977__1373K,-31.293,satisfactory,1373,1273,2073,0.125
+Temperature,test_Baker1977__1373K,-4.230,satisfactory,1373,1273,2073,0.125
+Temperature,test_Baker1977__1373K,-39.154,satisfactory,1373,1273,2073,0.125
+Temperature,test_Baker1977__1473K,-0.497,satisfactory,1473,1273,2073,0.250
+Temperature,test_Baker1977__1473K,-30.592,satisfactory,1473,1273,2073,0.250
+Temperature,test_Baker1977__1473K,-30.005,satisfactory,1473,1273,2073,0.250
+Temperature,test_Baker1977__1573K,6.112,satisfactory,1573,1273,2073,0.375
+Temperature,test_Baker1977__1573K,-31.630,satisfactory,1573,1273,2073,0.375
+Temperature,test_Baker1977__1573K,-16.540,satisfactory,1573,1273,2073,0.375
+Temperature,test_Baker1977__1673K,-32.849,satisfactory,1673,1273,2073,0.500
+Temperature,test_Baker1977__1673K,7.996,satisfactory,1673,1273,2073,0.500
+Temperature,test_Baker1977__1673K,-13.835,satisfactory,1673,1273,2073,0.500
+Temperature,test_Baker1977__1773K,-11.564,satisfactory,1773,1273,2073,0.625
+Temperature,test_Baker1977__1773K,10.874,satisfactory,1773,1273,2073,0.625
+Temperature,test_Baker1977__1773K,-35.669,satisfactory,1773,1273,2073,0.625
+Temperature,test_Baker1977__1873K,-35.523,satisfactory,1873,1273,2073,0.750
+Temperature,test_Baker1977__1873K,9.650,satisfactory,1873,1273,2073,0.750
+Temperature,test_Baker1977__1873K,-10.636,satisfactory,1873,1273,2073,0.750
+Temperature,test_Baker1977__1973K,-22.091,satisfactory,1973,1273,2073,0.875
+Temperature,test_Baker1977__1973K,5.502,satisfactory,1973,1273,2073,0.875
+Temperature,test_Baker1977__1973K,-35.092,satisfactory,1973,1273,2073,0.875
+Temperature,test_Baker1977__2073K,-3.642,satisfactory,2073,1273,2073,1.000
+Temperature,test_Baker1977__2073K,-27.777,satisfactory,2073,1273,2073,1.000
+Temperature,test_Baker1977__2073K,-35.200,satisfactory,2073,1273,2073,1.000
+Time,test_Baker1977__1273K,-32.001,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1273K,-9.327,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1273K,-48.775,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1373K,-4.230,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1373K,-31.293,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1373K,-39.154,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1473K,-0.497,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1473K,-30.592,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1473K,-30.005,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1573K,-16.540,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1573K,6.112,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1573K,-31.630,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1673K,-13.835,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1673K,7.996,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1673K,-32.849,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1773K,-11.564,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1773K,10.874,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1773K,-35.669,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1873K,-10.636,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1873K,-35.523,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1873K,9.650,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1973K,-22.091,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1973K,5.502,satisfactory,5500,5500,5500,
+Time,test_Baker1977__1973K,-35.092,satisfactory,5500,5500,5500,
+Time,test_Baker1977__2073K,-3.642,satisfactory,5500,5500,5500,
+Time,test_Baker1977__2073K,-27.777,satisfactory,5500,5500,5500,
+Time,test_Baker1977__2073K,-35.200,satisfactory,5500,5500,5500,
