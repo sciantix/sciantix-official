@@ -6,7 +6,7 @@ Turns a SCIANTIX regression group (`regression/<group>`) into the JSON-LD of the
 
 | File | Role |
 |---|---|
-| `dataset.py` | reads `dataset.toml` (Python `tomllib`, no extra package) |
+| `dataset.py` | reads `dataset.toml` (Python `tomllib` on 3.11+; on 3.10, used by the CI, a built-in reader of the same TOML subset; no extra package) |
 | `export.py` | writes, per case, `input.json`, `output.json`, `output.jsonld`, `case_metadata.jsonld`; per dataset, `metadata/experimental/<measurements>.jsonld` and `metadata/validation/<validation>.jsonld` |
 | `preflight.py` | checks that a group has what the graph needs; writes nothing |
 | `acceptance_test.sh` | White unchanged, Baker exported and queried |

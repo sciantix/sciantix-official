@@ -8,11 +8,17 @@ the provenance of the GitHub links. Everything else (node types, structure of
 the graph, rules) is the same for all datasets and stays in ``export.py``.
 
 The configuration is read with ``tomllib`` (Python standard library, 3.11+).
+On Python 3.10 (used by the CI of the repository) a small reader of the
+subset of TOML used by the dataset files takes its place (``_parse_toml``).
 """
 
 import os
 import re
-import tomllib
+try:
+    import tomllib  # Python 3.11+
+except ImportError:  # Python 3.10: see _parse_toml
+    tomllib = None
+import json
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
@@ -101,7 +107,7 @@ def has_config(group: str) -> bool:
 def load(group: str) -> Dataset:
     path = config_path(group)
     with open(path, "rb") as handle:
-        c = tomllib.load(handle)
+        c = tomllib.load(handle) if tomllib else _parse_toml(handle.read().decode("utf-8"))
     d, m, v, p = c["dataset"], c["measurements"], c["validation"], c["provenance"]
     observables = [
         Observable(
@@ -136,3 +142,124 @@ def load(group: str) -> Dataset:
         criterion=c.get("criterion"),
         config_path=path,
     )
+
+
+# ---------------------------------------------------------------------------
+# Reader of the TOML subset used by the dataset files, for Python 3.10, where
+# tomllib is not available. Supported: comments, [table], [[array of tables]],
+# bare keys, basic "..." and literal '...' strings, arrays (also on several
+# lines), integers, floats, true/false. On Python 3.11+ tomllib is used.
+# ---------------------------------------------------------------------------
+
+def _strip_comment(line: str) -> str:
+    out, quote, i = [], None, 0
+    while i < len(line):
+        ch = line[i]
+        if quote:
+            out.append(ch)
+            if quote == '"' and ch == "\\" and i + 1 < len(line):
+                out.append(line[i + 1])
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch == "#":
+            break
+        else:
+            if ch in "\"'":
+                quote = ch
+            out.append(ch)
+        i += 1
+    return "".join(out).strip()
+
+
+def _split_top(text: str) -> List[str]:
+    """Split the inside of an array at the commas outside strings and brackets."""
+    parts, cur, quote, depth, i = [], [], None, 0, 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            cur.append(ch)
+            if quote == '"' and ch == "\\" and i + 1 < len(text):
+                cur.append(text[i + 1])
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+            cur.append(ch)
+        elif ch == "[":
+            depth += 1
+            cur.append(ch)
+        elif ch == "]":
+            depth -= 1
+            cur.append(ch)
+        elif ch == "," and depth == 0:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+        i += 1
+    parts.append("".join(cur))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _toml_value(text: str):
+    text = text.strip()
+    if text.startswith('"'):
+        return json.loads(text)
+    if text.startswith("'"):
+        return text[1:-1]
+    if text.startswith("["):
+        return [_toml_value(p) for p in _split_top(text[1:-1])]
+    if text in ("true", "false"):
+        return text == "true"
+    try:
+        return int(text)
+    except ValueError:
+        return float(text)
+
+
+def _depth(text: str) -> int:
+    """Open brackets outside strings at the end of text."""
+    depth, quote = 0, None
+    for ch in text:
+        if quote:
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+    return depth
+
+
+def _parse_toml(source: str) -> dict:
+    root: dict = {}
+    current = root
+    pending = ""
+    for raw in source.splitlines():
+        line = _strip_comment(raw)
+        if pending:
+            pending += " " + line
+            if _depth(pending) > 0:
+                continue
+            line, pending = pending, ""
+        if not line:
+            continue
+        if line.startswith("[["):
+            current = {}
+            root.setdefault(line[2:-2].strip(), []).append(current)
+            continue
+        if line.startswith("["):
+            current = root.setdefault(line[1:-1].strip(), {})
+            continue
+        key, value = line.split("=", 1)
+        if _depth(value) > 0:
+            pending = line
+            continue
+        current[key.strip()] = _toml_value(value)
+    return root

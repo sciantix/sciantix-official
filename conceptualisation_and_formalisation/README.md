@@ -41,7 +41,7 @@ regression/
 
 ## How to run
 
-Requirements: Python 3.11 or later (`tomllib`), `python3 -m pip install rdflib pyoxigraph`; Graphviz for the figures.
+Requirements: Python 3.10 or later (3.11 or later for `run_cq_all_cases.py --group`, which uses `tomllib`), `python3 -m pip install rdflib pyoxigraph`; Graphviz for the figures. The CI of the repository (`.github/workflows/ci.yml`) runs the regression with Python 3.10 and `--all`: the export runs there too.
 
 ```bash
 # from the repository root
