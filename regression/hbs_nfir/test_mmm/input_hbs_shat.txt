@@ -1,8 +1,18 @@
 # s_hat of MMM for option 4 of SCIANTIX (python3 mmm_surrogate.py --fit pk, 35 runs of the hypercube): copy it as input_hbs_shat.txt into the folder of a case with iHighBurnupStructureFragmentation = 4
 # ln s_hat of the pores of a class ~ normal(mu, sig); mu and ln sig = f(z) with z_d = (x_d - mean_d) / std_d, the inputs x_d clipped to [lower_d, upper_d] (the range of the runs),
 #   f(z) = beta_0 + sum_d beta_d z_d + scale * amplitude2 * sum_j alpha_j exp(-0.5 sum_d ((z_d - z_jd) / length_d)^2)
-# sigma_R (Pa) written by calibrate_sigma_r.py: in the regression cases, the least rms distance from the NFIR release (mmm_outputs/calibration_nfir.txt)
-sigma_R 68300000
+# sigma_R (Pa) and K_low (Pa m^0.5) of the coupled criterion of option 4 (sigma_i >= sigma_R and sigma_i 2 sqrt(R_i / pi) >= K_low,
+#   sigma_i = s_hat (p_i - 2 gamma / R_i - P_h) - P_h): least rms distance from the NFIR release on the disc state, scan of
+#   sigma_R 190-215 MPa x K_low 0.17-0.24 MPa m^0.5 (rms 3.8; the stress criterion alone, 217.1 MPa, gives 5.4)
+# sigma_R_macro (Pa), K_high (Pa m^0.5) and D_perc (/) of the fragmentation (macro-crack fed by the gas the pores still
+#   hold: u - P_h >= sigma_R_macro and 2 (u - P_h) sqrt(a / pi) >= K_high at the same a, once D >= D_perc): sigma_R_macro
+#   the value of sigma_R above, not calibrated [?]; K_high the lowest toughness of the single grains of an irradiated UO2
+#   of Henry et al., J. Nucl. Mater. 538 (2020) 152209, Table 2; D_perc the mean number fraction of broken pores at which
+#   they percolate in the 35 MMM cells of the hypercube (sigma_R and K_low above, 0.187 +/- 0.020)
+sigma_R 200000000
+K_low 200000
+sigma_R_macro 200000000
+K_high 1240000 D_perc 0.187
 inputs 3 xi s u
 mean 0.16111934156378577 0.23552962962962978 -0.092336215658329085
 std 0.080176337013176224 0.1066773414154466 0.48672112691220115

@@ -16,4 +16,5 @@
 # scaling factor - helium production rate
 1.0
 # scaling factor - dummy
-0.12 # sf_hbs_pore_nucleation_rate (NFIR disc: mean pore radius and pore density)
+0.10 # sf_hbs_pore_nucleation_rate (NFIR disc at the end of the base irradiation: f 3.06 and R_V 0.732 um)
+0.05 # sf_hbs_athermal_vacancy_diffusivity (NFIR disc at the end of the base irradiation: f 3.06 and R_V 0.732 um)

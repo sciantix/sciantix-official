@@ -1,22 +1,27 @@
 """
 sciantix regression suite -- HBS fragmentation figures
 
-Compares the cases test_UO2HBS_frag_<option> with the NFIR annealing data in ``data``
-(see data/ReadMe), into ``figures/<option>/``:
+Compares the cases test_<model> (jernkvist, kulacsy, lefm: options 1, 2, 3; j19damage: option 4 with the mean field of
+J19; mmm: option 4 with the s_hat of MMM) with the NFIR annealing data in ``data`` (see data/ReadMe), into
+``figures/<model>/``:
 
     plot_frag_NFIR_temperature.png   annealing temperature history, input vs Fig. 9
     plot_frag_NFIR_release.png       cumulative and instantaneous release vs Fig. 9
     plot_frag_NFIR_pores.png         HBS pore size before/after vs Fig. 12
     plot_frag_NFIR_readme.png        porosity, Xe in grain, FGR, pore pressure vs ReadMe data
     plot_frag_NFIR_xe.png            Xe repartition among the reservoirs vs burnup
-    figures/summary.png              (all four options) cumulative release vs Fig. 9, and pore state at the
+    plot_frag_NFIR_variables_base.png, plot_frag_NFIR_variables_anneal.png
+                                     every variable of the fragmentation model in output.txt, against the burnup in
+                                     the base irradiation and against the time in the anneal
+                                     (utilities/HBFF/fragmentation_variables.py)
+    figures/summary.png              (the five models) cumulative release vs Fig. 9, and pore state at the
                                      end of the base irradiation vs the ReadMe data
 
-Run the case first (build/sciantix.x in the case folder), then this script. With option names as arguments
+Run the case first (build/sciantix.x in the case folder), then this script. With model names as arguments
 (e.g. ``python3 regression/hbs_nfir/plot.py j19damage``) only the figures of those cases are drawn.
 The release is the fraction of the gas produced released during the anneal only
 (the release of the base irradiation is subtracted). The model tracks the mean
-and variance of the Xe atoms per pore. In Fig. 12 the pore sizes of option 4 (j19damage) are its own log-normal
+and variance of the Xe atoms per pore. In Fig. 12 the pore sizes of option 4 (j19damage, mmm) are its own log-normal
 classes, rebuilt from the unvented moments (utilities/HBFF/pore_distribution.py); for options 1, 2, 3 a Gaussian
 diameter distribution is drawn from the two moments.
 """
@@ -32,9 +37,10 @@ DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 
 sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
 from pore_distribution import classes_of_row, read_output, state_of_row  # pore classes of option 4
+from fragmentation_variables import plot_variables
 
 
-CASES = ["test_UO2HBS_frag_jernkvist", "test_UO2HBS_frag_kulacsy", "test_UO2HBS_frag_lefm", "test_UO2HBS_frag_j19damage"]
+MODELS = ["jernkvist", "kulacsy", "lefm", "j19damage", "mmm"]  # the cases test_<model>
 
 # Start of the annealing in the input history (h): the 20 C point after the base irradiation.
 T_ANNEAL_START_H = 38000.01
@@ -93,8 +99,9 @@ def main(FIG_DIR, CASE):
     # ones mix intact and vented pores, whose size does not change) and their porosity N_p w_i V_i is summed per
     # diameter bin. Options 1, 2, 3 give mean and variance of the Xe atoms per pore: the diameter distribution is
     # taken Gaussian with sigma_R = R * CV / 3.
-    with open(os.path.join(CASE, "output.txt"), encoding="utf-8") as f:
-        classes = read_output(os.path.join(CASE, "output.txt")) if "HBS broken fraction - class 0" in f.readline() else None
+    with open(os.path.join(CASE, "input_settings.txt"), encoding="utf-8") as f:
+        option = next(int(l.split()[0]) for l in f if "iHighBurnupStructureFragmentation" in l)
+    classes = read_output(os.path.join(CASE, "output.txt")) if option == 4 else None
     before, after = read_bars("AsIrradiated.txt"), read_bars("PostAnnealing.txt")
     edges = np.arange(len(before) + 1) * BIN_UM
     centers = 0.5 * (edges[:-1] + edges[1:])
@@ -168,6 +175,14 @@ def main(FIG_DIR, CASE):
     fig.tight_layout(); fig.savefig(os.path.join(FIG_DIR, "plot_frag_NFIR_xe.png"), dpi=200); plt.close(fig)
     print("Xe fraction sum (reservoirs, pores included) at end of base irradiation: %.3f" % sum(np.nan_to_num(v)[-1] for _, v in reservoirs))
 
+    # --- every variable of the fragmentation model, base irradiation and anneal
+    rows = np.nonzero(base)[0]
+    plot_variables(os.path.join(CASE, "output.txt"),
+                   (("base", rows, col("Burnup")[rows] / UO2_TO_HM, "Burnup (MWd/kgHM)"),
+                    ("anneal", np.nonzero(sel)[0], tm, "Time from the start of the anneal (min)")),
+                   "NFIR, " + os.path.basename(CASE)[len("test_"):],
+                   os.path.join(FIG_DIR, "plot_frag_NFIR_variables"))
+
 
 def history(case, name, t_start_h, unit, unit_label, window_h=None):
     """Input history of a case: the whole history, and the transient from t_start_h (in unit_label)."""
@@ -184,22 +199,22 @@ def history(case, name, t_start_h, unit, unit_label, window_h=None):
 
 
 def summary(FIG_DIR):
-    """The four options against the annealing data and the ReadMe data, on one page."""
+    """The five models against the annealing data and the ReadMe data, on one page."""
     os.makedirs(FIG_DIR, exist_ok=True)
     cum = read_xy("CumulativeRelease.txt")
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.2))
     a1.plot(cum[:, 0], cum[:, 1], "ko", ms=3, mfc="none", label="Kr-85 (Fig. 9)")
-    for case in CASES:
-        d = np.genfromtxt(os.path.join(SCRIPT_DIR, case, "output.txt"), delimiter="\t", names=True, dtype=float,
+    for model in MODELS:
+        d = np.genfromtxt(os.path.join(SCRIPT_DIR, "test_" + model, "output.txt"), delimiter="\t", names=True, dtype=float,
                           encoding="utf-8", invalid_raise=False)
         names = d.dtype.names
         col = lambda key: d[[n for n in names if n.startswith(key)][0]]
         t, fgr = col("Time"), col("Fission_gas_release") * 100.0
         sel = t >= T_ANNEAL_START_H
-        a1.plot((t[sel] - T_ANNEAL_START_H) * 60.0, fgr[sel] - fgr[sel][0], label=case.replace("test_UO2HBS_frag_", ""))
+        a1.plot((t[sel] - T_ANNEAL_START_H) * 60.0, fgr[sel] - fgr[sel][0], label=model)
         base = t <= T_ANNEAL_START_H
         bu = col("Burnup")[base] / UO2_TO_HM
-        a2.plot(bu, 100 * col("HBS_porosity")[base], label=case.replace("test_UO2HBS_frag_", ""))
+        a2.plot(bu, 100 * col("HBS_porosity")[base], label=model)
         hi = bu > 60
         a3.plot(bu[hi], col("HBS_pore_pressure")[base][hi] / 1e6)
     a1.set_xlabel("Time (min)"); a1.set_ylabel("Cumulative release (% of produced)")
@@ -212,13 +227,13 @@ def summary(FIG_DIR):
 
 
 if __name__ == "__main__":
-    # options named on the command line (e.g. "j19damage"): the figures of those cases only;
-    # no argument: every case, the summary of the four options and the input history
-    selected = ["test_UO2HBS_frag_" + name for name in sys.argv[1:]] or CASES
-    for case in selected:
-        FIG_DIR = os.path.join(SCRIPT_DIR, "figures", case.replace("test_UO2HBS_frag_", ""))
-        CASE = os.path.join(SCRIPT_DIR, case)
-        main(FIG_DIR, CASE)
+    # models named on the command line (e.g. "j19damage"): the figures of those cases only;
+    # no argument: every case, the summary of the five models and the input history
+    missing = [name for name in sys.argv[1:] if name not in MODELS]
+    if missing:
+        raise SystemExit("no case for %s; the models: %s" % (", ".join(missing), ", ".join(MODELS)))
+    for model in sys.argv[1:] or MODELS:
+        main(os.path.join(SCRIPT_DIR, "figures", model), os.path.join(SCRIPT_DIR, "test_" + model))
     if not sys.argv[1:]:
         summary(os.path.join(SCRIPT_DIR, "figures"))
-        history("test_UO2HBS_frag_kulacsy", "NFIR", T_ANNEAL_START_H, 60.0, "min")
+        history("test_kulacsy", "NFIR", T_ANNEAL_START_H, 60.0, "min")
