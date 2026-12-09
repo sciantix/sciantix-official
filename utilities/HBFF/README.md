@@ -10,7 +10,7 @@ Contents: [1 Summary](#1-summary-and-status) · [2 Map](#2-map-of-the-work) · [
 · [4 Design of the runs](#4-design-of-the-mmm-runs) · [5 Geometry](#5-geometry-mérope) · [6 Mesh](#6-mesh-gmsh)
 · [7 Solver](#7-solver-mmm-test-polybubble) · [8 Split and cluster](#8-mesh-split-and-cluster-runs)
 · [9 Results](#9-results) · [10 How to proceed](#10-how-to-proceed) · [11 How to run](#11-how-to-run)
-· [12 Errors found](#12-errors-and-inconsistencies-found) · [A Literature review](#appendix-a--literature-review)
+· [12 Errors found](#12-errors-and-inconsistencies-found) · [Literature review](literature_review/literature_review.tex) (separate file; defines J19, J20, K15)
 
 ---
 
@@ -33,7 +33,7 @@ cubes of random pores that have the size distribution SCIANTIX sees, with its sc
 | $\hat s$ of run NFIR as SCIANTIX needs it (log-normal per class) | [TBC, FUTURE] done (`mmm_surrogate.py <run_NFIR>` prints the classes); the open-loop replay of the anneal ($\sigma_R$ ≈ 219–224 MPa) was removed on 17/11 (section 9.8) |
 | Latin hypercube: geometry | 20 cubes written at unit pressure (`.geo`) and 20 with the class pressures; **gmsh running on Pleiades (10/11)**; nothing solved yet. **02/12: all 35 runs solved** at f = 1 (one cube of 30 µm each): pk at zero strain, then the stress-free state `pk_matrix` (section 4), `results/lhs_2dec` |
 | surrogate over the runs of the hypercube, its metrics | done 17/11 on the 20 runs (section 9.9); **02/12: pk surrogate of (ξ, s, u) on the 35 stress-free runs**, error of x 1.53 % rms (noise of the tables 0.80 %) |
-| surrogate in the C++ (closed loop), $\sigma_R$ on NFIR | done 17/11: option 4 reads `input_hbs_shat.txt`; $\sigma_R$ = 222 MPa (pk), case `test_UO2HBS_frag_mmm_pk` (section 9.10). **24/11: this $\sigma_R$ belongs to the gas closure with $P_h$ = 70 MPa; with the current NFIR case (pressure closure, $P_h=0$, nucleation × 0.12) the MMM case releases nothing, and its ξ = 0.255 is outside the 20 runs (ξ ≤ 0.18: the surrogate is clipped) (section 3.4): $\sigma_R$ to recalibrate**. 26/11: surrogate refitted with $p_m$; `calibrate_sigma_r.py` finds no release in its whole scan (150–350 MPa) and stops at the lower edge, 150.3 MPa (a placeholder, not a calibration). **02/12:** with the pk surrogate of the 35 runs the clipped surrogate broke every pore at the onset of the HBS below 71 MPa; option 4 now breaks no new pore while (ξ, s) is outside the range of the runs: $\sigma_R$ = **68.3 MPa** (pk), rms 2.91 points against 7.36 for J19, release 27.4 % (29.8 % measured); the same surrogate the way of D5.2 gives 308.5 MPa (section 9.10). 03/12: the unit surrogate and its case `_mmm_unit` removed: SCIANTIX uses the pk surrogate of the hypercube |
+| surrogate in the C++ (closed loop), $\sigma_R$ on NFIR | done 17/11: option 4 reads `input_hbs_shat.txt`; $\sigma_R$ = 222 MPa (pk), case `test_UO2HBS_frag_mmm_pk` (section 9.10). **24/11: this $\sigma_R$ belongs to the gas closure with $P_h$ = 70 MPa; with the current NFIR case (pressure closure, $P_h=0$, nucleation × 0.12) the MMM case releases nothing, and its ξ = 0.255 is outside the 20 runs (ξ ≤ 0.18: the surrogate is clipped) (section 3.4): $\sigma_R$ to recalibrate**. 26/11: surrogate refitted with $p_m$; `calibrate_sigma_r.py` finds no release in its whole scan (150–350 MPa) and stops at the lower edge, 150.3 MPa (a placeholder, not a calibration). **02/12:** with the pk surrogate of the 35 runs the clipped surrogate broke every pore at the onset of the HBS below 71 MPa; option 4 now breaks no new pore while (ξ, s) is outside the range of the runs: $\sigma_R$ = **68.3 MPa** (pk), rms 2.91 points against 7.36 for J19, release 27.4 % (29.8 % measured); the same surrogate the way of D5.2 gives 308.5 MPa (section 9.10). 03/12: the unit surrogate and its case `_mmm_unit` removed: SCIANTIX uses the pk surrogate of the hypercube. **03/12:** `_mmm_pk_disc` starts the anneal from the measured pores (`input_hbs_pore_state.txt`, section 3.7): $\sigma_R$ = 217.1 MPa, rms 5.44 |
 | $\sigma_R$ on a second test (Hiernaut 2008) | not started |
 
 **Decisions taken.**
@@ -66,7 +66,7 @@ Three repositories and one results folder, all under `~/mmm`.
 ├── sciantix-official/utilities/HBFF/      (this folder; branch development/HBSformation-EC)
 │   ├── README.md                 this report
 │   ├── pore_distribution.py      pore classes of option 4, figures, design of the MMM runs
-│   ├── runHBFF.sh                build + regression case against its gold + figures
+│   ├── runHBSfragmentation.sh    build + every fragmentation case against its gold + Python checks and figures
 │   ├── mmm_inputs/               run_NFIR.txt, run_R00…R19.txt, index.txt   (written by pore_distribution.py)
 │   ├── mmm_surrogate.py          pores.csv of a run → log-normal of s_hat per class (printed, plot); --fit: from the
 │   │                             pores.csv of the runs, surrogate, its metrics, the file for SCIANTIX
@@ -123,7 +123,7 @@ Three repositories and one results folder, all under `~/mmm`.
 | 10 | reduction, check of one run | `mmm_surrogate.py ROOT` (HBFF) | `pores.csv`, `index.txt` | printed: u = ln(R/R_V), μ, σ of ln ŝ per class, closure, cubes per run; `mmm_outputs/shat_<id>.png` |
 | 11 | surrogate | `mmm_surrogate.py --fit LHS` (HBFF) | `pores.csv` of the runs (the reduction of 10), `index.txt` | `surrogate_pk.txt/png`, `surrogate_pk_sciantix.txt`: leave one run out, baselines, noise, learning curve (section 9.9) |
 | 12 | C++ | `src/models/HighBurnupStructureFragmentation.C` (option 4) | `input_hbs_shat.txt` in the folder of the case (= `surrogate_<load>_sciantix.txt`) | b*_i of every class from the surrogate, closed loop; without the file the mean field of J19 |
-| 13 | $\sigma_R$ | `calibrate_sigma_r.py` (HBFF) | `surrogate_<load>_sciantix.txt`, inputs of the J19 case of NFIR | `calibration_nfir.txt/png`; the calibrated file in `regression/hbs_nfir/test_UO2HBS_frag_mmm_<load>/` |
+| 13 | $\sigma_R$ | `calibrate_sigma_r.py` (HBFF) | `surrogate_<load>_sciantix.txt`, inputs of the J19 case of NFIR | `calibration_nfir.txt/png`; the calibrated file in `regression/hbs_nfir/test_UO2HBS_frag_mmm_<case>/` (`pk`, `pk_disc`) |
 
 ROOT is a run folder holding `side<L>_seed<NN>` (one cube per seed) and `side<L>_seed01_<variant>` (the pores of seed 1 on another mesh). The folder name carries the choices: side, mesh size next to the pores, mesh rule, δ.
 
@@ -158,11 +158,11 @@ with ξ = 0.305 and $6.6\times10^{17}$ pores/m³ of $R_V$ = 0.48 µm, and with o
 MWd/kgUO2; with × 0.12 the pore density and $R_V$ come near those of the disc, the porosity and the gas density do not
 (section 3.4). Gates:
 
-1. gold files: `python3 -m regression.runner --hbs_nfir.j19damage` (and `--hbs_nfir.mmm_pk`: the same inputs with the ŝ of MMM, section 9.10). Without `input_hbs_shat.txt` the J19 case is identical byte by byte to its gold of before the MMM criterion (checked 17/11);
-2. until 17/11, a transcription: `pore_distribution.py` replayed the case and compared C++ and Python at every step (agreement $2\times10^{-7}$). Removed on 17/11 so that the equations of option 4 are written once, in the C++; `pore_distribution.py` now checks only its `STATES` against `output.txt` (it also rewrites `mmm_inputs/`: see the warning in section 11.4);
+1. gold files: `python3 -m regression.runner --hbs_nfir.j19damage` (and `--hbs_nfir.mmm_pk`: the same inputs with the ŝ of MMM, section 9.10; it also runs `_mmm_pk_disc`, the same with the measured pores at the end of base, section 3.7). Without `input_hbs_shat.txt` the J19 case is identical byte by byte to its gold of before the MMM criterion (checked 17/11);
+2. until 17/11, a transcription: `pore_distribution.py` replayed the case and compared C++ and Python at every step (agreement $2\times10^{-7}$). Removed on 17/11 so that the equations of option 4 are written once, in the C++; `pore_distribution.py` now checks only its `STATES` against `output.txt` (with `--mmm-inputs` it also rewrites `mmm_inputs/`: see the warning in section 11.4);
 3. options 1, 2, 3 do not use the classes: their outputs are identical byte by byte with and without option 4.
 
-`./utilities/HBFF/runHBFF.sh` does 1 on the three cases, the check of `STATES` and the figures (choices BUILD, RUN, GOLD at its top).
+`./utilities/HBFF/runHBSfragmentation.sh` runs every fragmentation case (suites hbs_nfir, hbs_bianco2015, hbs_hiernaut2008, hbs_turnbull2015, five models each), the check of `STATES` and the figures (options `--no-build`, `--no-run`, `--no-figures`, `--gold`, `--long`, `--mmm-tree`, and `<suite>.<case>` to run single cases; usage at its top).
 
 ### 3.2 Equations
 
@@ -328,7 +328,8 @@ inside) and $\sigma_R$ = 68.3 MPa: release 27.4 %, T at 10 % / 50 % of it 1240 /
 - $\hat s$ in the code is the mean field; the MMM runs are unconfined and the same $\hat s$ is used under confinement;
 - no cascade: after a rupture the pressure of the broken pore is not removed from the load of its neighbours;
 - the criterion acts on the modelled pore state, not on the measured one: on NFIR 2.2 times the porosity and 0.35
-  times the gas density of the disc (section 3.4);
+  times the gas density of the disc (section 3.4); since 03/12 `_mmm_pk_disc` starts the anneal from the measured
+  pores, with the gas of SCIANTIX (section 3.7);
 - $\sigma_R$ of either pair has no direct physical meaning (it absorbs toughness and the spherical idealisation);
 - $\tau$ borrowed, no heating-rate dependence; $d$ is a crack spacing with no lower bound.
 
@@ -408,6 +409,46 @@ that would give f = 1 at $P_h=0$:
 > `classes_pressure_measured.png`: f of the measured pores (bar: $P_h$ from 70 to 0 MPa, dot at 30 MPa; open dots:
 > the Soave pressure of D21) and of the SCIANTIX state (square: nucleation × 0.12, triangle: × 1); grey band,
 > between equilibrium and punching, $c_{dp}=G(T)\,b$ of NEA at the T of each pore.
+
+### 3.7 Measured pore state at the start of the anneal (`input_hbs_pore_state.txt`, 03/12)
+
+Option 4 can start a transient from measured pores instead of the state of the porosity model. With
+`input_hbs_pore_state.txt` in the folder of a case (read once; keywords in this order, `#` starts a comment):
+
+```
+time 38000          # (h) the step that reaches this time: the end of the base irradiation of NFIR
+porosity 0.1138     # xi_d
+radius 0.7320e-6    # R_d (m), radius of the mean pore volume
+width 0.3636        # s_d, standard deviation of ln R
+```
+
+at the step that reaches `time` the HBS pores are set to
+
+$$V=\tfrac43\pi R_d^3,\qquad N_p=\xi_d/V,\qquad \bar n=A/N_p,\qquad n_v=\bigl(V-\bar n\,v_{Xe}(T)\bigr)/\Omega_{Sch},$$
+
+with $A$, the Xe of the pores, kept: the Xe balance and the release do not change at that step. The population is
+intact ($\beta_i=0$, $S=S_2=1$, $D=G=0$; what broke before is forgotten), the classes of that step are built with
+$s=s_d$ instead of the root on Var(n), and Var(n) is set from them; the criterion then acts on them in the same step.
+From the next step the porosity model evolves the state (out of pile: absorption and emission of vacancies only) and
+option 4 finds s from Var(n) as at every step. Without the file nothing changes (every other case identical byte by
+byte, checked 03/12); with another option the run stops.
+
+**NFIR.** `regression/hbs_nfir/test_UO2HBS_frag_mmm_pk_disc` is `_mmm_pk` with the disc as irradiated (log-normal
+fit of `nfir_disc()` in `pore_distribution.py`) at the end of the base irradiation (903 K). With the Xe of SCIANTIX
+($A=5.90\times10^{26}$ m⁻³):
+
+| state | ξ | $R_V$ (µm) | $N_p$ (m⁻³) | $\bar n$ | CV$_n$ | $\bar\eta$ | s | f |
+|---|---|---|---|---|---|---|---|---|
+| SCIANTIX, end of base | 0.255 | 0.86 | $9.5\times10^{16}$ | $6.24\times10^{9}$ | 0.55 | 0.055 | 0.235 | 1.03 |
+| disc state set (`_mmm_pk_disc`) | 0.114 | 0.73 | $6.9\times10^{16}$ | $8.52\times10^{9}$ | 1.02 | 0.122 | 0.364 | 3.06 |
+| NFIR disc, measured | 0.114 | 0.73 | $6.9\times10^{16}$ | $1.08\times10^{10}$ | | 0.155 | 0.36 | 4.57 |
+
+Why: the anneal is decoupled from the porosity of the base irradiation (2.2 times the measured porosity, section 3.4,
+item 9). The other way, revising porosity model 3 (new pores without vacancies, error 37, and the athermal term of
+$D_{gb}^v$ × 0.05 for NFIR: ξ 0.108, η 0.130, f 2.96, $\sigma_R$ 209.3 MPa), was tried on 03/12 and reverted.
+Limits: the gas density stays that of SCIANTIX, η 0.122 against 0.155 (the measured gas, $7.5\times10^{26}$ m⁻³, is
+more than all the Xe SCIANTIX produces in the case, $7.4\times10^{26}$); only option 4; at another T the width comes
+from the conserved Var(n) through the closure; the state is set in one step. $\sigma_R$ of the two cases: section 9.10.
 
 ---
 
@@ -972,8 +1013,12 @@ points (R17).
 (ξ, s, u), $\bar\eta$ out; 243 classes with ≥ 3 pores; `analyse_lhs.sh`, `mmm_outputs/surrogate_pk.txt`): error of x
 rms 1.53 %, worst −7.1 % (R01, FGR 75 %) and −5.6 % (R17), both at ξ ≤ 0.032; FGR curve 3.1 / 11.1 points; trend only
 6.49 %, no state 11.79 %; noise of the tables 0.80 %, error above it 1.31 %; skill 0.983; 90 % of the errors within 2
-predicted std (rms of error/std 1.17); learning curve 4.2 / 2.4 / 2.8 / 1.5 / 1.5 % with 8 / 11 / 14 / 17 / 34 runs,
-flat from 17. Inputs: μ grows with u (+0.23 per standard deviation) and ξ (+0.09), ln σ falls with ξ (−0.37). No pk
+predicted std (rms of error/std 1.17); learning curve (03/12: 20 random draws per size, sizes 20, 25, 30 added) 3.73 /
+2.70 / 2.21 / 1.76 / 1.41 / 1.60 / 1.13 % with 8 / 11 / 14 / 17 / 20 / 25 / 30 runs, 1.53 % leave one run out (34): still
+falling (the 5 draws of 02/12, sizes up to 17 only, looked flat from 17). The step from 30 to 34 is the test set: R01 and R17
+(ξ 0.024, 0.032) carry 64 % of the mean square error of the leave one run out, and are among the predicted runs in 3 of
+the 20 draws of 30 (the dots at 1.8–2.2 %), in every leave one run out. Without them the error is 0.95 % (noise 0.72 %);
+by ξ: 3.99 % below 0.05 (4 runs, noise 1.65 %), 0.98 % from 0.05 to 0.18 (noise 0.81 %), 0.47 % above (noise 0.25 %). Inputs: μ grows with u (+0.23 per standard deviation) and ξ (+0.09), ln σ falls with ξ (−0.37). No pk
 run of NFIR (`NFIR_RUN` empty in `analyse_lhs.sh`: its run is at one pressure). The table below is the fit of 17/11
 (with $h$):
 
@@ -1014,6 +1059,30 @@ The leave-one-run-out numbers are those of 12/11 (same rms at every level): the 
 
 ### 9.10 SCIANTIX with the ŝ of MMM, closed loop: $\sigma_R$ on the NFIR anneal (`calibration_nfir.txt`, 17/11)
 
+**03/12: the measured pores at the start of the anneal** (`_mmm_pk_disc`, section 3.7), same pk surrogate, scan
+30–350 MPa; the calibration counts only the $\sigma_R$ with $D_0$ < 0.1, $D_0$ being the largest D before the
+transient (base irradiation and measured state included):
+
+| case | $\sigma_R$ (MPa) | release | rms (points) | $D_0$ | D | G | T at 10 % / 50 % of the release (K) |
+|---|---|---|---|---|---|---|---|
+| J19 mean field | 21 | 28.1 % | 7.36 | 0.026 | 0.560 | 0.363 | 1065 / 1282 |
+| MMM pk, pores of SCIANTIX, least rms | **68.3** | 27.4 % | **2.91** | 0.001 | 0.504 | 0.346 | 1240 / 1387 |
+| MMM pk, pores of the disc, least rms | **217.1** | 25.3 % | 5.44 | 0.034 | 0.568 | 0.323 | 1110 / 1324 |
+| MMM pk, pores of the disc, final release | 211.6 | 29.7 % | 6.78 | 0.042 | 0.622 | 0.380 | 1101 / 1318 |
+| measured (Kr-85) | | 29.8 % | | | | | 1293 / 1426 |
+
+- **$\sigma_R$ three times larger** with the measured pores, 217 against 68 MPa, nearer the 308.5 MPa of the way of
+  D5.2 (measured gas, η 0.155): the pores of the disc state hold 2.2 times the gas density of those of SCIANTIX
+  (η 0.122 against 0.055, f 3.06 against 1.03 at the end of base).
+- **Worse shape.** The release starts earlier and is wider: 183 K before the measured one at 10 % and 102 K at 50 %
+  (pores of SCIANTIX: 53 and 39 K), rms 5.44 against 2.91. With s 0.36 instead of 0.235 the largest classes break
+  first: D rises from ≈ 900 K (`calibration_nfir.png`, top right).
+- **At the measured state** 3.4 % of the pores, the largest, break when it is set at 903 K (0.4 % of the gas), as they
+  would in-pile. Below 175 MPa most of them do (16–100 %) and the anneal releases what the broken population lets
+  through: the second branch of the final release (60 % at 150 MPa), excluded by $D_0$ < 0.1. In the anneal ξ goes
+  from 0.116 to 0.110 at 1474 K, s stays 0.36, f reaches 5.7.
+- **Steep in $\sigma_R$.** Release 40 % at 200 MPa, 31 % at 210, 23 % at 220, 17 % at 230, 8.6 % at 250 MPa.
+
 **02/12: pk surrogate of the 35 stress-free runs**, current NFIR case, `LOADS` = pk only, scan 30–300 MPa. With the
 inputs clipped (as until 02/12) the scan has a cliff at 71.2 MPa: below it every pore breaks at the onset of the HBS
 (base irradiation, 6000–7700 h, ξ ≈ $10^{-4}$, far below the runs, ξ ≥ 0.024: the young pores are small and their net
@@ -1041,7 +1110,8 @@ new pore while ξ or s of the state is outside the range of the runs (section 3.
   0.114 and 0.73 µm on the disc (f 4.57 at 903 K): the same gas in a larger pore volume (item 9 of section 10). The
   $\sigma_R$ of the closed loop absorbs that state; it is not a property of the material.
 
-The regression case `_mmm_pk` holds this surrogate and 68.3 MPa (gold of 02/12); the case with the unit surrogate
+The regression case `_mmm_pk` holds this surrogate and 68.3 MPa (gold of 02/12; `_mmm_pk_disc` the same surrogate and
+217.1 MPa, gold of 03/12); the case with the unit surrogate
 (`_mmm_unit`) was removed on 03/12: SCIANTIX uses the pk surrogate of the hypercube. The text below is of 26/11 and 17/11.
 
 26/11: `calibration_nfir.txt` is rewritten with the surrogate refitted with $p_m$, on the current NFIR case (pressure
@@ -1085,7 +1155,7 @@ $\sigma_R$, which no longer fits: section 3.4).
 ![calibration](mmm_outputs/calibration_nfir.png)
 
 > `calibration_nfir.png` (`calibrate_sigma_r.py`): top, the release of the anneal (J19, MMM pk at the
-> calibrated $\sigma_R$, Kr-85 measured) and D, G on the heat-up; bottom, the rms distance of the release curve and the
+> calibrated $\sigma_R$ from the pores of SCIANTIX and, since 03/12, from the measured pores, Kr-85 measured) and D, G on the heat-up; bottom, the rms distance of the release curve and the
 > final release against $\sigma_R$ (scan and search points).
 
 
@@ -1106,7 +1176,9 @@ $\bar\eta$ dropped); pk at zero strain and in the
 stress-free state $\varepsilon = p_{hyd}(1-\xi)/(3K_{MT})$ for all 35 runs. **02/12:** the 35 runs are solved
 (`results/lhs_2dec`), the pk surrogate is refitted on them (1.53 % rms on x, section 9.9) and $\sigma_R$ = 68.3 MPa on
 NFIR with no rupture outside the range of the runs (section 9.10); 308.5 MPa the way of D5.2. Open: the pore state of
-the NFIR case (item 9), which sets the gap between the two $\sigma_R$; a second test (item 7).
+the NFIR case (item 9), which sets the gap between the two $\sigma_R$; a second test (item 7). **03/12:** the anneal
+from the measured pores, with the Xe of SCIANTIX (`_mmm_pk_disc`, section 3.7): $\sigma_R$ = 217.1 MPa, rms 5.44
+(section 9.10).
 
 | # | decision | options | what the results say | recommendation |
 |---|---|---|---|---|
@@ -1116,9 +1188,9 @@ the NFIR case (item 9), which sets the gap between the two $\sigma_R$; a second 
 | 4 | **Error of the 0.15 µm mesh** | (a) accept; (b) fourth mesh at 0.106 µm on seed 1 (6.36 M vertices, split 38.7 GB, MMM with 2 cores per process); (c) change the quantity (stress on the wall, or an average over a small volume, instead of the maximum over Gauss points) | (b) done 16/11 (section 9.4): from 0.15 to 0.106 µm the classes of the verdict move by ≤ 1.15 %, $x_c$ of the FGR by ≤ 1 %; against h → 0 ≈ 2–3.5 % (Richardson on the large classes, orders 1.0–1.9; not possible on 0.436 and on the classes of 11 pores), always an overestimate and nearly the same in every class | **taken 16/11: (a)**, 0.15 µm for the hypercube, the common bias goes into $\sigma_R$; (c) only if absolute values of ŝ must be quoted to better than ≈ 3 % |
 | 5 | **distMin** | keep 0.3 µm; or one sensitivity run (0.2, 0.4 µm) on NFIR | the onset of the release is made by pores at gaps ≈ distMin; D5.2 never tested it; the hypercube keeps 0.3 µm while $R_V$ is fixed, so distMin/$R_V$ is constant in the design but not in SCIANTIX (0.75 $R_V$ at the modelled radius) | one sensitivity on run NFIR (2 × 1 cube, ≈ 55 core-h) before the surrogate is frozen; report the onset (FGR < 10 %) as uncertain meanwhile |
 | 6 | **Surrogate** | Gaussian process of μ and σ of ln ŝ on (ξ, s, u) [+ $\bar\eta$ with plan B], tabulated on a regular grid for a linear interpolation in the C++ | on run NFIR μ varies by 0.07 and σ by 0.06 over the classes: a smooth, weak dependence on u; the 7 log-normals reproduce the FGR within 4.4 points | **taken 17/11**: the Gaussian process is evaluated in the C++ (no grid: SCIANTIX uses the model the metrics of section 9.9 describe), from `input_hbs_shat.txt` written by `mmm_surrogate.py --fit`, with test points checked at reading; the criterion is written only in the C++ (the Python transcription was removed on 17/11) |
-| 7 | **$\sigma_R$** | 275 (D5.2) or recalibrated | closed loop on NFIR (17/11, section 9.10): 222.2 MPa (pk, rms 4.4), pk gets the shape. 02/12 (35 stress-free pk runs, current case): 68.3 MPa closed loop (rms 2.91), 308.5 MPa open loop as D5.2 | a second test before any claim: Hiernaut 2008 (digitised in `regression/hbs_hiernaut`, no option 4 case yet), the inner and outer parts with their ξ |
+| 7 | **$\sigma_R$** | 275 (D5.2) or recalibrated | closed loop on NFIR (17/11, section 9.10): 222.2 MPa (pk, rms 4.4), pk gets the shape. 02/12 (35 stress-free pk runs, current case): 68.3 MPa closed loop (rms 2.91), 308.5 MPa open loop as D5.2. 03/12: 217.1 MPa closed loop from the measured pores (`_mmm_pk_disc`, rms 5.44) | a second test before any claim: Hiernaut 2008 (digitised in `regression/hbs_hiernaut`, no option 4 case yet), the inner and outer parts with their ξ |
 | 8 | **Fragment size** | keep $d=2R_{WS}/D$, or use the MMM geometry | SCIANTIX's $d$ corresponds to a cracked zone ≈ $R_{WS}$; broken pores are grouped | redo `npoint.py` with δ = 0.15; test $k_i$ = gap/R from `pores.csv` (no free parameter) |
-| 9 | **Porosity of the NFIR case** (24/11) | (a) keep $P_h=0$ + nucleation × 0.12 and extend the runs in ξ; (b) revise the porosity model (gas and vacancies of the pores); (c) an in-pile $P_h$ | with $P_h=0$ SCIANTIX gives ξ = 0.255 (0.305 without the factor) against 0.114 measured, and η = 0.055 against 0.155: 2.2 times the pore volume with a third of the gas density; the release of the anneal is close (28.1 against 29.8 %) but starts ≈ 230 K early | to discuss with the authors of the porosity model; meanwhile (a): R20–R34 written (section 4) |
+| 9 | **Porosity of the NFIR case** (24/11) | (a) keep $P_h=0$ + nucleation × 0.12 and extend the runs in ξ; (b) revise the porosity model (gas and vacancies of the pores); (c) an in-pile $P_h$ | with $P_h=0$ SCIANTIX gives ξ = 0.255 (0.305 without the factor) against 0.114 measured, and η = 0.055 against 0.155: 2.2 times the pore volume with a third of the gas density; the release of the anneal is close (28.1 against 29.8 %) but starts ≈ 230 K early | to discuss with the authors of the porosity model; meanwhile (a): R20–R34 written (section 4). 03/12: (b) tried (new pores without vacancies, error 37, and the athermal term of $D_{gb}^v$ × 0.05: ξ 0.108, η 0.130, $\sigma_R$ 209.3 MPa) and reverted; instead (d) the anneal of `_mmm_pk_disc` starts from the measured pores with the Xe of SCIANTIX (`input_hbs_pore_state.txt`, section 3.7) |
 
 Order proposed: finish the meshes → line `To check` of `run_gmsh.sh` (if not 0, `inverted_elements.py` on the flagged cubes; the dense runs R14, R00, R18, R19 and R20–R34 are the likely ones) → split + unit runs on the cluster
 (≈ 20 × 27 core-h; the wall mesh goes from 0.23 to 1.65 times that of NFIR with the number of pores) → pk runs →
@@ -1193,18 +1265,18 @@ inverted elements (`inverted_elements.py`), then `-v 1` and `-li 20000`.
 ### 11.4 SCIANTIX side
 
 ```bash
-cd ~/mmm/sciantix-official && ./utilities/HBFF/runHBFF.sh     # build, NFIR cases against their gold, STATES against output.txt, figures
+cd ~/mmm/sciantix-official && ./utilities/HBFF/runHBSfragmentation.sh     # build, fragmentation cases against their gold, STATES against output.txt, figures
 python3 utilities/HBFF/mmm_surrogate.py --fit LHS              # metrics (9.9) and mmm_outputs/surrogate_pk_sciantix.txt (≈ 3.5 min)
-python3 utilities/HBFF/calibrate_sigma_r.py                    # sigma_R on NFIR (9.10, ≈ 3 min with 4 runs at a time; needs build/sciantix.x)
-python3 -m regression.runner --hbs_nfir.mmm_pk --mode-gold 1   # its gold, after a check
+python3 utilities/HBFF/calibrate_sigma_r.py                    # sigma_R on NFIR, cases pk and pk_disc (9.10, ≈ 11 min with 4 runs at a time; needs build/sciantix.x)
+python3 -m regression.runner --hbs_nfir.mmm_pk --mode-gold 1   # their golds (_mmm_pk and _mmm_pk_disc), after a check
 ```
 `LHS` is the tree of the hypercube (since 02/12 the stress-free trees `<tree>_matrix`, with `run_<id>/pores.csv`;
 `analyse_lhs.sh` calls `--fit` on them); a pk run of NFIR, if given, is the test of the surrogate (none yet: run NFIR
 of the RVE test is at one pressure and is left out of the fit).
-`calibrate_sigma_r.py` writes the calibrated `input_hbs_shat.txt` into the MMM case `_mmm_pk` (≈ 15 min); the gold
+`calibrate_sigma_r.py` writes the calibrated `input_hbs_shat.txt` into the MMM cases `_mmm_pk` and `_mmm_pk_disc` (≈ 11 min); the gold
 of the case is left to the
 runner (`archive/calibrate_sigma_r_a3.py` was the same for $a=3$, removed from the C++ on 24/11). The runner always uses `build/sciantix.x`: build first.
-**Warning:** `pore_distribution.py` (called by `runHBFF.sh`) rewrites `mmm_inputs/` at every run. With the same
+**Warning:** `pore_distribution.py --mmm-inputs` (called by `runHBSfragmentation.sh --long`) rewrites `mmm_inputs/` at every run. With the same
 settings the files are identical (24/11: the pressure closure changed only the load column, radii and porosities
 are the same to the last digit, so the cubes still match; the pk cubes need `set_pressures.py` again); if
 `data/mmm_design.txt` or `MMM_CLASSES` change, the design of the runs changes and the cubes already made no longer match (`merope_pore_pressure.py` and `set_pressures.py` detect
@@ -1279,271 +1351,4 @@ Found while writing this report (10/11/2026). "Fixed" = changed in the working t
 | 34 | $c_{dp}$ = 55 N/m was called the punching limit, but it is the fit of Gao 2013 to HBS porosity data, about $2Gb$ (J19 §2.3.2): f = 1 was not the theoretical limit $Gb/R$ | `HighBurnupStructureFragmentation.C`, `pore_distribution.py` | none on the results ($c_{dp}$ enters only through $f c_{dp}$); the values of f and the line f = 1 of the figures | fixed 25/11: $c_{dp}=G(T)\,b$ of NEA/NSC/R(2024)1 (section 3.2) |
 | 35 | Three of the runs appended on 25/11 (ξ 0.248, 0.272, 0.296 with s 0.066, 0.108, 0.235, then R22, R20, R23) were above the jamming limit of the RSA of Mérope | `pore_distribution.py` (`mmm_appended()`) | `merope_pore_pressure.py` stops at the first of them ("The grid has been too much subdivided"), no cube | fixed 26/11: map of the pairs (ξ, s) placed with seeds 1 and 2 (`Merope/mmm_files/placement_map.py`, `data/merope_placement.txt`, both removed 27/11 with the pairing in `data/mmm_design.txt`), the same levels paired only on placed pairs (section 4); R20–R34 rewritten (none was meshed), NFIR and R00–R19 identical |
 | 36 | The pairing of R20–R34 was not the same on two PCs (R20 s 0.140 here, 0.108 on the PC of the cubes) | `pore_distribution.py` (`mmm_appended()`) | `np.argsort` of the counts of placed pairs has ties, their order depended on numpy; the cubes and meshes were made with the other pairing, `mmm_inputs/` held this one | fixed 27/11: the design of the cubes (strata from the run files of the cubes, `lhs_from_cubes.py`) is a file, `data/mmm_design.txt`, read by `pore_distribution.py`, and the code of the search removed; R20–R34 rewritten as the cubes (both pairings are Latin, placed, smallest distance 0.128) |
-
----
-
-## Appendix A — literature review
-
-Sources in `letteratura/fragm/`. Items marked "own calculation" are derivations from paper formulas and need re-checking.
-Equation and figure numbers are those of the papers. The equations implemented are in section 3 (option 4) and in
-`archive/README_options123.md` (options 1, 2, 3) and are not repeated here. The review is common to the four options.
-
-## B1. Sources
-
-| source | scale / object | type |
-|---|---|---|
-| Jernkvist, EPJ N 5 (2019) 11, doi:10.1051/epjn/2019030 (J19) | grain-face bubbles and HBS pores, full chain in FRAPCON/FRAPTRAN, LOCA and RIA | integrated engineering model |
-| Jernkvist, Prog. Nucl. Energy 119 (2020) 103188 (J20) | grain-face bubbles; 7 criteria + 1 proposed | analytical review |
-| Kulacsy, JNM 466 (2015) 409 (K15) | HBS pores, LOCA | mechanistic, pore classes |
-| Khvostov, NED 328 (2018) 36 | grain boundary and HBS, RIA | model (FALCON/GRSW-A) |
-| Khvostov, NET 52 (2020) 2402 | grain boundary, LOCA with ballooning | analytical criteria + fragment size |
-| Aagesen et al., JNM 557 (2021) 153267 | single HBS bubble, phase-field | response to a transient |
-| Gamble et al., JNM 556 (2021) 153163 | macroscopic thermal radial cracks | XFEM, comparison with correlations |
-| Gencturk et al., Materials 18 (2025) 1162 | pellet, thermal-gradient fractures | stochastic phase-field |
-| OperaHPC D5.2 (2026), §2.2 | RVE with HBS pores, NFIR-V | meso-scale, HPC |
-| NEA/CSNI/R(2016)16 | FFRD, data and state of knowledge | synthesis report |
-
-## B2. What "fragmentation" means (NEA §3)
-
-- *Pellet cracking*: thermal cracks, fragments 500 µm – mm; *fragmentation*: 100–500 µm; *pulverising / fine fragmentation*:
-  a few µm to 100 µm, specific to high burnup.
-- All the fine fragmentation observed occurs where bubbles visible in optical microscopy exist (HBS and the central
-  precipitation rings), not only in the HBS. The rim fragments are acicular, the central ones are not (NEA §3.1.3). Only the
-  HBS is treated here.
-
-## B3. Approaches and models
-
-### B3.1 Empirical thresholds
-
-NFIR (Turnbull, Yagnik 2014-15): 71 MWd/kgHM and 645 °C. EPRI (Yueh 2014): threshold in burnup and last-cycle power. NRC:
-size distribution linearly interpolated between 55 and 72 MWd/kgU, zero burnup gives only fragments above 4 mm.
-Kulacsy–Molnar: below 66 MWd/kgU and 600 °C no micro-fragmentation; above 66 MWd/kgU, local release 20% for
-600–1050 °C and 90% above 1050 °C (NEA §7.2.2.1). Preliminary NEA thresholds (Table 6.4-1): burnup above 65–70 MWd/kg,
-cladding strain above 5–10%, $T>750$ °C. Limit: no link with the pore state.
-
-### B3.2 Analytical rupture criteria, grain-face bubbles (J20)
-
-All give the critical bubble gas pressure $P_g^{cr}$ with $P_h$, $P_s$ and an idealised geometry (periodic array of equal
-lenticular bubbles, semi-dihedral angle $\theta=35$–$55°$, $V_b=\tfrac{4\pi}{3}\tilde\eta(\theta)r_b^3$ with
-$\tilde\eta=\frac{2-3\cos\theta+\cos^3\theta}{2\sin^3\theta}$; above $\varphi_2\gtrsim0.2$ the bubbles coalesce and the
-lenticular shape fails).
-
-| criterion | type | $P_g^{cr}$ | verdict of the review |
-|---|---|---|---|
-| Gruber 1973 | local stress | $P_s+\dfrac{\sigma^{cr}_{gb}+P_hF_2}{F_1}$ | discarded: $F_1,F_2$ wrong (spherical pore: $F_1=\tfrac12$, $F_2=\tfrac32$); no fractional coverage |
-| Olander 1997 | mean stress in the ligament | $P_s+\dfrac{\sigma^{cr}_{gb}(1-\varphi_2)-\sigma_\infty}{\varphi_2}$ | **suitable**; used in SCANAIR, FALCON, RANNS; valid for HBS pores with $\varphi_2\to\varphi_3$ (Delesse) |
-| DiMelfi–Deitrich 1979 | LEFM, vermicular bubble | $P_h+\dfrac{G_{gb}\sin\theta}{2r_b(1-\cos\theta)}$ | discarded: ruptures without heating ($T/T_0<1$) |
-| Harwell (Finnis; Matthews 1990) | LEFM | $P_h+P_s+\dfrac{1}{F_3}\sqrt{\dfrac{\pi E G_{gb}}{(1-\nu^2)r_b}}$, $F_3\in[2,2.61]$ | unsuitable: no dependence on $\varphi_2$ |
-| Chakraborty–Tonks–Pastore 2014 | LEFM + 2D FE, $\theta=50°$ | $P_h+P_s+\dfrac{1}{F_4}\sqrt{\dfrac{\pi E G_{gb}}{(1-\nu^2)r_b}}$, $F_4=\pi(0.568\varphi_2^2+0.059\varphi_2+0.5587)$ | **suitable**; restricted to $\theta=50°$ |
-| Likhanskii–Matveev 1999 | LEFM, stable cracks | 3 equations, Boyle/VdW | discarded: rupture easier with growing $\varphi_2$ is inverted |
-| Worledge 1980 (original) | total energy | $\dfrac{G_{gb}}{h_c\left[1-\frac{3h_c(l^2-r_b^2)}{8r_b^3\tilde\eta}\right]}$ | unsuitable: independent of $P_h$ |
-| Worledge improved (J20) | total energy, $\delta V=\tfrac{4l^3}{3\mu}(P_g-P_h)$ | Newton–Raphson | **suitable**; unphysical for $\varphi_2<0.25$ |
-| Irwin 1957 (penny crack) | LEFM | $P_h+\tfrac12\sqrt{\dfrac{\pi E G}{(1-\nu^2)r_b}}$ | comparable with Harwell/CTP |
-
-Lessons: (i) stress criteria give reasonable results with the bulk strength, LEFM criteria with the bulk $G$ overestimate the
-strength by about 2 orders of magnitude ($T/T_0\gtrsim20$ against 2–3 observed): the local $G\ll$ the bulk $G$; (ii) the trends
-with $r_b$ and $\varphi_2$ diverge between the two families (stress: small bubbles break first; LEFM: large ones); (iii) the
-pre-accident $P_h$ is a first-order parameter ($T/T_0\propto1/(P_h+P_s)$); (iv) local data for $\sigma_{gb}$ and $G_{gb}$ are
-missing.
-
-### B3.3 Mechanistic HBS pore model: Kulacsy 2015
-
-- Pressure: equilibrium $p_{eq}=P_h+2\gamma/r$ (Eq. 1); punching limit $p_{ex}=Gb/r$ (Eq. 2); maximum
-  $p=P_h+2\gamma/r+Gb/r$ (Eq. 3), $b=0.39$ nm; typical values 20–40 MPa ($P_h$), 5–0.5 MPa (capillarity), 300–15 MPa
-  (punching) for $r=0.1$–$2$ µm.
-- Tangential stress (Olander 1980): $\sigma_t=p-(\tfrac32P_h+2\gamma/r)$ (Eq. 7); at the maximum pressure
-  $\sigma_t=Gb/r-\tfrac12P_h$ (Eq. 8), read on the PDF (p. 412). J20 notes that the factor on the net pressure is 1 in
-  Eq. 7 while it is $\tfrac12$ for a spherical pore.
-- Distribution: log-normal, $m=-0.5$, $s=0.356$ ($r$ in µm), average of data at 60–150 MWd/kgU, no clear trend with burnup.
-- EoS: Ronchi for Xe (tabulated), van der Waals at low pressure; at high initial pressure the ideal gas gives pressures close
-  to Ronchi with more than 3 times the gas, van der Waals much higher pressures.
-- Predictions: minimum stable pore in irradiation (0.27–0.33 µm), progressive fragmentation (small pores first), suppression
-  by the transient $P_h$ (FGR against $T$ for $P_h=0.1,10,20$ MPa and tension), lower burnup threshold with high last-cycle
-  power. §4.1.3 gives 0.32 µm at 0.1 MPa and 0.33 µm at 10 MPa and says the minimum size "increases with decreasing
-  restraint": the numbers contradict the statement. The porosity of the fictive sample is not stated.
-- Validation: Hiernaut 2008 anneal (0.5 K/s; outer part 160 MWd/kgU, $\xi=17\%$, 800 K and 60 MPa assumed at end of life;
-  inner part 105 MWd/kgU, $\xi=10\%$, 900 K and 40 MPa; Hiernaut's own paper gives 240 and 160, K15 re-evaluates them from the burnup profile):
-  outer release complete at 900 K measured / 1000 K calculated, inner at 1500 K in both; one measured curve for the whole sample (K15 Fig. 9).
-- Declared limits: all pores assumed at punching; not all pores burst (fragments of a few hundred µm contain intact pores);
-  no pore interaction; heating rate ignored.
-
-### B3.4 Integrated model: Jernkvist 2019 (parameters in Tables 1–4)
-
-- Grain-face bubbles: Speight–Beeré with $L(\varphi_2)=\varphi_2-\tfrac{3+\varphi_2^2+2\ln\varphi_2}{4}$; White
-  $n_b(A_p)=n_b^0\,[1+2n_b^0(A_p-A_p^0)]^{-1}$, $n_b^0=3\times10^{13}$ m$^{-2}$, $A_p^0=2.83\times10^{-15}$ m$^2$; venting at
-  $\varphi_2=0.48$; rupture with C-T-P (Eq. 18) and $G_{gb}=4\times10^{-3}$ J/m$^2$; microcracking at $\upsilon P^{cr}$ ($\tau=2$ s,
-  healing if $P_g<\upsilon P^{cr}$).
-- HBS: formation threshold (Eq. 19) and $T<1400$ K,
-  $$E_{th}=\frac{2.94\times10^{4}}{\varphi_f^{2/15}}\left(\frac{S_0}{10^{-5}}\right)^{1/10}\ \text{MWd/kgU};$$
-  pores of one size, born at $r_0=0.5$ µm with $P_g=P_h+2\gamma/r_0+\Delta P_0$, $\Delta P_0=40$ MPa; $N_p$ linear up to
-  $10^{17}$ m$^{-3}$ at 100 MWd/kgU, no Ostwald ripening; matrix Xe (Eq. 20)
-  $$C_g(E)=C_g^\infty+(C_g^0-C_g^\infty)\exp\!\left[-\frac{C_g^0}{C_g^\infty}\left(\frac{E}{E_0}-1\right)\right],\quad C_g^\infty=150\ \text{mol/m}^3;$$
-  80% of the gas leaving the matrix goes to the pores, 20% to the free volume; growth by punching (Eq. 21)
-  $$\frac{\mathrm dr_p}{\mathrm dt}=k_{dp}\,\langle P_{ex}-c_{dp}/r_p\rangle,\quad k_{dp}=10^{-17}\ \text{m/(s Pa)},\ c_{dp}=55\ \text{N/m},$$
-  stopping at $\xi=0.29$ (percolation); rupture Eq. 22; $P_h=\tfrac23(P_{gap}+P_{contact})$ in steady state (Eq. 23) and, in
-  transient, minus $c_{th}\alpha_lE_Y|\partial T/\partial r|$, $c_{th}=2\times10^{-5}$ m (Eq. 24).
-- Results: IFA-650.9 (90 MWd/kgU): pulverisation from about 50 s after blowdown at about 800 K (porosity 24%), from 5 to 39%
-  at once on loss of $P_h$, 41% final; IFA-650.10 (61): about 10% pulverisation and TFGR 1.1%, $\xi_{HBS}<10\%$. RIA: CIP0-1
-  TFGR 15% measured, 9.3% calculated; REP-Na11 6.8% against 3.2%. TFGR grows above about 60 MWd/kgU because the rim is
-  wider and more porous.
-- Declared shortcomings: hydrostatic pressure estimated, not calculated; grain-boundary release underestimated in the
-  non-restructured fuel (lenticular geometry, fabrication pores neglected); simplified intragranular diffusion; volatile Cs
-  not considered.
-
-### B3.5 Khvostov (GRSW-A/FALCON)
-
-- 2018 (RIA): $R_F=\sigma_d/\sigma_{B,gb}\ge1$, $\sigma_d=\Delta P_g\,f/[1-(f+f_v)]$ (Lemoine 2000 / Olander),
-  $\sigma_{B,gb}=1.7\times10^{8}(1-2.62f_{n0})^{1/2}\exp[-1590/(RT_{SST})]$ (MATPRO FFRACS); release after rupture with Poiseuille
-  law, $\tau_1=1$ s, $\tau_2=0.1$ s, fraction of opened pores $k_1=0.25$; trapping by pellet–cladding bonding. Fig. 2 draws the
-  spherical HBS pores explicitly.
-- 2020 (LOCA): fragmentation as a prerequisite of the burst; $a_{frag}=0.9249\,R_g/f_{vn}$ (Eq. 4); condition
-  $a_{frag}\le k_Br$, $P_{con}=0$, $k_B\Delta G/R_0>0$; burst threshold $[R_F]_{LOCA}\approx0.35$ against 1.0 in RIA, calibrated
-  on IFA-650.12; $\tau_1=\tau_2=50$ s (against 0.1–1 s in RIA). FGR 13.8% calculated against 13.3% estimated (650.12), 19%
-  measured (650.14).
-
-### B3.6 Meso-scale: OperaHPC (MMM, CEA)
-
-Periodic RVE 30 µm, about 1200 spherical pores of Ø 1.75 µm, $\xi\approx11\%$, minimum distance 0.3 µm, 32M elements, 1024 MPI
-processes; linear elastic, zero macroscopic strain, hence a compressive $P_h$. Criterion: first principal stress at the pore
-above $\sigma_R=275$ MPa (single calibrated parameter). FGR $=\sum V_{broken}/\sum V$. Maximum stress about $1.5\,p_{in}$
-(3 times the isolated pore; Biot: +20%; interaction 1.2–3). Scaling law:
-$p^c_{in}\leftrightarrow(p_{in}-P_h)/(\sigma_R+P_h)$. Pore pressure from the measured atomic density, hard-sphere/VdW EoS. Ten
-random realisations give close curves. MMM does not evolve the microstructure.
-
-### B3.7 Phase-field
-
-Aagesen 2021: KKS with U vacancies and Xe, surface tension for arbitrary curvature, covers isolated pores and the merging of
-two. Bubble $R=500$ nm, $p_0=100$ MPa in irradiation: the pressure falls with growth but stays above equilibrium. LOCA
-(700→1400 K at 5 K/s, $R=250$–$1000$ nm, $p_0=200,100,50$ MPa from punching, $P_{ext}=0,30,60$ MPa): the radius does not change,
-$p\propto T$ (VdW at constant density), also with boundary diffusivity ×$10^4$. No fracture model yet (future work).
-Gencturk 2025: fracture as a stochastic phase transition (Allen–Cahn with ±1% noise on the elastic energy),
-$\sigma_f=200$ MPa, $E=200$ GPa, $\nu=0.33$, $l=0.3$ mm; pellet-scale cracks from thermal gradients ($k(T,Bu)$ of Wiesenack):
-it does not model the pore pressure. Useful as an idea (distributed strength), not as an HBS mechanism.
-
-### B3.8 Macroscopic thermal fractures: Gamble 2021
-
-Correlations for the number of radial cracks: Barani 2017 $n_f=1+11[1-\exp(-(q'-5)/21)]$ (0 if $q'<5$ kW/m); Walton–Matheson
-$n_f=0.8(Bu+3.3\langle q'-6\rangle)$; Coindreau $n_f=\min[n^0_f+(16-n^0_f)Bu/50,\,16]$. XFEM with random tensile strength
-(uniform ±2.5% or volume Weibull); the uncertainty envelopes the correlations; the strength randomisation is the most
-influential parameter. Relevance: interface with the "macro" sizes (mm cracks), not with fine fragmentation.
-
-### B3.9 NEA/CSNI/R(2016)16 (experimental synthesis)
-
-Facts that constrain the model:
-
-- Burnup threshold 60 MWd/kgU (Halden, segment average), 55–69 (Studsvik); transition to fine fragmentation between 60 and
-  80 MWd/kgU; significant dispersal only above about 80 MWd/kg.
-- Threshold temperature about 750 °C (EPRI); visible fragmentation at about 900 °C, but release seen by the rod pressure
-  already at about 650 °C fuel temperature; anneal at 0.2 °C/s: bulk of the release at 1110–1200 °C; at 20 °C/s more
-  pulverisation.
-- $P_h\gtrsim40$–$60$ MPa suppresses the release at 1500 °C (NFIR); cladding strain above 5–10% needed for visible fine
-  fragmentation; relocation from about 2–10%.
-- Bubbles are not interconnected: after one breaks, the others keep loading the matrix; a 40 µm HBS fragment at 1300 °C did not
-  fragment further, so pressurisation alone does not explain everything (§3.1.3).
-- HBS pore pressures: 65–80 MPa at 377 °C; EXAFS 2–4 GPa and TEM 1.6–15 GPa for nano-bubbles at 427 °C (a different
-  population); CEA calculation (MARGARET) at 700 °C: about 71 MPa in HBS pores against 227 MPa in grain-face bubbles and
-  7.28 GPa in intragranular ones.
-- No dependence on oxidation, quench or burst (apart from the loss of $P_h$).
-- The role of Cs and volatile fission products is unresolved.
-
-Additional facts used by the regression cases (NEA/CSNI/R(2016)16):
-
-- **IFA-650.9 rod pressure** (Fig. 2.1-6, read by eye): about 73 bar before the burst, 62 bar at the burst, then a slow decay (18 bar at 25 s, 12 bar at 60 s, 9 bar at 90 s); three pellets stayed in contact with the cladding,
-  hydraulic diameter about 25 µm (Fig. 2.1-7). Jernkvist uses 5.9 → 0.3 MPa. Not used in the cases.
-- **Typical IFA-650 transient** (Fig. 2.1-2, unspecified rod): blowdown at 0 s, cladding temperature 179 °C minimum at 79 s, ballooning at about 250 s, failure at 298 s, scram at 432 s, peak about 860 °C; rod pressure 3.5 MPa → 0.4 MPa at the failure. Used for both rods.
-- **Rim temperature** (Fig. 3.3-1, IFA-650.4 and Studsvik 192): base-irradiation rim 300–330 °C (last cycle); about 730 °C at the failure; fuel temperature at the burst about 670 °C, 350 °C above the base-irradiation rim.
-- **Preconditioning** (§2.1.1): reactor at 15 MW (about 85 W/cm) for some hours, then the test at 4 MW and 10–30 W/cm.
-- **Hydrostatic pressure** (§3.3.4, §3.4): FGR and fragmentation of 71 MWd/kgU samples at 1500 °C are inhibited above about 40–60 MPa (NFIR); the HBS at the periphery of EPRI samples with intact cladding did not fragment
-  (§2.2.2); a Halden sibling pair with and without burst has similar fragmentation (§3.3.3).
-- **Onset temperatures** (§3.3.1, §6.1.2.2): 550–850 °C (Studsvik, about 70 MWd/kgU, cladding with slit), about 640 °C (NFIR), about 750 °C (EPRI), about 900 °C visible in Halden with little strain, FGR onset about 500 °C cladding / 650 °C fuel.
-- **HBS** (Appendix 9.1): porosity 10–15 %, pore pressure 65–80 MPa at 377 °C, Xe outside the pores 0.1–0.2 wt%, width 70–300 µm at 60 MWd/kgU average, growing with burnup (Fig. 9.1-1); formation from 60 MWd/kgU local.
-- **Last cycle** (§3.2.2): a higher last-cycle LHGR enhances fragmentation (Studsvik 189/192).
-
-## B4. Parameters and gaps
-
-| parameter | values | source |
-|---|---|---|
-| $\sigma^{cr}_{hbs}$ (ligament) | 21 MPa | J19 |
-| $\sigma_f$ bulk MATPRO | $170\sqrt{1-2.62\phi}\,e^{-191.34/T}$ MPa | K15, Khvostov 2018 |
-| $\sigma_R$ micro (RVE) | 275 MPa | OperaHPC |
-| $\sigma_f$ (micro-mechanics) | 200 MPa | Gencturk 2025 |
-| $\sigma^{cr}_{gb}$ bulk | 55 MPa | J20 |
-| local $G_{gb}$ | $4\times10^{-3}$ J/m² (bulk 2 J/m²) | J19, J20 |
-| $c_{dp}$ (punching) | 55 N/m (J19, fit of Gao 2013); $Gb$ = 30.1 N/m at 903 K (G, a of NEA; option 4 since 25/11) | J19; NEA/NSC/R(2024)1 |
-| $Gb/r$ | 55 MPa at 0.5 µm ($G=70$ GPa, $b=0.39$ nm) | J19 |
-| $\Delta P_0$ at formation | 40 MPa | J19 |
-| $\xi$ percolation | 0.29 (J19), 0.25–0.30 (percolation), 0.18 (SCIANTIX) | J19, code |
-| burnup threshold | 60–65 (segment) | NEA, J19 |
-| $R_F$ critical | 1.0 (RIA), about 0.35 (LOCA) | Khvostov 2018/2020 |
-| emptying time | 0.1–1 s (RIA), 50 s (LOCA) | Khvostov 2018/2020 |
-| $k_{open}$ | 0.25 | Khvostov 2018 |
-| HBS pore pressure at 25–377 °C | 30–80 MPa | NEA |
-
-**Main gaps**
-
-1. The pre-transient pressure is not computed by a growth model in the works with rupture criteria: Kulacsy puts it at
-   punching, MMM derives it from the data, Jernkvist uses an empirical model. None of the three has gas–vacancy–coalescence
-   dynamics.
-2. No coupling of HBS formation, pores and fracture ($\alpha$ diluting $D$, new material intact).
-3. The local strength ($\sigma$, $G$) is not measured: it is calibrated case by case (21, 200, 275 MPa; $G$ differing by 2
-   orders of magnitude).
-4. Pore distribution: only Kulacsy uses it; Jernkvist and MMM use a mean pore or a random arrangement.
-5. The fragment scale is not predicted (only pulverised fraction or release).
-6. $P_h$ depends on the host code and the PCMI model and dominates the result (J19: dependence $\propto1/(P_h+P_s)$).
-7. Conflict on the dependence on $R$: stress ⇒ small pores first; LEFM ⇒ large pores first (J20); no data discriminates.
-8. The physical limit of fragmentation (40 µm fragment stable at 1300 °C) has no criterion.
-9. Role of volatile fission products (Cs) and of nano-bubbles: open.
-10. Fragmentation outside the HBS (grain-face bubbles, precipitation rings): treated in the integrated models (J19,
-    Khvostov) with simplified bubble dynamics.
-
-## B5. Experimental data catalogue
-
-The sources are those cited in the papers read; the numbers are those reported there and must be re-checked on the original
-works.
-
-**Separate effect, priority 1 — anneal of a uniform HBS**
-
-- **NFIR-V, IFA-649 disc, 103.5 GWd/tHM** (OperaHPC §2.2.1, NEA Fig. 2.3-8): pores $\xi\approx11\%$, Ø 1.75 µm, gas volume
-  per atom $1.518\times10^{-28}$ m³, ramp 0.2 °C/s to 1200 °C, online $^{85}$Kr release up to about 30%, sharp threshold; main
-  peak between 1110 and 1200 °C. Uniform microstructure, so the 0-D model applies without radial approximations. Already used
-  by MMM ($\sigma_R=275$ MPa). Read from OperaHPC Fig. 4–6 (accuracy about 0.5 percentage points): weighted mean diameter
-  1.72 µm, standard deviation about 0.55 µm (Fig. 4); cumulated release 0.1% at 870 °C, 0.8% at 930, 2.4% at 990, 5.7% at 1050,
-  11.8% at 1130, 16.7% at 1160, 22.8% at 1190 °C, 30% at 1200 °C (Fig. 5–6); pressure derived from the atomic density: 185 MPa
-  at 870 °C, 245 MPa at 1190 °C.
-- **Hiernaut et al. 2008** (Knudsen cell, HBS sample about 200 MWd/kgHM, 0.5 K/s): release in three steps, 330–530 °C (1%),
-  630–730 °C (20%), 1130–1230 °C (70%); fragments 200×300 µm after 650 °C, 10–20 µm after 1230 °C (NEA §3.3.1.1); used by
-  Kulacsy 2015 with an outer part ($r/r_0=0.94$–$1$, 160 MWd/kgU, $\xi=17\%$) and an inner part (0.82–0.94, 105 MWd/kgU,
-  $\xi=10\%$); Hiernaut's own burnups are 240 and 160. It contains the dependence on $\xi$. Digitised in `regression/hbs_hiernaut/data/MeasuredRelease.txt`.
-- **CEA (Noirot et al.)**: 83 and 71.8 MWd/kgU, ramps 0.2 and 20 °C/s to 1200 °C, samples with and without a cladding slit;
-  a 140 MWd/kgU HBS fragment at 1330 °C without further fragmentation (constraint on a lower size).
-- **EPRI/Studsvik tube furnace (Yueh et al.)**: start 550 °C, end 850 °C, threshold 750 °C, about 20 °C/s; last-cycle power
-  effect (samples 189 above/below).
-- **NFIR (Turnbull, Yagnik)**: threshold 71 MWd/kgHM and 645 °C; pulverisation suppressed by $P_h\gtrsim40$–$60$ MPa at
-  1500 °C. Validates the dependence on $P_h$ of the criteria.
-- Une et al. 2002, 2005, 2006 (JNST): release from high burnup under rapid heating (cited by K15 and J19; to be retrieved).
-
-**Prerequisite — microstructure and pore pressure**
-
-- `regression/hbs` (Cappia, Spino, Noirot, Walker, Manzel): $N_p$, $R_p$, $\xi$, Xe depletion. Gate: no shift of the golds.
-- Pore pressure: 65–80 MPa at 377 °C for 62 and 78 MWd/kgU (NEA §9.1); 30 MPa at 25 °C, 90 MPa at 650 °C, 150 MPa at 1230 °C
-  from Knudsen (NEA §3.3.1.2); CEA calculation at 700 °C about 71 MPa; Cagna 2016 (SEM-SIMS-EPMA).
-
-**Integral tests (phase 3; need local $T$ and $P_h$ from a performance code)**
-
-- Halden IFA-650.4/.5/.9/.10/.7/.12/.13/.14: FGR 13.5% (650.12) and 19% (650.14, no burst); fragment size distributions of
-  650.12–.14 (NEA Table 2.1-1).
-- Studsvik NRC 189, 191–193, 196, 198: size distributions; at least 60% by mass below 1 mm above 75 MWd/kgU, almost only above
-  2 mm at 55–60.
-- ANL ICL No.2; FLASH-5 (HBS fragments below 20 µm and above 100 µm); MIR/LOCA-50/60/72 (VVER).
-- RIA: CABRI REP-Na11 (TFGR 6.8%) and CIP0-1 (15%); NSRR FK-1/2, LS-1/2/3; TFGR against enthalpy (J19 Fig. 16).
-- Validity limit: SCIANTIX is 0-D; integral tests need one run per radial position with local histories from FRAPCON/FRAPTRAN,
-  TRANSURANUS or OFFBEAT (couplings already in the OperaHPC project).
-
-**Metrics**: (a) $T$ (or $p$) of release onset and its slope against NFIR-V/Hiernaut; (b) released fraction at the end of the
-ramp; (c) $d$ against the scales above; (d) sensitivity to $P_h$ (0, 20, 40–60 MPa); (e) comparison of the three options and
-of the full J19 chain.
-
-Each entry must report: local burnup, irradiation $T$, $P_h$, ramp, atmosphere, restraint, measurement (online release,
-size distribution, ceramography). Primary references to retrieve: Hiernaut 2008 (JNM 377, 313), Une 2002/2005/2006, Turnbull
-2015 (Nucl. Sci. Eng. 179, 477), Yueh 2014 (WRFPM), Flanagan 2013 (NUREG-2160), Puranen 2013, Oberländer–Wiesenack 2014,
-Bianco 2015, Noirot 2008/2014, Cagna 2016, Spino 2006, Nogita–Une 1995, Walker 2005/2009, Cappia 2016.
+| 37 | Porosity model 3 gives every new pore the vacancies of the mean pore: the Xe per pore is diluted at nucleation, the vacancies per pore are not | `HighBurnupStructurePorosity.C` (cases 2 and 3) | a pore volume no vacancy flux brought; above $\xi_{sat}$ = 0.18, where $F_{sat}$ stops the flux, the only growth of the porosity (NFIR: ξ 0.18 → 0.255 from 66 MWd/kgUO2; Landau case of `regression/hbs`: largest ξ 0.232 against 0.176 without it) | not fixed: the fix (vacancies per pore diluted by $N_{old}/N_{new}$) was tried on 03/12 and reverted; the NFIR anneal starts from the measured pores instead (section 3.7). To show to the authors of the porosity model |
