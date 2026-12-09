@@ -30,9 +30,8 @@ def main():
     parser.add_argument("--contact", action="store_true")
     parser.add_argument("--hbs", action="store_true")
     parser.add_argument("--hbs_nfir", action="store_true")
-#    parser.add_argument("--hbs_hiernaut", action="store_true")
-    parser.add_argument("--hbs_ifa650", action="store_true")
-    parser.add_argument("--hbs_bianco", action="store_true")
+    parser.add_argument("--hbs_hiernaut2008", action="store_true")
+    parser.add_argument("--hbs_bianco2015", action="store_true")
     parser.add_argument("--hbs_turnbull2015", action="store_true")
     parser.add_argument("--vercors", action="store_true")
     parser.add_argument("--pulse", action="store_true")
@@ -101,10 +100,9 @@ def main():
         ("chromium", "test_Chromium"),
         ("contact", "test_CONTACT"),
         ("hbs", "test_UO2HBS"),
-        ("hbs_nfir", "test_UO2HBS_frag"),
-#        ("hbs_hiernaut", "test_UO2HBS_frag"),
-        ("hbs_ifa650", "test_UO2HBS_frag"),
-        ("hbs_bianco", "test_UO2HBS_frag"),
+        ("hbs_nfir", "test_"),
+        ("hbs_hiernaut2008", "test_"),
+        ("hbs_bianco2015", "test_"),
         ("hbs_turnbull2015", "test_"),
         ("vercors", "test_Vercors"),
         ("analytics", "test_"), # 'pulse'/'analytics' arg; broad prefix covers all analytics cases

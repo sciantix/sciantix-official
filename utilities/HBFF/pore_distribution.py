@@ -55,7 +55,7 @@ from scipy.special import ndtr  # standard normal cdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG_DIR = os.path.join(HERE, "figures")
-NFIR_CASE = os.path.normpath(os.path.join(HERE, "..", "..", "regression", "hbs_nfir", "test_UO2HBS_frag_j19damage"))
+NFIR_CASE = os.path.normpath(os.path.join(HERE, "..", "..", "regression", "hbs_nfir", "test_j19damage"))
 DATA_DIR = os.path.join(HERE, "data")
 
 # %% ------------------------------------------------------------------------------------------------------------------
@@ -98,7 +98,7 @@ MMM_RUN_DIR = "mmm_inputs"
 MMM_STATE = "NFIR, end of base irradiation" # geometry before the transient
 
 # %% ------------------------------------------------------------------------------------------------------------------
-# SCIANTIX states of regression/hbs_nfir/test_UO2HBS_frag_j19damage (formation 1, porosity 3), read from output.txt:
+# SCIANTIX states of regression/hbs_nfir/test_j19damage (formation 1, porosity 3), read from output.txt:
 # the unvented moments n = n / S and var = (Var + n^2) / S_2 - n^2.
 # V (m3), n (atoms per pore), var (Var(n)), xi (/), Np (pores/m3), T (K), Ph (Pa, positive in compression).
 # These states are copied by hand: states_agree() compares them with output.txt, update them if the output changes.
