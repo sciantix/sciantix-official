@@ -612,8 +612,8 @@ def fit(load, c, index):
            "# ln s_hat of the pores of a class ~ normal(mu, sig); mu and ln sig = f(z) with z_d = (x_d - mean_d) / std_d, the "
            "inputs x_d clipped to [lower_d, upper_d] (the range of the runs),",
            "#   f(z) = beta_0 + sum_d beta_d z_d + scale * amplitude2 * sum_j alpha_j exp(-0.5 sum_d ((z_d - z_jd) / length_d)^2)",
-           "# sigma_R (Pa) pairs with this s_hat: 275 MPa of D5.2 here; calibrate_sigma_r.py writes the value calibrated on NFIR "
-           "into the regression cases",
+           "# sigma_R (Pa) pairs with this s_hat: 275 MPa of D5.2 here; calibrate_sigma_r.py calibrates it on NFIR "
+           "(mmm_outputs/calibration_nfir.txt)",
            f"sigma_R {SIGMA_R_MMM:.17g}",
            f"inputs {len(names)} {' '.join(names)}",
            f"mean {f9(ex['mu']['mean'])}", f"std {f9(ex['mu']['std'])}",
