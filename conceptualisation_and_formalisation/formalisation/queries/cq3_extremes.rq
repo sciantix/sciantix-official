@@ -54,4 +54,4 @@ WHERE {
   ?out rdf:value ?outcome .
   BIND (IF(?rangeMax != ?rangeMin, (?peak - ?rangeMin) / (?rangeMax - ?rangeMin), "") AS ?position)
 }
-ORDER BY ?parameter ?caseId
+ORDER BY ?parameter ?caseId ?deviationPct

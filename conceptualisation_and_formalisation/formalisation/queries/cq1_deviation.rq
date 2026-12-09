@@ -27,4 +27,4 @@ WHERE {
   ?dev a val:Deviation ;
        qudt:numericValue ?deviationPct .
 }
-ORDER BY ?caseId
+ORDER BY ?caseId ?quantity

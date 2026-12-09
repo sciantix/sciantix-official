@@ -27,4 +27,4 @@ WHERE {
   ?case a val:ValidationCase ;
         dcterms:identifier ?caseId .
 }
-ORDER BY ?caseId
+ORDER BY ?caseId ?deviationPct
