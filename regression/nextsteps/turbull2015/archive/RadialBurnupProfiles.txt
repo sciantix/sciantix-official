@@ -1,0 +1,12 @@
+# Fig. 6 (Turnbull et al. 2015). Local burnup profiles across a PWR pellet for pellet average burnups of 50-90 MWd/kgU (Wiesenack, OECD Halden Reactor Project, personal communication 2013). Digitized from the figure (+/- 0.03 mm, +/- 1.5 MWd/kgU; the rim values are steep and less accurate).
+# Pellet radius 4.19 mm. Inner radii of the outer annuli holding 1%, 10%, 20%, 50% of the pellet volume: 4.17, 3.96, 3.74, 2.96 mm. Minimum local burnup for pulverization: 71 MWd/kgU.
+Radius (mm);Bu 50 (MWd/kgU);Bu 60 (MWd/kgU);Bu 70 (MWd/kgU);Bu 80 (MWd/kgU);Bu 90 (MWd/kgU)
+1.30;44.2;52.6;61.2;69.3;78.0
+2.00;44.7;52.8;61.5;70.1;79.1
+2.50;45.2;53.5;62.3;71.3;80.4
+3.00;45.9;54.5;63.4;72.7;81.9
+3.50;47.8;56.7;66.0;75.7;85.5
+3.75;49.5;59.3;69.0;79.6;89.4
+3.96;52.0;64.0;75.2;87.4;98.6
+4.08;59.0;76.0;90.0;107.0;118.0
+4.19;71.5;88.3;105.3;122.6;140.7

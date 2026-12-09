@@ -1,0 +1,20 @@
+# Figs. 8 and 9 (Turnbull et al. 2015). Integral LOCA tests compared with the pellet-average pulverization thresholds: Halden IFA-650.x in-pile tests (refs. 7, 11, 12: Raynaud NUREG-2121; NEA/CSNI/R(2010)5; Wiesenack EHPG 2013) and Studsvik out-of-pile tests (refs. 8, 9: Askeljung et al. TopFuel 2012; Flanagan et al. NUREG-2160).
+# Each test is plotted at the section (= pellet) average burnup with two temperatures: clad burst temperature (lower) and peak cladding temperature (upper); a single value means the two coincide on the plot.
+# Fuel fragmentation/pulverization (fp) as given in the legends: Halden negligible / partial / significant; Studsvik: pulverization found in 189, 191, 192, 193, not in 196 and 198.
+# Section length ~480 mm (Halden) and ~300 mm (Studsvik); flat axial burnup profile. Digitized from the figures (+/- 0.5 MWd/kgU, +/- 25 C). NA = not readable (IFA-650.6 hidden behind IFA-650.11 at ~56 MWd/kgU, 800-1000 C).
+Test;Facility;Pellet average burnup (MWd/kgU);Burst temperature (C);Peak cladding temperature (C);Fuel pulverization
+IFA-650.3;Halden;81.9;795;795;partial
+IFA-650.4;Halden;91.9;795;795;significant
+IFA-650.5;Halden;82.9;760;1100;partial
+IFA-650.6;Halden;56;NA;NA;negligible
+IFA-650.7;Halden;44.0;1130;1130;negligible
+IFA-650.9;Halden;90.0;810;1100;significant
+IFA-650.10;Halden;60.9;755;865;negligible
+IFA-650.11;Halden;56.0;835;995;negligible
+IFA-650.12;Halden;72.2;800;800;negligible
+189;Studsvik;77.0;700;950;yes
+191;Studsvik;75.1;680;1185;yes
+192;Studsvik;78.0;690;1180;yes
+193;Studsvik;76.4;710;1185;yes
+196;Studsvik;61.3;685;960;no
+198;Studsvik;60.3;690;1165;no

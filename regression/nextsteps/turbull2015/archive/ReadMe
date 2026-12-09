@@ -1,0 +1,33 @@
+Integral tests - not yet considered
+
+
+---
+Application of the threshold to integral LOCA tests (Halden IFA-650.x, Studsvik) - Fragmentation model - validation
+
+*Source*:
+    -   J. A. Turnbull, S. K. Yagnik, M. Hirai, D. M. Staicu, C. T. Walker, Nucl. Sci. Eng. 179 (2015) 477-485, doi:10.13182/NSE14-20 (T15), Secs. IV, V, VI, Figs. 6, 7, 8, 9.
+    -   Integral tests: P. A. C. Raynaud, NUREG-2121 (2012); NEA/CSNI/R(2010)5, W. Wiesenack ed. (2010); W. Wiesenack, EHPG Storefjell (2013) (Halden); P. Askeljung, J. Flygare, D. Minghetti, TopFuel 2012; M. Flanagan, P. Askeljung, A. Puranen, NUREG-2160 (2013) (Studsvik).
+    -   Radial burnup profiles: W. Wiesenack, OECD Halden Reactor Project, personal communication (2013).
+
+Method (Sec. IV)
+-   The local threshold of Fig. 5 is recast on PELLET AVERAGE burnup and terminal temperature, as the fraction of the pellet at risk of pulverization: 1%, 10%, 20%, 50%, 100% of the volume.
+-   Fig. 6: local burnup profiles of a PWR pellet for pellet average burnups 50-90 MWd/kgU; the outer annulus holding a given volume fraction pulverizes if its inner radius reaches 71 MWd/kgU (the burnup increases towards the rim).
+-   Fig. 7: resulting thresholds; the BWR geometry gives a nearly identical plot.
+-   Predictions most accurate for small volume fractions (pellet periphery); for large fractions the interior may have had too high irradiation temperatures to form HBS and a high bubble population, so pulverization is possibly overpredicted.
+
+Tests
+-   Halden IFA-650.x (Sec. V): in-pile LOCA tests on ~480 mm segments; Studsvik (Sec. VI): out-of-pile LOCA tests on ~300 mm segments, externally heated. Flat axial burnup profile, so section average = pellet average burnup.
+-   For each test: clad burst temperature and peak cladding temperature (fragments expelled at burst, but the fuel then reaches about the peak cladding temperature).
+-   No quantitative volume fraction of pulverized fuel: the comparison is qualitative (negligible / partial / significant).
+
+Results
+-   Halden: high pulverization in IFA-650.4 and 650.9 and little or none (e.g. IFA-650.12) well predicted; 650.3 and 650.5 overpredicted, attributed to small clad distension (restraint on the fuel). IFA-650.5 also shows fragmentation, with larger fragments, in inner non-HBS regions with high bubble density.
+-   Studsvik: 196 and 198 (~60 MWd/kgU) predicted >= 1% powder, accepted given the small clad distension; 189-193 (75-78 MWd/kgU) underpredicted with the burst temperature, well predicted with the peak cladding temperature.
+
+Data
+-   Fig. 6, radial burnup profiles and volume-fraction radii (data/RadialBurnupProfiles.txt)
+-   Fig. 7, pellet-average thresholds 1%-100% (data/PulverizationThreshold.txt)
+-   Figs. 8, 9, burst and peak cladding temperatures, burnup and degree of pulverization of 9 Halden and 6 Studsvik tests (data/IntegralLOCATests.txt)
+-   All digitized from the figures: uncertainty given in the file headers.
+
+---
