@@ -78,12 +78,13 @@ NFIR_BURNUP = 103.5  # (GWd/tHM) burnup of the NFIR disc
 
 # %% ------------------------------------------------------------------------------------------------------------------
 # Model choices
-N_CLASSES, SPAN = 81, 4.0  # nodes at ln R = ln R_median +/- 4 s
+N_CLASSES, SPAN = 17, 4.0  # nodes at ln R = ln R_median +/- 4 s, as HBFF_N_CLASSES of the C++ (include/MainVariables.h)
 # Exponent of the gas closure n_i ~ R_i^a (2: gas density ~ 1/R, 3: uniform pressure), the closure of the C++ until
 # 24/11/2026: kept as a bracket of the pressure closure (classes_closure.png) and in the unused checks at the end
 A_CLOSURE = 2.0
 # Design of the MMM runs
 MMM_CLASSES = 7  # classes of an input
+MMM_NODES = 81  # nodes the classes of an input are made from (the 35 runs of MMM_DESIGN), finer than N_CLASSES
 # The runs: id, origin, xi, s of each (a Latin hypercube of 35 levels in (xi, s); how it was made in its header)
 MMM_DESIGN = os.path.join(DATA_DIR, "mmm_design.txt")
 # Box of the runs of MMM_DESIGN.
@@ -159,9 +160,13 @@ def pore_pressure(n, V, T):
 # 3. Pressure. Hard-sphere EoS on every class.
 #    The pressure of the mean quantities, p_EoS(n, V, T) is the pressure of the volume-weighted mean density.
 
-X = np.linspace(-SPAN, SPAN, N_CLASSES)  # node coordinates, in units of s
-W = np.exp(-0.5 * X**2)  # Gaussian number weight in x = (ln R - ln R_median) / s
-W /= W.sum()
+def nodes(count=N_CLASSES):
+    """count node coordinates x_i in [-SPAN, SPAN], in units of s, and their Gaussian number weights w_i, sum 1."""
+    x = np.linspace(-SPAN, SPAN, count)
+    w = np.exp(-0.5 * x**2)
+    return x, w / w.sum()
+
+X, W = nodes()  # the nodes of the C++
 
 def sphere_volume(R):
     return 4.0 / 3.0 * np.pi * R**3
@@ -169,12 +174,13 @@ def sphere_volume(R):
 def radius_of(V):
     return np.cbrt(3.0 * V / (4.0 * np.pi))
 
-def classes(R_V, s):
-    """Radius classes of width s (sigma of ln R): R (m), V (m3) and the number weights w, sum(w) = 1.
+def classes(R_V, s, count=N_CLASSES):
+    """Radius classes of width s (sigma of ln R) on count nodes: R (m), V (m3) and the number weights w, sum(w) = 1.
     R_V is the radius of the mean pore volume."""
-    g = np.exp(s * X)  # R_i up to a common factor
-    R = R_V * g / np.cbrt(np.sum(W * g**3))  # the common factor: sum(w R^3)^(1/3) = R_V
-    return R, sphere_volume(R), W
+    x, w = nodes(count)
+    g = np.exp(s * x)  # R_i up to a common factor
+    R = R_V * g / np.cbrt(np.sum(w * g**3))  # the common factor: sum(w R^3)^(1/3) = R_V
+    return R, sphere_volume(R), w
 
 def cv2_on_nodes(s, a):
     """CV^2 of n on the nodes for the closure n_i ~ R_i^a: it depends on s and a."""
@@ -198,7 +204,7 @@ def build_gas(R_V, n_mean, var_n, T, a):
     R, V, w = classes(R_V, s)
     n_i = n_mean * R**a / np.sum(w * R**a)
     return {"R": R, "V": V, "w": w, "n": n_i, "p": pore_pressure(n_i, V, T), "sigma": s,
-            "R_median": R[N_CLASSES // 2], "a": a}
+            "R_median": R[len(R) // 2], "a": a}
 
 def gas(p, V, T):
     """Xe atoms of pores of volume V at the pressure p and temperature T: the inverse of pore_pressure (linear in n
@@ -214,14 +220,14 @@ def gas(p, V, T):
     linear = y >= ETA_CAP * Z(ETA_CAP)
     return np.where(linear, p * V / (K_B * T * Z(ETA_CAP)), np.where(p > 0.0, 0.5 * (lo + hi) * V / v, 0.0))
 
-def build(R_V, n_mean, var_n, T, Ph=0.0, s=None):
-    """Classes of the pressure closure (option 4) that hold V (through R_V), n and Var(n) at the state (T, Ph):
-    p_i = Ph + (2 gamma + f c_dp) / R_i and n_i = gas(p_i, V_i, T). f and s are the roots of the mean and of the
-    variance of n; with s given, f is the root of the mean alone (var_n is not used). Also returns f and f_min, the f
-    below which the smallest class has no gas."""
+def build(R_V, n_mean, var_n, T, Ph=0.0, s=None, count=N_CLASSES):
+    """Classes of the pressure closure (option 4) on count nodes that hold V (through R_V), n and Var(n) at the state
+    (T, Ph): p_i = Ph + (2 gamma + f c_dp) / R_i and n_i = gas(p_i, V_i, T). f and s are the roots of the mean and of
+    the variance of n; with s given, f is the root of the mean alone (var_n is not used). Also returns f and f_min, the
+    f below which the smallest class has no gas."""
 
     def at(s_):
-        R, V, w = classes(R_V, s_)
+        R, V, w = classes(R_V, s_, count)
         n_of = lambda f_: gas(Ph + (2.0 * GAMMA + f_ * c_dp(T)) / R, V, T)
         f_lo = np.min(-(Ph * R + 2.0 * GAMMA) / c_dp(T))  # every class at p <= 0: no gas
         f_hi = max(1.0, f_lo + 1.0)
@@ -242,7 +248,7 @@ def build(R_V, n_mean, var_n, T, Ph=0.0, s=None):
                 s_hi *= 2.0
             s = brentq(excess, 0.0, s_hi, xtol=1e-15, rtol=1e-14)
     R, V, w, n_i, f = at(s)
-    return {"R": R, "V": V, "w": w, "n": n_i, "p": pore_pressure(n_i, V, T), "sigma": s, "R_median": R[N_CLASSES // 2],
+    return {"R": R, "V": V, "w": w, "n": n_i, "p": pore_pressure(n_i, V, T), "sigma": s, "R_median": R[len(R) // 2],
             "f": f, "f_min": np.max(-(Ph * R + 2.0 * GAMMA) / c_dp(T))}
 
 def local_exponent(d):
@@ -288,7 +294,7 @@ def critical_pressure(R, xi, Ph):
 def broken(d, T, xi, Ph):
     """True for the classes that meet the criterion at T, xi, P_h. For xi >= 0.29 every class is open."""
     if xi >= XI_PERC:
-        return np.ones(N_CLASSES, dtype=bool)
+        return np.ones(len(d["R"]), dtype=bool)
     p = pore_pressure(d["n"], d["V"], T)
     return stress_concentration(xi) * (p - 2.0 * GAMMA / d["R"] - Ph) >= SIGMA_R + Ph
 
@@ -650,7 +656,7 @@ def normalised(a_, cv_n_, eta_bar, T_=1000.0, R_V_=0.35e-6):
 # Confinement: the runs have P_h = MMM_PH = 0.
 # Reference: the NFIR disc before the anneal. The run NFIR is the log-normal fit of its measured pores; the runs of the hypercube take its R_V and the T of MMM_STATE, the end of the base irradiation, which only sets c_dp of the load.
 # The side of the cube, the repulsion distance and the mesh size of Merope/merope_pore_pressure.py are in um.
-# The 81 nodes are grouped in classes (bins of x centred on 0, +/-1, +/-2, ...). 
+# The MMM_NODES nodes are grouped in classes (bins of x centred on 0, +/-1, +/-2, ...). 
 # The run files written here are read by Merope/merope_pore_pressure.py.
 
 def reduced_classes(d, T, n_classes=MMM_CLASSES):
@@ -658,10 +664,11 @@ def reduced_classes(d, T, n_classes=MMM_CLASSES):
     share of the porosity w V / <V> and, when d holds the gas (build()), n and p."""
     half = (n_classes - 1) // 2
     edges = (-np.inf,) + tuple(j + 0.5 for j in range(-half, half)) + (np.inf,)
+    x = nodes(len(d["w"]))[0]
     V_mean = np.sum(d["w"] * d["V"])
     out = []
     for lo, hi in zip(edges[:-1], edges[1:]):
-        share = ((X > lo + 1e-9) & (X < hi - 1e-9)) + 0.5 * (np.isclose(X, lo) | np.isclose(X, hi))  # edge nodes in halves
+        share = ((x > lo + 1e-9) & (x < hi - 1e-9)) + 0.5 * (np.isclose(x, lo) | np.isclose(x, hi))  # edge nodes in halves
         wk = np.sum(d["w"] * share)
         Vk = np.sum(d["w"] * share * d["V"]) / wk
         out.append({"x_lo": max(lo, -SPAN), "x_hi": min(hi, SPAN), "w": wk, "V": Vk, "R": radius_of(Vk),
@@ -676,11 +683,11 @@ def reduced_classes(d, T, n_classes=MMM_CLASSES):
     return out
 
 def mmm_case(tag, origin, xi, s, R_V, T):
-    """A run from its two factors (porosity xi, width s) and the scale R_V (m), T (K): the 81 radius classes of width
-    s (classes(), the geometry of build() for any gas)."""
-    R, V, w = classes(R_V, s)
+    """A run from its two factors (porosity xi, width s) and the scale R_V (m), T (K): the MMM_NODES radius classes of
+    width s (classes(), the geometry of build() for any gas)."""
+    R, V, w = classes(R_V, s, MMM_NODES)
     return {"id": tag, "origin": origin, "xi": xi, "R_V": R_V, "T": T,
-            "classes": {"R": R, "V": V, "w": w, "sigma": s, "R_median": R[N_CLASSES // 2]}}
+            "classes": {"R": R, "V": V, "w": w, "sigma": s, "R_median": R[len(R) // 2]}}
 
 def mmm_cases():
     """The runs of MMM_DESIGN, in its order, at R_V of the NFIR disc and T of MMM_STATE."""
@@ -782,9 +789,9 @@ def gas_volume_figure(n_classes=MMM_CLASSES):
 
     # EXP (the disc with its measured gas, pressure closure at T), SCIANTIX with and without the nucleation factor
     disc, st, st1 = nfir_disc(), STATES[MMM_STATE], STATE_NUCLEATION_X1
-    columns = [("Exp.\nNFIR", GREEN, "D", build(disc["R_V"], sphere_volume(disc["R_V"]) / NFIR_GAS_VOLUME, None, T, s=disc["s"])),
-               ("SCIANTIX\nnucl.\nx0.12", ORANGE, "s", build(radius_of(st["V"]), st["n"], st["var"], st["T"], Ph=st["Ph"])),
-               ("SCIANTIX\nnucl.\nx1", ORANGE, "^", build(radius_of(st1["V"]), st1["n"], st1["var"], st1["T"], Ph=st1["Ph"]))]
+    columns = [("Exp.\nNFIR", GREEN, "D", build(disc["R_V"], sphere_volume(disc["R_V"]) / NFIR_GAS_VOLUME, None, T, s=disc["s"], count=MMM_NODES)),
+               ("SCIANTIX\nnucl.\nx0.12", ORANGE, "s", build(radius_of(st["V"]), st["n"], st["var"], st["T"], Ph=st["Ph"], count=MMM_NODES)),
+               ("SCIANTIX\nnucl.\nx1", ORANGE, "^", build(radius_of(st1["V"]), st1["n"], st1["var"], st1["T"], Ph=st1["Ph"], count=MMM_NODES))]
 
     fig, ax = plt.subplots(1, 2, figsize=(13.0, 7.0), sharey=True, gridspec_kw={"width_ratios": (1.4, 1.0)})
 
@@ -834,8 +841,8 @@ def pore_radius_figure(cases, n_classes=MMM_CLASSES):
     T, um = cases[0]["T"], 1.0e6
     disc, after = nfir_disc(), nfir_disc("PoreRadiusPOSTANNEALING.txt")
     st, st1 = STATES[MMM_STATE], STATE_NUCLEATION_X1  # SCIANTIX with and without the nucleation factor
-    d_state = build(radius_of(st["V"]), st["n"], st["var"], st["T"], Ph=st["Ph"])
-    d_state1 = build(radius_of(st1["V"]), st1["n"], st1["var"], st1["T"], Ph=st1["Ph"])
+    d_state = build(radius_of(st["V"]), st["n"], st["var"], st["T"], Ph=st["Ph"], count=MMM_NODES)
+    d_state1 = build(radius_of(st1["V"]), st1["n"], st1["var"], st1["T"], Ph=st1["Ph"], count=MMM_NODES)
     edges = 0.5 * disc["edges"] * um  # (um) radius edges of the bins of 0.2 um of diameter
     cum = np.concatenate(([0.0], np.cumsum(disc["bars"]))) / disc["bars"].sum()
     measured = np.interp((0.05, 0.95), cum, edges)
@@ -887,7 +894,7 @@ def pore_radius_figure(cases, n_classes=MMM_CLASSES):
 # The NFIR case of option 4: its output.txt
 
 def read_output(path):
-    """Columns of output.txt used here, by name; 'beta' is the (rows, 81) array of the broken fractions.
+    """Columns of output.txt used here, by name; 'beta' is the (rows, N_CLASSES) array of the broken fractions.
     Also used by regression/hbs_nfir/plot.py."""
     with open(path) as fh:
         names = [n.split(" (")[0].strip() for n in fh.readline().rstrip("\n").split("\t") if n.strip()]
@@ -899,7 +906,7 @@ def read_output(path):
     classes_ = [f"HBS broken fraction - class {i}" for i in range(N_CLASSES)]
     missing = [k for k in keys + classes_ if k not in names]
     if missing:
-        raise SystemExit(f"{path}: not an output of iHighBurnupStructureFragmentation = 4 (no column '{missing[0]}')")
+        raise SystemExit(f"{path}: not an output of the fragmentation model (no column '{missing[0]}')")
     data = np.loadtxt(path, skiprows=1, usecols=[names.index(k) for k in keys + classes_])
     out = {k: data[:, i] for i, k in enumerate(keys)}
     out["beta"] = data[:, len(keys):]

@@ -65,7 +65,7 @@ BOOT, BOOT_SEED = 1000, 1                       # bootstrap of the cubes
 FIT_INPUTS = {"pk": ("xi", "s", "u")}  # inputs of the surrogate (eta_bar until 27/11/2026, the f of the loads, now 1)
 MAIN_SHARE = 0.05       # classes with at least this share of the pore volume: the "main" classes of the checks
 MC_DRAWS, MC_SEED = 300, 2  # Monte Carlo of the spread of x from the spread of mu_k and ln sig_k of a run
-LEARN_SIZES, LEARN_REPEATS, LEARN_SEED = (8, 11, 14, 17), 5, 3  # learning curve: runs fitted, random draws of them
+LEARN_SIZES, LEARN_REPEATS, LEARN_SEED = (8, 11, 14, 17, 20, 25, 30), 20, 3  # learning curve: runs fitted, random draws of them
 
 FIGURE = {"unit": "shat_{run}", "pk": "shat_pk_{run}"}  # names of the plots of the runs in mmm_outputs
 X_GRID = np.exp(np.linspace(-3.0, 2.0, 5001))  # x = p_ref / sigma_R of the checks of the surrogate
