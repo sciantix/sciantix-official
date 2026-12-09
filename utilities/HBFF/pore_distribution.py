@@ -20,7 +20,7 @@ This script
 2.  evaluates the rupture criterion on every class, and compares the pressure of the classes with the measured HBS
     pores (section_measured());
 
-3.  writes the inputs of the runs of MMM (mmm_inputs/run_*.txt):
+3.  writes the inputs of the runs of MMM (mmm_inputs/run_*.txt; only with --mmm-inputs):
         -   radius R,
         -   porosity xi = N_p sum_i w_i V_i = N_p V, where N_p is the pore density,
         -   and load of every pore class: the in-pile net pressure on the wall of the pressure closure at the
@@ -37,7 +37,8 @@ Reference papers that will be cited in the following:
     -   OperaHPC Deliverable D5.2 (2026), section 2.2.          = OHP
 
 usage
-    python3 utilities/HBFF/pore_distribution.py
+    python3 utilities/HBFF/pore_distribution.py                 figures, and STATES against the output.txt of NFIR_CASE
+    python3 utilities/HBFF/pore_distribution.py --mmm-inputs    the same, and rewrites mmm_inputs/ (the runs of MMM)
 """
 
 # %% ------------------------------------------------------------------------------------------------------------------
@@ -98,7 +99,7 @@ MMM_RUN_DIR = "mmm_inputs"
 MMM_STATE = "NFIR, end of base irradiation" # geometry before the transient
 
 # %% ------------------------------------------------------------------------------------------------------------------
-# SCIANTIX states of regression/hbs_nfir/test_j19damage (formation 1, porosity 3), read from output.txt:
+# SCIANTIX states of regression/hbs_nfir/test_j19damage (formation 4, porosity 3), read from output.txt:
 # the unvented moments n = n / S and var = (Var + n^2) / S_2 - n^2.
 # V (m3), n (atoms per pore), var (Var(n)), xi (/), Np (pores/m3), T (K), Ph (Pa, positive in compression).
 # These states are copied by hand: states_agree() compares them with output.txt, update them if the output changes.
@@ -1028,7 +1029,10 @@ def main():
     section_measured(st) # plot
     print("\n== inputs for MMM ==")
     cases = mmm_cases()
-    mmm_run_files(cases, MMM_CLASSES)
+    if "--mmm-inputs" in sys.argv[1:]:
+        mmm_run_files(cases, MMM_CLASSES)
+    else:
+        print(f"{MMM_RUN_DIR}/ not rewritten (--mmm-inputs to write the runs of MMM)")
     gas_volume_figure(MMM_CLASSES)
     pore_radius_figure(cases, MMM_CLASSES)
     output = os.path.join(NFIR_CASE, "output.txt")
