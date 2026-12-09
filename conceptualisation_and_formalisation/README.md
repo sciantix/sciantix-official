@@ -1,0 +1,87 @@
+# NEO4MAT layer of SCIANTIX: validation knowledge graph
+
+Branch `neo4mat/v1-Dario-organized` of the fork `DarioMancini/sciantix-official`, built on `project/NEO4MAT_DIVA` @ `796a4095`. MSc thesis of D. Mancini (Politecnico di Milano), NEO4MAT objective O3, CONNECT-NM.
+
+The layer turns the SCIANTIX separate-effect validation on White (2004) and Baker (1977) into an RDF graph. The graph answers five competency questions (CQ1–CQ5) with SPARQL queries; the deviation of CQ1 is the one of `regression/white/parity_plot.py`.
+
+This file is the entry point: what is where, how to run it, and which SCIANTIX files were changed (the list needed to port the layer to another SCIANTIX version).
+
+## The three steps
+
+| Step | What it is | Where |
+|---|---|---|
+| 1. Conceptualisation | the conceptual validation graph (8 stages, 4 sub-schemes, 5 CQ), presented on 6/11/2026 | `conceptualisation/` |
+| 2. Mapping | the regression runner writes, for each case, JSON-LD files whose every key is an IRI: they are the individuals (ABox) of the graph | code in `regression/`, description in `mapping/` |
+| 3. Formalisation | TBox (33 classes with sourced definitions), two CONSTRUCT rules, five CQ queries, views, results | `formalisation/` |
+
+`docs/` holds what changed from the conceptual graph and the open points.
+
+## Folder map
+
+```
+conceptualisation_and_formalisation/
+  README.md                this file
+  conceptualisation/       conceptual graph (PDF)
+  mapping/                 how the txt files become JSON-LD; decisions D1-D6; checks
+  formalisation/           ontology/ (TBox), rules/, queries/, views/, scripts/, vocab/,
+                           data/derived/ and results/ (White; baker/ subfolders for Baker)
+  docs/                    changes from the conceptual graph; open points
+
+regression/
+  core/generic_runner.py   calls the export for every group with a dataset.toml
+  core/semantic/           dataset-export tool (generic export, pre-flight, acceptance test)
+  white/dataset.toml       White configuration
+  white/semantic_export.py White export functions (now a wrapper of core/semantic/export.py)
+  white/variable_metadata_export.py   variable catalog from the C++ source
+  white/metadata/          shared JSON-LD: measurements, validation layer, variable and
+                           model catalogs, authoritative sources (ID4.6.2.1), JSON schemas
+  white/test_White2004_*/  per case: input.json, output.json, output.jsonld, case_metadata.jsonld
+  baker/dataset.toml, baker/metadata/, baker/test_Baker1977__*/   same for Baker
+```
+
+## How to run
+
+Requirements: Python 3.11 or later (`tomllib`), `python3 -m pip install rdflib pyoxigraph`; Graphviz for the figures.
+
+```bash
+# from the repository root
+./Allmake.sh
+python3 -m regression.runner -j $(nproc) --white    # 43 cases: run, compare with gold, JSON-LD export
+python3 -m regression.runner --baker                # 9 cases, same
+python3 -m regression.core.semantic.export white    # JSON-LD only, from the committed output.txt (no run)
+bash regression/core/semantic/acceptance_test.sh    # White unchanged, Baker exported and queried
+
+cd conceptualisation_and_formalisation/formalisation
+python3 scripts/run_cq_all_cases.py                 # White: rules + CQ1-CQ5 -> results/
+python3 scripts/run_cq_all_cases.py --group baker   # Baker -> results/baker/
+python3 scripts/draw_view.py                        # figures -> results/figures/
+```
+
+GraphDB: one file per dataset, `formalisation/results/NEO4MAT_SCIANTIX_validation_graph_v0.6.trig` (White) or `formalisation/results/baker/NEO4MAT_SCIANTIX_validation_graph_baker.trig`. Repository with ruleset RDFS (Optimized); the vocabularies are already in named graphs.
+
+Expected results: White 43/43 PASS; 43 865 triples (TBox + 91 JSON-LD files); 688 + 32 triples from the rules; 86 observations; CQ5 22 satisfactory, 21 unsatisfactory. Baker: 13 314 triples (TBox + 23 JSON-LD files); 432 + 32 triples from the rules; 27 + 27 observations.
+
+## SCIANTIX files changed (for porting)
+
+Compared with `796a4095` (`project/NEO4MAT_DIVA`). Nothing under `src/` or `include/` was changed.
+
+| File | Change |
+|---|---|
+| `regression/core/generic_runner.py` | export for every group with `regression/<group>/dataset.toml` (before: White only); the export stays outside the physics try/except |
+| `regression/white/semantic_export.py` | wrapper of `regression/core/semantic/export.py`, same function names and outputs |
+| `regression/white/variable_metadata_export.py` | `sciantix-variable:` prefix declared in the `@context`; QUDT namespace `http`; labels with `@en`; unit text as `schema:unitText`; values per material or gas as `schema:PropertyValue` |
+
+New files: `regression/core/semantic/` (tool), `regression/white/dataset.toml`, `regression/baker/dataset.toml`, `regression/white/metadata/validation/white_validation.jsonld`, `regression/baker/metadata/`, the whole `conceptualisation_and_formalisation/`.
+
+Generated files (rewritten by the runner, not to port by hand): `metadata/experimental/*.jsonld`, `metadata/validation/*_validation.jsonld`, `metadata/variables/sciantix_variable_catalog.jsonld`, and the four JSON / JSON-LD files of each case. On a new SCIANTIX version: run the regression, then `run_cq_all_cases.py`.
+
+GitHub links inside the JSON-LD (`prov:atLocation`): the committed White files point to commit `796a4095`, the Baker files to `eea39a7c`, both on `github.com/sciantix/sciantix-official`. The commit is set by `ref` in `dataset.toml`, `--ref` or `SCIANTIX_EXPORT_REF` (see `regression/core/semantic/README.md`).
+
+## History of the branch
+
+| Commit | Content |
+|---|---|
+| `838cb59e` | mapping v0.6: JSON-LD of the 43 White cases importable as ABox |
+| `7acec94` … `eea39a7` | 12 commits of E. Cappellari: `formalisation/` in the repository, `run_cq_all_cases.py` (Oxigraph), results on 43 cases, views, TriG |
+| `bde8dde6` | dataset-export tool: generic export, Baker dataset |
+| last commit | organisation: this README, `mapping/`, `docs/`, conceptual graph, single TBox, `neo.ttl` and `fukushima.ttl` in `vocab/` |

@@ -17,7 +17,7 @@
 set -u
 REF=796a40951b293164ac7edd3d535d95b067e42265   # commit in the links of the committed White files
 FORM=conceptualisation_and_formalisation/formalisation
-COMPARE=${COMPARE:-$HOME/neo4mat/tools/compare_trig_ox.py}
+COMPARE=${COMPARE:-regression/core/semantic/compare_trig_ox.py}
 fail=0
 step() { printf '\n==================== %s\n' "$*"; }
 check() { if [ "$1" -eq 0 ]; then echo "PASS  $2"; else echo "FAIL  $2"; fail=1; fi; }

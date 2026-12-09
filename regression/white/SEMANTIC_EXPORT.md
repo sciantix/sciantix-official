@@ -1,5 +1,7 @@
 ### NEO4MAT - SCIANTIX-DIVA: White semantic export (JSON and JSON-LD)
 
+> **Status (branch `neo4mat/v1-Dario-organized`).** This file describes the layer of `project/NEO4MAT_DIVA` @ `796a4095`. Since then: every key is a compact IRI declared in the `@context` (mapping v0.6); QUDT IRIs use `http`; `case_metadata.jsonld` is the validation record of the case (case typed `val:ValidationCase`, a `prov:Entity`, no longer `prov:Activity`); `output.jsonld` has no rows; a shared file `metadata/validation/white_validation.jsonld` is written; the export is done by `regression/core/semantic/export.py`, configured by `regression/white/dataset.toml`. Current description: `conceptualisation_and_formalisation/mapping/README.md` and `regression/core/semantic/README.md`. The rest of this file is kept as written.
+
 This folder contains the machine-readable metadata layer for the White 2004 SCIANTIX regression cases. The original SCIANTIX text files remain unchanged and continue to drive the regression workflow; the JSON and JSON-LD files add structured inputs, structured outputs, provenance, source metadata, validation targets, physical-model links, and an RDF-mappable SCIANTIX variable catalog.
 
 ## Vocabulary

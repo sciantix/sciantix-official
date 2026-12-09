@@ -10,6 +10,7 @@ Turns a SCIANTIX regression group (`regression/<group>`) into the JSON-LD of the
 | `export.py` | writes, per case, `input.json`, `output.json`, `output.jsonld`, `case_metadata.jsonld`; per dataset, `metadata/experimental/<measurements>.jsonld` and `metadata/validation/<validation>.jsonld` |
 | `preflight.py` | checks that a group has what the graph needs; writes nothing |
 | `acceptance_test.sh` | White unchanged, Baker exported and queried |
+| `compare_trig_ox.py` | compares two TriG files as datasets (blank nodes canonicalised), used by `acceptance_test.sh` |
 | `../../white/dataset.toml`, `../../baker/dataset.toml` | the two configured datasets |
 
 `regression/white/semantic_export.py` keeps its functions (same names, same output) and calls `export.py`. `regression/core/generic_runner.py` exports every group that has a `dataset.toml` (before: White only). `run_cq_all_cases.py` takes `--group <name>`; without it, it works on White as before.
