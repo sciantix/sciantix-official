@@ -118,8 +118,8 @@ Matrix UO2HBS(SciantixArray<Matrix>&           matrices,
     matrix_.setSemidihedralAngle(0.0);
     matrix_.setGrainBoundaryThickness(1e-9);
     matrix_.setLenticularShapeFactor(0.168610764);
-    matrix_.setGrainRadius(150e-9);                                                         // (m)
-    matrix_.setHealingTemperatureThreshold(1273.15);                                        // K
+    matrix_.setGrainRadius(150e-9);                   // (m)
+    matrix_.setHealingTemperatureThreshold(1273.15);  // K
     // author: E.Cappellari, POLIMI-CEA 2026: athermal term times sf_hbs_athermal_vacancy_diffusivity (default 1)
     matrix_.setGrainBoundaryVacancyDiffusivity(
         3, history_variable, sciantix_variable, scaling_factor["HBS athermal vacancy diffusivity"].getValue());  // (m2/s)

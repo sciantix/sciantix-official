@@ -58,8 +58,8 @@ namespace
     //    length_d)^2)
     // (linear trend + Gaussian process with an RBF kernel). The file carries sigma_R (Pa), which pairs with this s_hat,
     // and optionally K_low (Pa m^0.5), the toughness of the micro-crack at the pore wall (0 if absent), then
-    // then the macro-crack (none if absent): sigma_R_macro (Pa, optional, 0 if absent), the strength of the macro-crack, then
-    // K_high (Pa m^0.5), its toughness, and D_perc (/), the broken fraction at which the broken pores percolate.
+    // then the macro-crack (none if absent): sigma_R_macro (Pa, optional, 0 if absent), the strength of the macro-crack,
+    // then K_high (Pa m^0.5), its toughness, and D_perc (/), the broken fraction at which the broken pores percolate.
     struct ShatFunction
     {
         std::vector<double> beta, length, points, alpha;  // points: one row of the standardised inputs per point
@@ -91,9 +91,9 @@ namespace
         double                   sigma_r = 0.0;  // (Pa)
         double                   k_low   = 0.0;  // (Pa m^0.5) toughness of the micro-crack at the pore wall, 0: none
         double                   sigma_r_macro = 0.0;  // (Pa) strength of the macro-crack, 0: no stress condition
-        double                   k_high  = 0.0;  // (Pa m^0.5) toughness of the macro-crack, 0: no macro-crack
-        double                   d_perc  = 0.0;  // (/) number fraction of broken pores at which they percolate
-        std::vector<std::string> inputs;         // names, among xi, s, eta_bar, u
+        double                   k_high        = 0.0;  // (Pa m^0.5) toughness of the macro-crack, 0: no macro-crack
+        double                   d_perc        = 0.0;  // (/) number fraction of broken pores at which they percolate
+        std::vector<std::string> inputs;               // names, among xi, s, eta_bar, u
         std::vector<double>      mean, spread, lower, upper;
         ShatFunction             mu, ln_sig;
 
@@ -122,8 +122,8 @@ namespace
         }
 
         // mu and sig of ln s_hat on the nodes of classes of width s (below class_nodes())
-        void on_nodes(double xi, double s, double eta_bar, std::vector<double>& mu_node,
-                      std::vector<double>& sig_node) const;
+        void
+        on_nodes(double xi, double s, double eta_bar, std::vector<double>& mu_node, std::vector<double>& sig_node) const;
     };
 
     // Read once, at the first call: input_hbs_shat.txt is the file mmm_surrogate.py writes (keywords and numbers; '#'
@@ -282,7 +282,8 @@ namespace
         static const ClassNodes nodes = []
         {
             const double class_span = 4.0;
-            ClassNodes   c{std::vector<double>(HBFF_N_CLASSES), std::vector<double>(HBFF_N_CLASSES),
+            ClassNodes   c{std::vector<double>(HBFF_N_CLASSES),
+                         std::vector<double>(HBFF_N_CLASSES),
                          std::vector<std::vector<double>>(MMM_CLASSES, std::vector<double>(HBFF_N_CLASSES, 0.0))};
             double       w_norm = 0.0;
             for (int i = 0; i < HBFF_N_CLASSES; ++i)
@@ -313,8 +314,8 @@ namespace
     // radius of the mean volume of their nodes, inputs clipped to the range of the runs; mu and sig are interpolated
     // linearly in u on the nodes, constant beyond the end classes. u depends on s only:
     //     u_i = s x_i - ln(N) / 3,   N = sum_j w_j exp(3 s x_j).
-    void ShatSurrogate::on_nodes(double xi, double s, double eta_bar, std::vector<double>& mu_node,
-                                 std::vector<double>& sig_node) const
+    void ShatSurrogate::on_nodes(
+        double xi, double s, double eta_bar, std::vector<double>& mu_node, std::vector<double>& sig_node) const
     {
         const ClassNodes& nodes = class_nodes();
         double            norm  = 0.0;  // <(R / R_median)^3>
@@ -432,29 +433,26 @@ void Simulation::HighBurnupStructureFragmentation()
     Matrix fuel_(matrices["UO2HBS"]);
 
     // New restructured material is intact: when the restructured volume fraction grows, what is broken is diluted.
-    const double dilution  = (  sciantix_variable["Restructured volume fraction"].getFinalValue() > 
-                                sciantix_variable["Restructured volume fraction"].getInitialValue() &&  
-                                sciantix_variable["Restructured volume fraction"].getInitialValue() > 0.0   
-                             ) ?  
-                                sciantix_variable["Restructured volume fraction"].getInitialValue() / 
-                                sciantix_variable["Restructured volume fraction"].getFinalValue() : 1.0;
+    const double dilution = (sciantix_variable["Restructured volume fraction"].getFinalValue() >
+                                 sciantix_variable["Restructured volume fraction"].getInitialValue() &&
+                             sciantix_variable["Restructured volume fraction"].getInitialValue() > 0.0)
+                                ? sciantix_variable["Restructured volume fraction"].getInitialValue() /
+                                      sciantix_variable["Restructured volume fraction"].getFinalValue()
+                                : 1.0;
 
     // History variables
-    const double T  = history_variable["Temperature"].getFinalValue();
-    const double T_old  = history_variable["Temperature"].getInitialValue() > 0.0
-                            ? history_variable["Temperature"].getInitialValue()
-                            : T;
-    const double Ph = -history_variable["Hydrostatic stress"].getFinalValue() * 1.0e6;  // (Pa)
+    const double T = history_variable["Temperature"].getFinalValue();
+    const double T_old =
+        history_variable["Temperature"].getInitialValue() > 0.0 ? history_variable["Temperature"].getInitialValue() : T;
+    const double Ph     = -history_variable["Hydrostatic stress"].getFinalValue() * 1.0e6;  // (Pa)
     const double Ph_old = -history_variable["Hydrostatic stress"].getInitialValue() * 1.0e6;
 
-    const double kT = boltzmann_constant * T;  // (J)
+    const double kT     = boltzmann_constant * T;  // (J)
     const double kT_old = boltzmann_constant * T_old;
-    
+
     // Volume of a Xe atom as in the porosity model
-    const double xe_volume   = 
-        M_PI / 6.0 * std::pow(4.45e-10 * (0.8542 - 0.03996 * std::log(T / 231.2)), 3.0); // (m3)
-    const double xe_volume_old =
-        M_PI / 6.0 * std::pow(4.45e-10 * (0.8542 - 0.03996 * std::log(T_old / 231.2)), 3.0);
+    const double xe_volume = M_PI / 6.0 * std::pow(4.45e-10 * (0.8542 - 0.03996 * std::log(T / 231.2)), 3.0);  // (m3)
+    const double xe_volume_old = M_PI / 6.0 * std::pow(4.45e-10 * (0.8542 - 0.03996 * std::log(T_old / 231.2)), 3.0);
 
     // The gas of the pores that already vented was removed from the state
     double retention_old     = sciantix_variable["HBS gas retention fraction"].getInitialValue() > 0.0
@@ -491,7 +489,7 @@ void Simulation::HighBurnupStructureFragmentation()
         const double eta = std::min(atoms * xe_volume / volume, eta_cap);  // adimensional
         return atoms * boltzmann_constant * T * hard_sphere_Z(eta) / volume;
     };
-    const double pg = pore_pressure(n, V);
+    const double pg    = pore_pressure(n, V);
     const double y_cap = eta_cap * hard_sphere_Z(eta_cap);
 
     // Xe atoms of a pore of volume `volume` at the pressure p and T, and dn/dp: the inverse of
@@ -514,11 +512,11 @@ void Simulation::HighBurnupStructureFragmentation()
         double slope = 1.0;  // d(eta Z) / d eta
         for (int it = 0; it < 50; ++it)
         {
-            const double om  = 1.0 - eta;
-            const double om3 = om * om * om;
-            const double num = 1.0 + eta + eta * eta - eta * eta * eta;
-            const double z   = num / om3;
-            slope = z + eta * ((1.0 + 2.0 * eta - 3.0 * eta * eta) * om + 3.0 * num) / (om3 * om);
+            const double om   = 1.0 - eta;
+            const double om3  = om * om * om;
+            const double num  = 1.0 + eta + eta * eta - eta * eta * eta;
+            const double z    = num / om3;
+            slope             = z + eta * ((1.0 + 2.0 * eta - 3.0 * eta * eta) * om + 3.0 * num) / (om3 * om);
             const double step = (eta * z - y) / slope;
             eta -= step;
             if (step <= 1.0e-15 * eta)
@@ -622,10 +620,10 @@ void Simulation::HighBurnupStructureFragmentation()
             //     D* = sum_i w_i [sigma_t,i > sigma_f],
             //     G* = sum_i w_i n_i [sigma_t,i > sigma_f] / sum_i w_i n_i.
             //
-            // Limitations: (i)   last-cycle state as reference state, 
-            //              (ii)  only xi, T, P_h of the SCIANTIX state are used, the classes are the fixed log-normal of K15,
-            //              (iii) the factor 1 of K15 Eq. 7 is applied to the net pressure; J20 gives 1/2 for a spherical pore.
-            //              (iv)  hard-sphere EoS of the other options in place of the Ronchi EoS of K15.
+            // Limitations: (i)   last-cycle state as reference state,
+            //              (ii)  only xi, T, P_h of the SCIANTIX state are used, the classes are the fixed log-normal
+            //              of K15, (iii) the factor 1 of K15 Eq. 7 is applied to the net pressure; J20 gives 1/2 for a
+            //              spherical pore. (iv)  hard-sphere EoS of the other options in place of the Ronchi EoS of K15.
             reference = ": Kulacsy (2015), J. Nucl. Mater. 466, 409";
 
             if (state_valid && transient != 0.0)
@@ -675,11 +673,11 @@ void Simulation::HighBurnupStructureFragmentation()
                         const double n_i   = gas_at_state(p0, Vc, boltzmann_constant * T_ss, xe_volume_ss, dn_dp);
                         const double p_i   = pore_pressure(n_i, Vc);
 
-                        const double kulacsyGamma = 0.41 * (0.85 - 1.4e-4 * T) * std::pow(1.0 - xi, 4.025); //  (N/m)
+                        const double kulacsyGamma  = 0.41 * (0.85 - 1.4e-4 * T) * std::pow(1.0 - xi, 4.025);  //  (N/m)
                         const double kulacsySigmaF = 170.0e6 * std::exp(-191.34 / std::min(T, 1000.0)) *
-                                                     std::sqrt(std::max(1.0 - 2.62 * xi, 0.0)); // MATPRO
+                                                     std::sqrt(std::max(1.0 - 2.62 * xi, 0.0));  // MATPRO
 
-                        // Error reported in K15 Eq. 7 not corrected below: 
+                        // Error reported in K15 Eq. 7 not corrected below:
                         // J20: "we note that Kulacsy used the rupture criterion in Eq. (5) in her recent study on rim
                         // zone fragmentation during LOCA (Kulacsy, 2015). She assumed that the overpressurized rim zone
                         // pores were spherical, but obviously used F1 = 1 instead of the correct value F1 = 1_2."
@@ -748,8 +746,8 @@ void Simulation::HighBurnupStructureFragmentation()
                     {
                         // median R_V exp(-3/2 sigma_lnR^2): R is the radius of the mean volume
                         const double z = (std::log(r_c / R) + 1.5 * sigma_lnR * sigma_lnR) / sigma_lnR;
-                        d_star = 0.5 * std::erfc(z / M_SQRT2);                      // number fraction above R_c
-                        g_star = 0.5 * std::erfc((z - 3.0 * sigma_lnR) / M_SQRT2);  // gas (~ R^3) above R_c
+                        d_star         = 0.5 * std::erfc(z / M_SQRT2);                      // number fraction above R_c
+                        g_star         = 0.5 * std::erfc((z - 3.0 * sigma_lnR) / M_SQRT2);  // gas (~ R^3) above R_c
                     }
                     else if (R >= r_c)
                         d_star = g_star = 1.0;
@@ -812,42 +810,43 @@ void Simulation::HighBurnupStructureFragmentation()
 
             if (state_valid && pg > 0.0)
             {
-                const double sigma_r     = mmm.active ? mmm.sigma_r : 21.0e6; // (Pa)
-                const double xi_perc     = 0.29;  // (/) J19, percolation of the HBS pores: every class open above
-                // Punching limit of the overpressure of a pore, c_dp / R with c_dp = G b: 
-                //      -   G of dense UO2 at T (Pu = 0, x = 0, porosity 0) from NEA/NSC/R(2024)1 Eq. 7.2; 
-                //      -   b = a / sqrt(2), the Burgers vector 1/2 <110> of the fluorite from NEA/NSC/R(2024)1 2.2, Table 2.3.
-                const double burgers    = 4.0 / std::sqrt(3.0) * (0.9972e-10 + 1.372e-10) / std::sqrt(2.0);  // (m)
-                const double c_dp       = 82.52e9 * (1.009549 - 1.182e-5 * T - 6.671e-8 * T * T) * burgers;
+                const double sigma_r = mmm.active ? mmm.sigma_r : 21.0e6;  // (Pa)
+                const double xi_perc = 0.29;  // (/) J19, percolation of the HBS pores: every class open above
+                // Punching limit of the overpressure of a pore, c_dp / R with c_dp = G b:
+                //      -   G of dense UO2 at T (Pu = 0, x = 0, porosity 0) from NEA/NSC/R(2024)1 Eq. 7.2;
+                //      -   b = a / sqrt(2), the Burgers vector 1/2 <110> of the fluorite from NEA/NSC/R(2024)1 2.2,
+                //      Table 2.3.
+                const double burgers = 4.0 / std::sqrt(3.0) * (0.9972e-10 + 1.372e-10) / std::sqrt(2.0);  // (m)
+                const double c_dp    = 82.52e9 * (1.009549 - 1.182e-5 * T - 6.671e-8 * T * T) * burgers;
 
                 // SCIANTIX carries the mean pore volume V, the mean Xe atoms per pore n and Var(n).
-                // Nodes x_i, weights w_i of the classes (class_nodes()). 
+                // Nodes x_i, weights w_i of the classes (class_nodes()).
                 // The criteria see the unvented moments: with S, S_2 the retained shares of the first and second moment,
                 //     n = n_retained / S (above),   Var(n) = (Var_retained + n_retained^2) / S_2 - n^2
-                const std::vector<double>& x = class_nodes().x;
-                const std::vector<double>& w = class_nodes().w;
-                const double n_retained   = sciantix_variable["Xe atoms per HBS pore"].getFinalValue();
+                const std::vector<double>& x          = class_nodes().x;
+                const std::vector<double>& w          = class_nodes().w;
+                const double               n_retained = sciantix_variable["Xe atoms per HBS pore"].getFinalValue();
                 const double var_retained = sciantix_variable["Xe atoms per HBS pore - variance"].getFinalValue();
                 const double var_unvented =
                     std::max((var_retained + n_retained * n_retained) / retention2_old - n * n, 0.0);
 
-                // Pressure: at the current state every class is at the same fraction f of the way 
-                //           from the equilibrium P_h + 2 gamma / R_i (pore fed by vacancies) 
+                // Pressure: at the current state every class is at the same fraction f of the way
+                //           from the equilibrium P_h + 2 gamma / R_i (pore fed by vacancies)
                 //           to the punching limit P_h + (2 gamma + c_dp) / R_i (J19 Eq. 21)
                 //
                 // Pore pressure is
                 //     p_i = P_h + (2 gamma + f c_dp) / R_i,     n_i = EoS^-1(p_i, V_i, T),
                 // on the radii of the log-normal
                 //     R_i = R_V exp(s x_i) / (sum_j w_j exp(3 s x_j))^(1/3),   R_V = (3 V / 4 pi)^(1/3),
-                // so that sum_i w_i V_i = V for any s. 
-                // f and s are the roots of sum_i w_i n_i = n and sum_i w_i (n_i - n)^2 = Var(n). 
+                // so that sum_i w_i V_i = V for any s.
+                // f and s are the roots of sum_i w_i n_i = n and sum_i w_i (n_i - n)^2 = Var(n).
                 // The net pressure of a class is exactly f c_dp / R_i.
 
                 std::vector<double> r(HBFF_N_CLASSES), v(HBFF_N_CLASSES), n_class(HBFF_N_CLASSES);
-                double              r_median  = 0.0;
+                double              r_median = 0.0;
 
                 // log-normal radii and volumes of the classes of width s
-                auto set_radii = [&](double s) 
+                auto set_radii = [&](double s)
                 {
                     double volume_norm = 0.0;
                     for (int i = 0; i < HBFF_N_CLASSES; ++i)
@@ -866,14 +865,15 @@ void Simulation::HighBurnupStructureFragmentation()
                     double mean = 0.0, slope = 0.0, dn_dp = 0.0;
                     for (int i = 0; i < HBFF_N_CLASSES; ++i)
                     {
-                        n_class[i] = gas_at_state(Ph + (2.0 * fuel_.getSurfaceTension() + f * c_dp) / r[i], v[i], kT, xe_volume, dn_dp);
+                        n_class[i] = gas_at_state(
+                            Ph + (2.0 * fuel_.getSurfaceTension() + f * c_dp) / r[i], v[i], kT, xe_volume, dn_dp);
                         mean += w[i] * n_class[i];
                         slope += w[i] * dn_dp * c_dp / r[i];
                     }
                     F_slope = slope / n;
                     return mean / n - 1.0;
                 };
-                
+
                 // f of the mean gas on the current radii, n_class left at the root: F is increasing and concave in f,
                 // increasing_newton from the f of the previous width, above f_lo (below it every class has p <= 0 and
                 // no gas), |F| <= 1e-13
@@ -887,7 +887,7 @@ void Simulation::HighBurnupStructureFragmentation()
                     f_closure            = increasing_newton(set_gas, f_start, f_lo, HUGE_VAL, 1.0e-13);
                 };
 
-                // the root of the relative excess of the variance, which grows from -1 at s = 0; 
+                // the root of the relative excess of the variance, which grows from -1 at s = 0;
                 // the upper end starts from the width of the continuous log-normal with n ~ R^3 and is
                 // doubled until it brackets the root (bracketed_root, |excess| <= 1e-13).
                 const double cv2   = var_unvented / (n * n);
@@ -931,22 +931,27 @@ void Simulation::HighBurnupStructureFragmentation()
                 std::vector<double> held_old(HBFF_N_CLASSES), held_kept(HBFF_N_CLASSES), held_new(HBFF_N_CLASSES);
 
                 // Mean-field stress concentration factor per unit net pressure of J19 Eq. 22 if not MMM
-                double              s_hat_mean = mmm.active ? 0.0 : xi / (1.0 - xi);  // number mean of the class medians
+                double s_hat_mean = mmm.active ? 0.0 : xi / (1.0 - xi);  // number mean of the class medians
                 for (int i = 0; i < HBFF_N_CLASSES; ++i)
                 {
-                    const double s_hat_i   = mmm.active ? std::exp(mu_node[i]) : xi / (1.0 - xi);
-                    double       dn_dp     = 0.0;
-                    const double n_res_old = gas_at_state(Ph_old + 2.0 * fuel_.getSurfaceTension() / r[i] + Ph_old / s_hat_i, v[i], kT_old, xe_volume_old, dn_dp);
-                    const double n_res =
-                        gas_at_state(Ph + 2.0 * fuel_.getSurfaceTension() / r[i] + Ph / s_hat_i, v[i], kT, xe_volume, dn_dp);
-                    held_old[i]        = std::min(n_class[i], n_res_old);
-                    held_kept[i]       = std::min(held_old[i], n_res);
-                    held_new[i]        = std::min(n_class[i], n_res);
+                    const double s_hat_i = mmm.active ? std::exp(mu_node[i]) : xi / (1.0 - xi);
+                    double       dn_dp   = 0.0;
+                    const double n_res_old =
+                        gas_at_state(Ph_old + 2.0 * fuel_.getSurfaceTension() / r[i] + Ph_old / s_hat_i,
+                                     v[i],
+                                     kT_old,
+                                     xe_volume_old,
+                                     dn_dp);
+                    const double n_res = gas_at_state(
+                        Ph + 2.0 * fuel_.getSurfaceTension() / r[i] + Ph / s_hat_i, v[i], kT, xe_volume, dn_dp);
+                    held_old[i]  = std::min(n_class[i], n_res_old);
+                    held_kept[i] = std::min(held_old[i], n_res);
+                    held_new[i]  = std::min(n_class[i], n_res);
                     if (mmm.active)
                         s_hat_mean += w[i] * s_hat_i;
                 }
 
-                // diagnostics 
+                // diagnostics
                 sciantix_variable["HBS closure fraction"].setFinalValue(f_closure);
                 sciantix_variable["HBS pore radius width"].setFinalValue(sigma);
                 sciantix_variable["HBS stress concentration factor"].setFinalValue(s_hat_mean);
@@ -956,7 +961,7 @@ void Simulation::HighBurnupStructureFragmentation()
                 {
                     const double r_i = r[i];
                     const double n_i = n_class[i];
-                    const double p_i = pore_pressure(n_i, v[i]);  
+                    const double p_i = pore_pressure(n_i, v[i]);
 
                     // Venting of class i (micro-crack at the pore wall), both conditions on the same stress:
                     //   1. first principal stress at the pore wall above the rupture stress (OHP 2.2.2),
@@ -967,10 +972,11 @@ void Simulation::HighBurnupStructureFragmentation()
                     //          sigma_i 2 sqrt(R_i / pi) >= K_low,
                     // together sigma_i >= sigma_c,i = max(sigma_R, K_low sqrt(pi / (4 R_i))): the energy condition
                     // protects the pores smaller than R* = pi / 4 (K_low / sigma_R)^2.
-                    // 
-                    // b*_i, the share of the class that meets it: 
-                    //      - 1 for xi >= xi_perc  ; 
-                    //      - 0 or 1 with the mean field of J19; with the s_hat of MMM b*_i = Phi((mu_i - ln t_i) / sig_i),   
+                    //
+                    // b*_i, the share of the class that meets it:
+                    //      - 1 for xi >= xi_perc  ;
+                    //      - 0 or 1 with the mean field of J19; with the s_hat of MMM b*_i = Phi((mu_i - ln t_i) /
+                    //      sig_i),
                     //        t_i = (sigma_c,i + P_h) / (p_i - 2 gamma / R_i - P_h),
                     //      - and 0 if the net pressure is not positive or the state is outside the range of the runs.
                     const double net    = p_i - 2.0 * fuel_.getSurfaceTension() / r_i - Ph;
@@ -982,10 +988,9 @@ void Simulation::HighBurnupStructureFragmentation()
                     else if (net > 0.0 && in_range)
                     {
                         const double sigma_c = std::max(sigma_r, mmm.k_low * std::sqrt(M_PI / (4.0 * r_i)));  // (Pa)
-                        b_star               = sigma_c + Ph <= 0.0
-                                                   ? 1.0
-                                                   : 0.5 * std::erfc(-(mu_node[i] - std::log((sigma_c + Ph) / net)) /
-                                                                     (sig_node[i] * std::sqrt(2.0)));
+                        b_star               = sigma_c + Ph <= 0.0 ? 1.0
+                                                                   : 0.5 * std::erfc(-(mu_node[i] - std::log((sigma_c + Ph) / net)) /
+                                                                       (sig_node[i] * std::sqrt(2.0)));
                     }
 
                     // beta_i <- max(beta_i, b*_i): the rupture is instantaneous and a broken pore never heals
@@ -994,20 +999,19 @@ void Simulation::HighBurnupStructureFragmentation()
 
                 // Gas a pore of class i holds on average at the end of the step: the intact ones all of it, the broken
                 // ones held_kept or held_new
-                auto held_at_end = [&](int i)
-                {
+                auto held_at_end = [&](int i) {
                     return (1.0 - beta[i]) * n_class[i] + beta_old[i] * held_kept[i] +
                            (beta[i] - beta_old[i]) * held_new[i];
                 };
 
                 // Fragmentation
                 //   Network: the broken pores form a cluster that spans the material for D >= D_perc,
-                //            the number fraction at which the broken pores of the MMM cells percolate 
+                //            the number fraction at which the broken pores of the MMM cells percolate
                 //            (two Delaunay neighbours both broken are linked); network ratio = D / D_perc.
-                //   Crack:   a penny crack of radius a whose plane cuts the pores of every class, 2 N_p w_i R_i 
+                //   Crack:   a penny crack of radius a whose plane cuts the pores of every class, 2 N_p w_i R_i
                 //            per unit area; the gas expands into their volume and the opening of the crack,
                 //            u(a) = P_EoS(eta_A / (psi + beta u a / pi), T) - P_h,   K_I(a) = 2 u(a) sqrt(a / pi),
-                //            beta = 16 (1 - nu^2) / (3 E) (Sneddon), E and nu of dense UO2 at T (NEA/NSC/R(2024)1. 
+                //            beta = 16 (1 - nu^2) / (3 E) (Sneddon), E and nu of dense UO2 at T (NEA/NSC/R(2024)1.
                 //
                 //   Conditions at the same a (u falls with a: sigma_R_macro bounds a from above, K_high from below):
                 //       3. u(a) >= sigma_R_macro,   4. K_I(a) >= K_high,
@@ -1051,7 +1055,7 @@ void Simulation::HighBurnupStructureFragmentation()
                             a_c = a;
                     }
                     const double onset_old = sciantix_variable["HBS fragmentation onset"].getInitialValue();
-                    const double onset = std::max(onset_old, ratio >= 1.0 && load >= 1.0 ? 1.0 : 0.0);
+                    const double onset     = std::max(onset_old, ratio >= 1.0 && load >= 1.0 ? 1.0 : 0.0);
                     sciantix_variable["HBS network ratio"].setFinalValue(ratio);
                     sciantix_variable["HBS macro-crack load"].setFinalValue(load);
                     sciantix_variable["HBS macro-crack radius"].setFinalValue(a_c);
@@ -1108,10 +1112,10 @@ void Simulation::HighBurnupStructureFragmentation()
     model.push(model_);
 
     // Model resolution
-    
+
     // Broken fractions. With alpha the restructured volume fraction and (D*, G*) the instantaneous result of
-    // the criterion, if alpha > alpha_old:  
-    //     D <- D alpha_old / alpha,  G <- G alpha_old / alpha (new restructured material is intact) 
+    // the criterion, if alpha > alpha_old:
+    //     D <- D alpha_old / alpha,  G <- G alpha_old / alpha (new restructured material is intact)
     //     D <- max(D, D*),  G <- max(G, G*)  (a broken pore never heals)
     // Limitations: no heating-rate dependence except the vacancy flow of the porosity model; only the HBS is fragmented.
     double D = sciantix_variable["HBS fragmented fraction"].getInitialValue() * dilution;
@@ -1120,7 +1124,7 @@ void Simulation::HighBurnupStructureFragmentation()
     D                  = std::max(D, model["High-burnup structure fragmentation"].getParameter().at(0));
     const double G_new = std::max(G, model["High-burnup structure fragmentation"].getParameter().at(1));
 
-    // Venting: a broken pore vents its gas and stays as a void. 
+    // Venting: a broken pore vents its gas and stays as a void.
     // A = "Xe in HBS pores", B its variance, S = "HBS gas retention fraction".
     //   Options 1, 2, 3: when G grows from G_old to G_new, with f = max[(1 - G_new) / (1 - G_old), 1e-12 / S],
     //     A -> f A,  B -> f^2 B,  n -> f n,  Var(n) -> f^2 Var(n),  S -> f S,  n_v -> n_v + (1 - f) n v_Xe / Omega,
@@ -1139,7 +1143,6 @@ void Simulation::HighBurnupStructureFragmentation()
     //     - the venting is instantaneous and leaves the volume of a pore unchanged; afterwards the vacancy flow of
     //       the porosity model moves the pores towards equilibrium, out of pile too (the thermal term of D_gb^v,
     //       White 2004).
-
 
     // the gas retention of the population never falls below this value
     const double retention_floor = 1.0e-12;

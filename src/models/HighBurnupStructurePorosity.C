@@ -584,7 +584,7 @@ void Simulation::HighBurnupStructurePorosity()
 
             sciantix_variable["HBS pore volume"].setInitialValue(
                 sciantix_variable["Xe atoms per HBS pore"].getFinalValue() * gasVolumeInPore +
-                vacancies_start * fuel_.getSchottkyVolume()); // author: E.Cappellari, POLIMI-CEA 2026
+                vacancies_start * fuel_.getSchottkyVolume());  // author: E.Cappellari, POLIMI-CEA 2026
             sciantix_variable["HBS pore radius"].setInitialValue(
                 0.620350491 * pow(sciantix_variable["HBS pore volume"].getInitialValue(), (1.0 / 3.0)));
 
@@ -597,7 +597,7 @@ void Simulation::HighBurnupStructurePorosity()
                 double D_gb_v_eff  = fuel_.getGrainBoundaryVacancyDiffusivity() * tilt_factor * saturation_factor;
                 double growth_rate(0.0), equilibrium_term(0.0);
                 sciantix_variable["Vacancies per HBS pore"].setFinalValue(
-                    ImplicitVacanciesPerPore(vacancies_start, // author: E.Cappellari, POLIMI-CEA 2026
+                    ImplicitVacanciesPerPore(vacancies_start,  // author: E.Cappellari, POLIMI-CEA 2026
                                              sciantix_variable["Xe atoms per HBS pore"].getFinalValue(),
                                              sciantix_variable["HBS pore density"].getFinalValue(),
                                              gasVolumeInPore,

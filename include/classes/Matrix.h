@@ -254,12 +254,13 @@ class Matrix : virtual public Material
     /**
      * @brief Sets the diffusivity of vacancies on the grain boundaries based on the input model.
      * @param input_value The model selection for grain boundary vacancy diffusivity.
-     * @param athermal_factor Scaling factor of the athermal term of option 3 (default 1). // author: E.Cappellari, POLIMI-CEA 2026
+     * @param athermal_factor Scaling factor of the athermal term of option 3 (default 1). // author: E.Cappellari,
+     * POLIMI-CEA 2026
      */
     void setGrainBoundaryVacancyDiffusivity(int                              input_value,
                                             SciantixArray<SciantixVariable>& history_variable,
                                             SciantixArray<SciantixVariable>& sciantix_variable,
-                                            double                           athermal_factor = 1.0); // author: E.Cappellari, POLIMI-CEA 2026
+                                            double athermal_factor = 1.0);  // author: E.Cappellari, POLIMI-CEA 2026
 
     /**
      * @brief Retrieves the vacancy diffusivity on the grain boundaries.
