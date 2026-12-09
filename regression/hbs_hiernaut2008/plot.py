@@ -1,7 +1,7 @@
 """
 sciantix regression suite -- HBS fragmentation against the Hiernaut (2008) anneal used by Kulacsy (2015, Sec. 4.2)
 
-Cases test_UO2HBS_frag_hiernaut_{outer,inner}_<option>, figures into figures/<option>/ and figures/summary.png:
+Cases test_{outer,inner}_<model>, figures into figures/<model>/ and figures/summary.png:
 
     plot_hiernaut_release.png   Xe released during the anneal vs temperature: outer part, inner part and their
                                 Xe-weighted sum, against the measured release of the whole sample (Kulacsy Fig. 9)
@@ -20,7 +20,8 @@ import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(SCRIPT_DIR, "data")
-OPTIONS = ["jernkvist", "kulacsy", "lefm"]
+# jernkvist, kulacsy, lefm: options 1, 2, 3; j19damage: option 4, mean field of J19; mmm: option 4, s_hat of MMM
+OPTIONS = ["jernkvist", "kulacsy", "lefm", "j19damage", "mmm"]
 UO2_TO_HM = 0.8814
 W_OUTER = (1.0 / 3.0 * 2.7) / (1.0 / 3.0 * 2.7 + 2.0 / 3.0 * 1.5)
 
@@ -47,7 +48,7 @@ def load(case):
 
 
 def history(case, name, t_start_h, unit, unit_label, window_h=None):
-    """Input history of a case (identical for the three options): the whole history, and the transient from t_start_h (in unit_label)."""
+    """Input history of a case (identical for the five models): the whole history, and the transient from t_start_h (in unit_label)."""
     h = np.loadtxt(os.path.join(SCRIPT_DIR, case, "input_history.txt"))
     t, T, F, P = h[:, 0], h[:, 1], h[:, 2], -h[:, 3]
     fig, axs = plt.subplots(2, 3, figsize=(13, 6.5))
@@ -67,7 +68,7 @@ def main():
     for opt in OPTIONS:
         fig_dir = os.path.join(SCRIPT_DIR, "figures", opt)
         os.makedirs(fig_dir, exist_ok=True)
-        r = {p: load("test_UO2HBS_frag_hiernaut_%s_%s" % (p, opt)) for p in ("outer", "inner")}
+        r = {p: load("test_%s_%s" % (p, opt)) for p in ("outer", "inner")}
         curve = {p: np.interp(grid, r[p]["T"], r[p]["rel"]) for p in r}
         tot = W_OUTER * curve["outer"] + (1 - W_OUTER) * curve["inner"]
         summary[opt] = (curve, tot)
@@ -106,7 +107,7 @@ def main():
     fig.tight_layout(); fig.savefig(os.path.join(SCRIPT_DIR, "figures", "summary.png"), dpi=200); plt.close(fig)
 
     for part in ("outer", "inner"):
-        case = "test_UO2HBS_frag_hiernaut_%s_kulacsy" % part
+        case = "test_%s_kulacsy" % part
         history(case, "hiernaut_" + part, np.loadtxt(os.path.join(SCRIPT_DIR, case, "input_history.txt"))[1, 0], 60.0, "min")
 
 
