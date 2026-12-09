@@ -1,0 +1,22 @@
+# Fig. 4 (Turnbull et al. 2015). Particle size distribution of sample 1, pellet section 1, test set 2 (local burnup 81 MWd/kgU, terminal temperature 832 C). Number of fragments per equivalent-circle-diameter bin. Digitized from the figure (bar heights +/- 2 fragments).
+# Panel (a): all particles collected, 100 um bins. Panel (b): size range 0-100 um, 10 um bins.
+Panel;ECD bin min (um);ECD bin max (um);Number of fragments
+a;0;100;192
+a;100;200;28
+a;200;300;18
+a;300;400;5
+a;400;500;6
+a;500;600;1
+a;600;700;2
+a;700;800;1
+a;800;1000;0
+b;0;10;0
+b;10;20;2
+b;20;30;30
+b;30;40;48
+b;40;50;38
+b;50;60;25
+b;60;70;19
+b;70;80;12
+b;80;90;10
+b;90;100;7

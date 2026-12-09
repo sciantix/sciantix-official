@@ -1,0 +1,10 @@
+# Table I (Turnbull et al. 2015). Rapid annealing tests of NFIR samples (local burnup 71 MWd/kgU) under hydrostatic restraint: ramp rate, terminal temperature, pressure, ramp mode, FGR of the sample (Kr-85), post-test examination.
+Ramp rate (C/s);Terminal temperature (C);Pressure (MPa);Ramp mode;FGR (%);Post-test examination
+6050;1500;0.1;single;12.5;two large and multiple very small fragments
+6050;1500;20;multiple;6.0;three large and multiple very small fragments
+6050;1500;20;single;4.5;no change
+6050;1500;30;multiple;3.2;no change
+6050;1500;60;multiple;0.5;two large fragments
+6050;1500;150;multiple;0.2;two large fragments
+6050;1500;150;single;0.0;no change
+9350;1600;20;single;14.0;five large fragments and powder

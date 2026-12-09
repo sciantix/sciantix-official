@@ -1,0 +1,21 @@
+1.0
+# scaling factor - resolution rate
+1.0
+# scaling factor - trapping rate
+1.0
+# scaling factor - nucleation rate
+1.0
+# scaling factor - diffusivity
+1.0
+# scaling factor - temperature
+1.0
+# scaling factor - fission rate
+1.0
+# scaling factor - diffusion-based release (Cappellari et al., JNM, (2025, under review), 1 = Low release, 2 = Mean production, 3 = Saturation threshold at 50% fractional coverage)
+1.0
+# scaling factor - helium production rate
+1.0
+# scaling factor - dummy
+1.0
+0.10 # sf_hbs_pore_nucleation_rate (NFIR disc at the end of the base irradiation: f 3.06 and R_V 0.732 um)
+0.05 # sf_hbs_athermal_vacancy_diffusivity (NFIR disc at the end of the base irradiation: f 3.06 and R_V 0.732 um)

@@ -1,0 +1,29 @@
+# Pulverization thresholds (Turnbull et al. 2015), as polylines of vertices (burnup, temperature); fine fragments form for conditions to the right of and above the line.
+# Threshold "local" (Fig. 5): local burnup of the sample. Vertical at 71 MWd/kgU (minimum local burnup for pulverization) down to ~920 C, linear down to (~93 MWd/kgU, 640 C), then horizontal at the lower-bound temperature ~640 C (645 C in the abstract).
+# Thresholds "1%".."100%" (Fig. 7): pellet AVERAGE burnup for which the given volume fraction of the pellet (outer annulus) pulverizes in a LOCA, obtained from the local threshold and the PWR radial burnup profiles of Fig. 6 (BWR geometry gives a nearly identical plot).
+# Vertices digitized from Figs. 5, 7, 8, 9 (+/- 1 MWd/kgU, +/- 20 C); the last vertex of each line is extended to the plot edge.
+Threshold;Burnup (MWd/kgU);Temperature (C)
+local;71;2000
+local;71;920
+local;93;640
+local;250;640
+1%;50.5;2000
+1%;50.5;920
+1%;65;640
+1%;100;640
+10%;65;2000
+10%;65;920
+10%;85;640
+10%;100;640
+20%;71;2000
+20%;71;920
+20%;93.5;640
+20%;100;640
+50%;76.5;2000
+50%;76.5;840
+50%;93.5;640
+50%;100;640
+100%;80;2000
+100%;80;810
+100%;93.5;640
+100%;100;640

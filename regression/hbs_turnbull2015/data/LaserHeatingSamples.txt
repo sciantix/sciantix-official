@@ -1,0 +1,13 @@
+# Table II (Turnbull et al. 2015). Laser pulse heating tests (PWR Program): test set, pellet section, pellet section burnup, test sample identifier, local burnup of the sample (range when the sample spans a radial burnup gradient).
+Test set;Pellet section ID;Pellet section burnup (MWd/kgU);Test sample identifier;Sample burnup min (MWd/kgU);Sample burnup max (MWd/kgU)
+1;1;93;R1;81;81
+1;1;93;R3;81;223
+1;1;93;R4;81;90
+1;2;76;1;66;93
+1;2;76;3;63;63
+1;2;76;8a;66;119
+1;2;76;8b;63;66
+2;1;93;1;81;81
+2;1;93;3/2;81;223
+2;2;76;1;62.9;66.9
+2;2;76;3;65.9;192

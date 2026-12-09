@@ -1,0 +1,42 @@
+# Fig. 5 (Turnbull et al. 2015). Local burnup vs terminal temperature of 37 laser heating and annealing tests on small samples.
+# Outcome: P = pulverized (solid square), O = onset of pulverization (solid triangle), N = no pulverization (cross; close to the threshold the sample may crack into a few coarse fragments).
+# Source: T15 = this work (NFIR laser heating, Sec. III, and rapid annealing, Sec. II; black); Une05 = Une, Kashibe, Tagaki, WRFPM 2005 (out-of-pile annealing at 0.1 MPa, burnup 36-86 MWd/kgU, ramps to 1200-1800 C; red); Hiernaut08 = Hiernaut et al., J. Nucl. Mater. 377 (2008) 313 (Knudsen cell, local burnup ~200 MWd/kgU; blue).
+# Digitized from the figure (about +/- 2 MWd/kgU, +/- 20 C); the T15 crosses at 63-81 MWd/kgU and at 223 MWd/kgU overlap and are less accurate (+/- 30 C). Hiernaut08 values from the text (onset 627 C, complete 1227 C).
+Source;Local burnup (MWd/kgU);Terminal temperature (C);Outcome
+T15;70;1500;O
+T15;80;1500;P
+T15;81;832;P
+T15;80;785;O
+T15;192;620;P
+T15;223;675;P
+T15;63;640;N
+T15;67;655;N
+T15;70;625;N
+T15;77;650;N
+T15;79;700;N
+T15;81;625;N
+T15;81;575;N
+T15;223;595;N
+T15;223;500;N
+T15;223;470;N
+T15;223;445;N
+Une05;36;1500;N
+Une05;36;1050;N
+Une05;36;800;N
+Une05;60;1500;N
+Une05;60;1200;N
+Une05;60;1050;N
+Une05;60;800;N
+Une05;74;800;N
+Une05;86;600;N
+Une05;74;1500;P
+Une05;74;1250;P
+Une05;74;1050;P
+Une05;86;1800;P
+Une05;86;1200;P
+Une05;86;1050;P
+Une05;86;900;P
+Une05;86;800;P
+Une05;86;700;O
+Hiernaut08;200;627;O
+Hiernaut08;200;1227;P
