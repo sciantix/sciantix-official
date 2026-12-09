@@ -413,12 +413,6 @@ namespace
 
 }  // namespace
 
-bool Simulation::HighBurnupStructureMacroCrack()
-{
-    const ShatSurrogate& mmm = shat_surrogate();
-    return mmm.active && mmm.k_high > 0.0;
-}
-
 void Simulation::HighBurnupStructureFragmentation()
 {
     const int option = int(input_variable["iHighBurnupStructureFragmentation"].getValue());

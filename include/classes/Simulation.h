@@ -333,12 +333,6 @@ class Simulation
      *
      */
     void HighBurnupStructureFragmentation();
-
-    /**
-     * @brief True if input_hbs_shat.txt carries the macro-crack data of option 4 (K_high, D_perc): the diagnostics
-     * of the macro-crack are then written to the output.
-     */
-    static bool HighBurnupStructureMacroCrack();
     // end of author: E.Cappellari, POLIMI-CEA 2026
 
     /**

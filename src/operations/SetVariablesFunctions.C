@@ -104,12 +104,8 @@ initializeHistoryVariable(double Sciantix_history[], double Sciantix_scaling_fac
  * @param toOutputLandauSubstructure Flag for the substructure outputs of the Landau formation model
  *        (iHighBurnupStructureFormation = 4): mean misorientation and subgrain radius.
  * @param toOutputFragmentation Flag for the outputs of the HBS fragmentation model
- *        (iHighBurnupStructureFragmentation > 0).
- * @param toOutputFragmentationClasses Flag for the state of the pore classes of the HBS fragmentation model
- *        (iHighBurnupStructureFragmentation = 4): broken fraction of each class and retained fraction of the
- *        second moment of the gas per pore.
- * @param toOutputMacroCrack Flag for the macro-crack diagnostics of option 4 (input_hbs_shat.txt with K_high and
- *        D_perc).
+ *        (iHighBurnupStructureFragmentation > 0): every variable of the model, those of option 4 (pore classes,
+ *        diagnostics of the pressure closure, macro-crack) included.
  * end of author: E.Cappellari, POLIMI-CEA 2026
  * @param toOutputStoichiometryDeviation Flag for outputting stoichiometry deviation information.
  * @return A vector of SciantixVariable objects initialized with the given values and flags.
@@ -124,8 +120,6 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                                                          // author: E.Cappellari, POLIMI-CEA 2026
                                                          bool toOutputLandauSubstructure,
                                                          bool toOutputFragmentation,
-                                                         bool toOutputFragmentationClasses,
-                                                         bool toOutputMacroCrack,
                                                          // end of author: E.Cappellari, POLIMI-CEA 2026
                                                          bool toOutputStoichiometryDeviation,
                                                          bool toOutputChromiumContent)
@@ -417,33 +411,33 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                          "(/)",
                          Sciantix_variables[212],
                          Sciantix_variables[212],
-                         toOutputFragmentationClasses),
+                         toOutputFragmentation),
         // diagnostics of option 4, set at every step (not a state: no slot in Sciantix_variables): f and s of the
         // pressure closure, number mean of the class medians of s_hat, 1 if (xi, s) is in the range of the MMM runs
-        SciantixVariable("HBS closure fraction", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
-        SciantixVariable("HBS pore radius width", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
-        SciantixVariable("HBS stress concentration factor", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
-        SciantixVariable("HBS surrogate in range", "(/)", 0.0, 0.0, toOutputFragmentationClasses),
+        SciantixVariable("HBS closure fraction", "(/)", 0.0, 0.0, toOutputFragmentation),
+        SciantixVariable("HBS pore radius width", "(/)", 0.0, 0.0, toOutputFragmentation),
+        SciantixVariable("HBS stress concentration factor", "(/)", 0.0, 0.0, toOutputFragmentation),
+        SciantixVariable("HBS surrogate in range", "(/)", 0.0, 0.0, toOutputFragmentation),
         SciantixVariable("HBS network ratio",
                          "(/)",
                          Sciantix_variables[HBFF_MACRO_OFFSET],
                          Sciantix_variables[HBFF_MACRO_OFFSET],
-                         toOutputMacroCrack),
+                         toOutputFragmentation),
         SciantixVariable("HBS macro-crack load",
                          "(/)",
                          Sciantix_variables[HBFF_MACRO_OFFSET + 1],
                          Sciantix_variables[HBFF_MACRO_OFFSET + 1],
-                         toOutputMacroCrack),
+                         toOutputFragmentation),
         SciantixVariable("HBS macro-crack radius",
                          "(m)",
                          Sciantix_variables[HBFF_MACRO_OFFSET + 2],
                          Sciantix_variables[HBFF_MACRO_OFFSET + 2],
-                         toOutputMacroCrack),
+                         toOutputFragmentation),
         SciantixVariable("HBS fragmentation onset",
                          "(/)",
                          Sciantix_variables[HBFF_MACRO_OFFSET + 3],
                          Sciantix_variables[HBFF_MACRO_OFFSET + 3],
-                         toOutputMacroCrack),
+                         toOutputFragmentation),
         // end of author: E.Cappellari, POLIMI-CEA 2026
 
         SciantixVariable(
@@ -486,13 +480,13 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
     };
 
     // author: E.Cappellari, POLIMI-CEA 2026
-    // Broken fraction of each pore class, iHighBurnupStructureFragmentation = 4.
+    // Broken fraction of each pore class of option 4 (written for every iHighBurnupStructureFragmentation > 0).
     for (int i = 0; i < HBFF_N_CLASSES; ++i)
         init_sciantix_variable.push_back(SciantixVariable("HBS broken fraction - class " + std::to_string(i),
                                                           "(/)",
                                                           Sciantix_variables[HBFF_CLASS_OFFSET + i],
                                                           Sciantix_variables[HBFF_CLASS_OFFSET + i],
-                                                          toOutputFragmentationClasses));
+                                                          toOutputFragmentation));
     // end of author: E.Cappellari, POLIMI-CEA 2026
 
     return init_sciantix_variable;
