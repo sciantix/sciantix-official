@@ -79,12 +79,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "mmm_outputs")
 INDEX = os.path.join(HERE, "mmm_inputs", "index.txt")
 
-BLUE, ORANGE, GREEN, GREY, GRID = "#2a78d6", "#eb6834", "#2f9e6e", "#898781", "#e1e0d9"  # as pore_distribution.py
+BLUE, ORANGE, GREEN, GREY, GRID = "#2a78d6", "#eb6834", "#2f9e6e", "#898781", "#e1e0d9"
 SEQ_BLUE = ("#86b6ef", "#5598e7", "#2a78d6", "#1c5cab", "#104281")
-LEVELS = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90)  # levels of FGR of the checks
+LEVELS = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90)  # levels of FGR
 
-FIT_INPUTS = {"pk": ("xi", "s", "u")}  # inputs of the surrogate (eta_bar until 27/11/2026, the f of the loads, now 1)
-MAIN_SHARE = 0.05       # classes with at least this share of the pore volume: the "main" classes of the checks
+FIT_INPUTS = {"pk": ("xi", "s", "u")}  # inputs of the surrogate
+MAIN_SHARE = 0.05 # classes with at least this share of the pore volume: the "main" classes of the checks
 MC_DRAWS, MC_SEED = 300, 2  # Monte Carlo of the spread of x from the spread of mu_k and ln sig_k of a run
 LEARN_SIZES, LEARN_REPEATS, LEARN_SEED = (8, 11, 14, 17, 20, 25, 30), 20, 3  # learning curve: runs fitted, random draws of them
 X_GRID = np.exp(np.linspace(-3.0, 2.0, 5001))  # x = p_ref / sigma_R of the checks of the surrogate
@@ -114,12 +114,10 @@ def read_mmm_pores(run_folder):
     )
 
     cubes = []
-
     for folder in folders:
         c = pb.read_cube(folder)
         if c is None:
             continue
-
         cubes.append({
             "cube": os.path.basename(folder),
             "R_um": c["R"],
@@ -128,23 +126,19 @@ def read_mmm_pores(run_folder):
             "p_MPa": c["p"],
             "p_ref_MPa": np.full(len(c["R"]), c["p_ref"]),
         })
-
     if not cubes:
         raise SystemExit(f"no solved side<L>_seed<NN> folder in {run_folder}")
 
     # Assign pore-size classes consistently across all cubes of the run
     radii = np.unique(np.concatenate([c["R_um"] for c in cubes]))
-
     out = {
         key: np.concatenate([c[key] for c in cubes])
         for key in ("R_um", "xi", "s_hat", "p_MPa", "p_ref_MPa")
     }
-
     out["cube"] = np.concatenate([
         np.full(len(c["R_um"]), c["cube"], dtype=str)
         for c in cubes
     ])
-
     out["class"] = np.searchsorted(radii, out["R_um"])
 
     return out
