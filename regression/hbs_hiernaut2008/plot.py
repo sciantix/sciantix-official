@@ -21,7 +21,7 @@ import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
-from release_variables import plot_release
+from output_variables import plot_release
 DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 # jernkvist, kulacsy, lefm: options 1, 2, 3; j19damage: option 4, mean field of J19; mmm: option 4, s_hat of MMM
 OPTIONS = ["jernkvist", "kulacsy", "lefm", "j19damage", "mmm"]

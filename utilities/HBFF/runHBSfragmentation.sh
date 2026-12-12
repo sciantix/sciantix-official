@@ -15,13 +15,11 @@ set -e  # stop on error
 #      into utilities/HBFF/figures, and its STATES against the output.txt of regression/hbs_nfir/test_j19damage
 #   4. the figures of every suite against its data, regression/<suite>/plot.py (figures/<model>/ of the suite)
 #   5. the long steps, only when asked:
-#        --long              pore_distribution.py --mmm-inputs (rewrites utilities/HBFF/mmm_inputs/, the runs of MMM),
-#                            calibrate_sigma_r.py (sigma_R of the stress criterion on the NFIR anneal, ~11 min) and
-#                            vent_frag_tests.py (option 4 with MMM in out-of-pile transients, ~30 s a SCIANTIX run, into
-#                            ~/mmm/results/vent_frag/sciantix_tests)
-#        --mmm-tree <tree>   mmm_surrogate.py --fit <tree>: the surrogate of s_hat over the MMM runs at or below <tree>
-#                            (mmm_outputs/surrogate_<load>_sciantix.txt, ~3.5 min); before calibrate_sigma_r.py, which
-#                            reads it
+#        --long              pore_distribution.py --mmm-inputs (rewrites utilities/HBFF/mmm_inputs/, the runs of MMM)
+#                            and calibrate_shat.py (sf_hbs_sigma_r and sf_hbs_k of option 4 with MMM on the Turnbull
+#                            tests, mmm_outputs/calibration_shat.txt)
+#        --mmm-tree <tree>   mmm_surrogate.py <tree>: the surrogate of s_hat over the MMM runs at or below <tree>
+#                            (mmm_outputs/surrogate_<load>_sciantix.txt, ~3.5 min)
 # A failing step does not stop the next ones: the status is carried to the end.
 #
 # Usage
@@ -118,15 +116,12 @@ LONG_STATUS=0
 if [ -n "$MMM_TREE" ]; then
     echo ""
     echo "===== SURROGATE OF s_hat OVER THE MMM RUNS ($MMM_TREE) ====="
-    python3 utilities/HBFF/mmm_surrogate.py --fit "$MMM_TREE" || LONG_STATUS=$?
+    python3 utilities/HBFF/mmm_surrogate.py "$MMM_TREE" || LONG_STATUS=$?
 fi
 if [ "$LONG" -eq 1 ]; then
     echo ""
-    echo "===== CALIBRATION OF sigma_R ON THE NFIR ANNEAL ====="
-    python3 utilities/HBFF/calibrate_sigma_r.py || LONG_STATUS=$?
-    echo ""
-    echo "===== VENTING AND FRAGMENTATION TESTS OF OPTION 4 ====="
-    python3 utilities/HBFF/vent_frag_tests.py || LONG_STATUS=$?
+    echo "===== CALIBRATION OF sf_hbs_sigma_r AND sf_hbs_k ON TURNBULL 2015 ====="
+    python3 utilities/HBFF/calibrate_shat.py || LONG_STATUS=$?
 fi
 
 FIGURE_DIRS="$ROOT/utilities/HBFF/figures and $ROOT/regression/{$(IFS=,; echo "${SUITES[*]}")}/figures"
@@ -144,7 +139,7 @@ if [ "$REGRESSION_STATUS" -ne 0 ] || [ "$CHECK_STATUS" -ne 0 ] || [ "$PLOT_STATU
         echo "a plot.py of the suites failed, see its traceback above"
     fi
     if [ "$LONG_STATUS" -ne 0 ]; then
-        echo "a long step (mmm_surrogate.py, calibrate_sigma_r.py, vent_frag_tests.py) failed, see above"
+        echo "a long step (mmm_surrogate.py, calibrate_shat.py) failed, see above"
     fi
     echo "figures in $FIGURE_DIRS"
     exit 1

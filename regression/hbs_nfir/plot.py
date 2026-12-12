@@ -13,7 +13,7 @@ J19; mmm: option 4 with the s_hat of MMM) with the NFIR annealing data in ``data
     plot_frag_NFIR_variables_base.png, plot_frag_NFIR_variables_anneal.png
                                      every variable of the fragmentation model in output.txt, against the burnup in
                                      the base irradiation and against the time in the anneal
-                                     (utilities/HBFF/fragmentation_variables.py)
+                                     (utilities/HBFF/output_variables.py)
     figures/summary.png              (the five models) cumulative release vs Fig. 9, and pore state at the
                                      end of the base irradiation vs the ReadMe data
 
@@ -37,8 +37,7 @@ DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 
 sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
 from pore_distribution import classes_of_row, read_output, state_of_row  # pore classes of option 4
-from fragmentation_variables import plot_variables
-from release_variables import plot_release
+from output_variables import plot_release, plot_variables
 
 
 MODELS = ["jernkvist", "kulacsy", "lefm", "j19damage", "mmm"]  # the cases test_<model>

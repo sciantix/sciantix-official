@@ -51,7 +51,7 @@ Figure into figures/<model>/:
 
 For every case, HBWR and PWR, figures/<model>/variables/<case>_base.png and <case>_test.png: every variable of the
 fragmentation model in output.txt, against the burnup in the base irradiation and against the time from the first ramp
-in the test (utilities/HBFF/fragmentation_variables.py).
+in the test (utilities/HBFF/output_variables.py).
 
 The measured FGR is that of the whole sample; the cases give the release of a point (% of the gas produced), from the
 start of the first ramp.
@@ -67,8 +67,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 
 sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
-from fragmentation_variables import plot_variables
-from release_variables import plot_release
+from output_variables import plot_release, plot_variables
 # model: the case suffix, and the description in the titles
 MODELS = {"jernkvist": "option 1 (J19)", "kulacsy": "option 2 (K15)", "lefm": "option 3 (LEFM)",
           "j19damage": "option 4, mean field of J19",
