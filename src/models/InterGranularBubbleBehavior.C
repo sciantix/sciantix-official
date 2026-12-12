@@ -15,6 +15,7 @@
 //////////////////////////////////////////////////////////////////////////////////////
 
 #include "Simulation.h"
+#include <algorithm>  // author: E.Cappellari, POLIMI-CEA 2026
 
 void Simulation::InterGranularBubbleBehavior()
 {
@@ -159,6 +160,35 @@ void Simulation::InterGranularBubbleBehavior()
     Model model2_;
     model2_.setName("Release mode");
     std::string reference2;
+
+    // author: E.Cappellari, POLIMI-CEA 2026
+    // Gas at the grain boundary before the release, and share of the release due to the micro-cracks (GasRelease.C,
+    // contributions to the fission gas release). iReleaseMode = 0 releases at the saturation of the coverage only:
+    // the burst of the micro-cracks is counted in GrainBoundaryMicroCracking.C. For iReleaseMode = 1, 2 the released
+    // fraction of the grain faces is R = v f + (1 - f) (v vented fraction of the intact faces, f intactness) and
+    //     c_gb <- (1 - dR) c_gb - R_1 dc_gb,
+    // dc_gb the gas that arrived at the grain boundary in the step. The cracked share splits both terms:
+    //     dR = -(f_1 - f_0) (1 - v_m) + f_m (v_1 - v_0)  (v_m, f_m means over the step: exact),
+    //     R_1 = (1 - f_1) + v_1 f_1,
+    // the positive parts of the two terms of dR sharing the dR of the model (clipped at 0).
+    const double gb_gas_before_release = sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue();
+    double       cracked_share         = 0.0;
+    auto         crackedShare          = [&](double v0, double v1, double r1, double dr)
+    {
+        const double f0         = sciantix_variable["Intergranular fractional intactness"].getInitialValue();
+        const double f1         = sciantix_variable["Intergranular fractional intactness"].getFinalValue();
+        const double crack_term = std::max(-(f1 - f0) * (1.0 - 0.5 * (v0 + v1)), 0.0);
+        const double vent_term  = std::max(0.5 * (f0 + f1) * (v1 - v0), 0.0);
+        const double dr_crack   = (crack_term + vent_term > 0.0) ? dr * crack_term / (crack_term + vent_term) : 0.0;
+        const double arrived    = sciantix_variable["Xe at grain boundary"].getIncrement() +
+                               sciantix_variable["Kr at grain boundary"].getIncrement();
+        const double total = dr * gb_gas_before_release + r1 * arrived;
+        if (total <= 0.0)
+            return 0.0;
+        const double crack = dr_crack * gb_gas_before_release + (1.0 - f1) * arrived;
+        return std::min(std::max(crack / total, 0.0), 1.0);
+    };
+    // end of author: E.Cappellari, POLIMI-CEA 2026
 
     switch (int(input_variable["iReleaseMode"].getValue()))
     {
@@ -489,6 +519,10 @@ void Simulation::InterGranularBubbleBehavior()
             release_fraction_increment = release_fraction_final - release_fraction_initial;
             if (release_fraction_increment < 0.0)
                 release_fraction_increment = 0.0;
+            cracked_share = crackedShare(vented_fraction_initial,
+                                         vented_fraction_final,
+                                         release_fraction_final,
+                                         release_fraction_increment);  // author: E.Cappellari, POLIMI-CEA 2026
 
             // Atoms at grain boundary
             double n_at(0.0);
@@ -707,6 +741,10 @@ void Simulation::InterGranularBubbleBehavior()
             release_fraction_increment = release_fraction_final - release_fraction_initial;
             if (release_fraction_increment < 0.0)
                 release_fraction_increment = 0.0;
+            cracked_share = crackedShare(vented_fraction_initial,
+                                         vented_fraction_final,
+                                         release_fraction_final,
+                                         release_fraction_increment);  // author: E.Cappellari, POLIMI-CEA 2026
             // Atoms at grain boundary
             n_at = 0.0;
 
@@ -743,6 +781,18 @@ void Simulation::InterGranularBubbleBehavior()
             break;
     }
 
+    // author: E.Cappellari, POLIMI-CEA 2026: what the release mode took from the grain boundary
+    {
+        const double released = gb_gas_before_release - 
+            (sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue());
+        sciantix_variable["Gas released by grain boundary bubble venting"].setFinalValue(
+            sciantix_variable["Gas released by grain boundary bubble venting"].getFinalValue() +  (1.0 - cracked_share) * released
+        );
+        sciantix_variable["Gas released by grain boundary microcracking"].setFinalValue(
+            sciantix_variable["Gas released by grain boundary microcracking"].getFinalValue() +  cracked_share * released
+        );
+    }
+
     model2_.setRef(reference2);
     model.push(model2_);
 
@@ -755,4 +805,18 @@ void Simulation::InterGranularBubbleBehavior()
              matrices["UO2"].getSchottkyVolume()));
     else
         sciantix_variable["Intergranular bubble pressure"].setFinalValue(0.0);
+
+    // author: E.Cappellari, POLIMI-CEA 2026
+    // Equilibrium pressure of the bubbles at the end of the step (MPa), with the surface tension of the vacancy
+    // absorption above: p_eq = 2 gamma / R - sigma_h
+    {
+        double equilibrium_surface_tension = fuel_.getSurfaceTension();
+        if (input_variable["iGrainBoundaryMicroCracking"].getValue() == 2)
+            equilibrium_surface_tension *= (1 - cos(fuel_.getSemidihedralAngle()));
+        const double radius = sciantix_variable["Intergranular bubble radius"].getFinalValue();
+        sciantix_variable["Intergranular bubble equilibrium pressure"].setFinalValue(
+            radius > 0.0 ? 1e-6 * (2.0 * equilibrium_surface_tension / radius -
+                                   history_variable["Hydrostatic stress"].getFinalValue() * 1e6)
+                         : 0.0);
+    }
 }

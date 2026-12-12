@@ -393,17 +393,16 @@ void InputReading(int                  Sciantix_options[],
     }
 
     // author: E.Cappellari, POLIMI-CEA 2026
-    // Optional entries "<value> # <name>", looked up by name, as the optional entries of input_settings.txt, so that
-    // the files that do not declare them keep the value 1. They must be placed after the positional entries above, one
-    // per line:
-    //   sf_hbs_pore_nucleation_rate: HBS pore nucleation rate of iHighBurnupStructurePorosity = 2 and 3 (it sets the
-    //     pore number density and the mean radius, not the porosity);
-    //   sf_hbs_athermal_vacancy_diffusivity: athermal term 1e-39 F of the grain-boundary vacancy diffusivity of the HBS
-    //     matrix (vacancy intake of the HBS pores under irradiation).
+    // Optional entries "<value> # <name>", looked up by name, as the optional entries of input_settings.txt, so that the files that do not declare them keep the value 1. They must be placed after the positional entries above, one per line:
+    //      -   sf_hbs_pore_nucleation_rate: HBS pore nucleation rate of iHighBurnupStructurePorosity = 2 and 3;
+    //      -   sf_hbs_athermal_vacancy_diffusivity: athermal term 1e-39 F of the grain-boundary vacancy diffusivity of the HBS matrix;
+    //      -   sf_hbs_sigma_r, sf_hbs_k: constants of the venting and of the fragmentation of iHighBurnupStructureFragmentation = 4
     {
         const std::vector<std::pair<std::string, int>> optional_factors = {
             {"sf_hbs_pore_nucleation_rate", 9},
             {"sf_hbs_athermal_vacancy_diffusivity", 10},
+            {"sf_hbs_sigma_r", 11},
+            {"sf_hbs_k", 12}
         };
         for (const auto& entry : optional_factors)
         {

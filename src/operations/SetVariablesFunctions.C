@@ -262,8 +262,9 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                          Sciantix_variables[30],
                          toOutputGrainBoundary),
 
-        SciantixVariable("Intergranular bubble pressure", "(MPa)", 0.0, 0.0, 0),
-        SciantixVariable("Critical intergranular bubble pressure", "(MPa)", 0.0, 0.0, 0),
+        // author: E.Cappellari, POLIMI-CEA 2026: written for the HBS cases (with the other pressures, below)
+        SciantixVariable("Intergranular bubble pressure", "(MPa)", 0.0, 0.0, toOutputHighBurnupStructure),
+        SciantixVariable("Critical intergranular bubble pressure", "(MPa)", 0.0, 0.0, toOutputHighBurnupStructure),
         SciantixVariable(
             "Intergranular bubble radius", "(m)", Sciantix_variables[31], Sciantix_variables[31], toOutputGrainBoundary),
         SciantixVariable(
@@ -438,6 +439,45 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                          Sciantix_variables[HBFF_MACRO_OFFSET + 3],
                          Sciantix_variables[HBFF_MACRO_OFFSET + 3],
                          toOutputFragmentation),
+
+        // Contributions to the fission gas release (GasRelease.C).
+        SciantixVariable("Gas released by grain boundary bubble venting",
+                         "(at/m3)",
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET],
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET],
+                         0),
+        SciantixVariable("Gas released by grain boundary microcracking",
+                         "(at/m3)",
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 1],
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 1],
+                         0),
+        SciantixVariable("Gas released by HBS pore venting",
+                         "(at/m3)",
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 2],
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 2],
+                         0),
+        SciantixVariable("Gas released by HBS fragmentation",
+                         "(at/m3)",
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 3],
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 3],
+                         0),
+        SciantixVariable("Gas released by open porosity venting",
+                         "(at/m3)",
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 4],
+                         Sciantix_variables[RELEASE_CONTRIBUTIONS_OFFSET + 4],
+                         0),
+        SciantixVariable(
+            "FGR contribution - grain boundary bubble venting", "(/)", 0.0, 0.0, toOutputHighBurnupStructure),
+        SciantixVariable(
+            "FGR contribution - grain boundary microcracking", "(/)", 0.0, 0.0, toOutputHighBurnupStructure),
+        SciantixVariable("FGR contribution - HBS pore venting", "(/)", 0.0, 0.0, toOutputHighBurnupStructure),
+        SciantixVariable("FGR contribution - HBS fragmentation", "(/)", 0.0, 0.0, toOutputHighBurnupStructure),
+        SciantixVariable("FGR contribution - open porosity venting", "(/)", 0.0, 0.0, toOutputHighBurnupStructure),
+        SciantixVariable("FGR contribution - other", "(/)", 0.0, 0.0, toOutputHighBurnupStructure),
+
+        // Pressures
+        SciantixVariable("Intergranular bubble equilibrium pressure", "(MPa)", 0.0, 0.0, toOutputHighBurnupStructure),
+        SciantixVariable("HBS pore equilibrium pressure", "(Pa)", 0.0, 0.0, toOutputHighBurnupStructure),
         // end of author: E.Cappellari, POLIMI-CEA 2026
 
         SciantixVariable(
@@ -510,6 +550,8 @@ std::vector<std::string> getScalingFactorsNames()
         "Dummy",
         "HBS pore nucleation rate",          // author: E.Cappellari, POLIMI-CEA 2026
         "HBS athermal vacancy diffusivity",  // author: E.Cappellari, POLIMI-CEA 2026
+        "HBS sigma_R",                 // author: E.Cappellari, POLIMI-CEA 2026
+        "HBS K",                         // author: E.Cappellari, POLIMI-CEA 2026
     };
 
     return names;

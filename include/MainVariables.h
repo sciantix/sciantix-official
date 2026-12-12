@@ -56,6 +56,13 @@ constexpr int HBFF_MACRO_OFFSET = HBFF_CLASS_OFFSET + HBFF_N_CLASSES;
 constexpr int HBFF_MACRO_SIZE   = 4;
 static_assert(HBFF_MACRO_OFFSET + HBFF_MACRO_SIZE <= SCIANTIX_VARIABLES_SIZE,
               "the macro-crack diagnostics of the HBS fragmentation model do not fit in Sciantix_variables");
+// Cumulative stable fission gas (Xe + Kr, at/m3) released by each mechanism (grain-boundary bubble venting,
+// grain-boundary micro-cracking, HBS pore venting, HBS fragmentation, open porosity venting), after the macro-crack
+// diagnostics. They split "Fission gas release" into its contributions (GasRelease.C).
+constexpr int RELEASE_CONTRIBUTIONS_OFFSET = HBFF_MACRO_OFFSET + HBFF_MACRO_SIZE;
+constexpr int RELEASE_CONTRIBUTIONS_SIZE   = 5;
+static_assert(RELEASE_CONTRIBUTIONS_OFFSET + RELEASE_CONTRIBUTIONS_SIZE <= SCIANTIX_VARIABLES_SIZE,
+              "the fission gas release contributions do not fit in Sciantix_variables");
 // end of author: E.Cappellari, POLIMI-CEA 2026
 
 extern int    Sciantix_options[SCIANTIX_OPTIONS_SIZE];

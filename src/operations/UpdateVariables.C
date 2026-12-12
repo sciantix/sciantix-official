@@ -137,6 +137,12 @@ std::map<int, std::string> update_sciantix_variable = {
     {HBFF_MACRO_OFFSET + 1, "HBS macro-crack load"},
     {HBFF_MACRO_OFFSET + 2, "HBS macro-crack radius"},
     {HBFF_MACRO_OFFSET + 3, "HBS fragmentation onset"},
+    // Cumulative gas released by each mechanism (GasRelease.C).
+    {RELEASE_CONTRIBUTIONS_OFFSET, "Gas released by grain boundary bubble venting"},
+    {RELEASE_CONTRIBUTIONS_OFFSET + 1, "Gas released by grain boundary microcracking"},
+    {RELEASE_CONTRIBUTIONS_OFFSET + 2, "Gas released by HBS pore venting"},
+    {RELEASE_CONTRIBUTIONS_OFFSET + 3, "Gas released by HBS fragmentation"},
+    {RELEASE_CONTRIBUTIONS_OFFSET + 4, "Gas released by open porosity venting"},
     // end of author: E.Cappellari, POLIMI-CEA 2026
 };
 

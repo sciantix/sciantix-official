@@ -69,6 +69,36 @@ void Simulation::GasRelease()
     else
         sciantix_variable["Fission gas release"].setFinalValue(0.0);
 
+    // author: E.Cappellari, POLIMI-CEA 2026
+    // Contributions to the fission gas release.
+    {
+        const std::vector<std::string> mechanisms = {"grain boundary bubble venting",
+                                                     "grain boundary microcracking",
+                                                     "HBS pore venting",
+                                                     "HBS fragmentation",
+                                                     "open porosity venting"};
+        const double produced = xe_produced_total + kr_produced_total;
+        double       counted  = 0.0;
+        for (const std::string& mechanism : mechanisms)
+        {
+            const double fraction =
+                produced > 0.0 ? sciantix_variable["Gas released by " + mechanism].getFinalValue() / produced : 0.0;
+            sciantix_variable["FGR contribution - " + mechanism].setFinalValue(fraction);
+            counted += fraction;
+        }
+        sciantix_variable["FGR contribution - other"].setFinalValue(
+            sciantix_variable["Fission gas release"].getFinalValue() - counted);
+    }
+
+    // Equilibrium pressure of the HBS pores at the end of the step (Pa): p_eq = 2 gamma / R + P_h, P_h = -sigma_h
+    if (matrices.isElementPresent("UO2HBS") && sciantix_variable["HBS pore radius"].getFinalValue() > 0.0)
+        sciantix_variable["HBS pore equilibrium pressure"].setFinalValue(
+            2.0 * matrices["UO2HBS"].getSurfaceTension() / sciantix_variable["HBS pore radius"].getFinalValue() -
+            history_variable["Hydrostatic stress"].getFinalValue() * 1.0e6);
+    else
+        sciantix_variable["HBS pore equilibrium pressure"].setFinalValue(0.0);
+    // end of author: E.Cappellari, POLIMI-CEA 2026
+
     // Release-to-birth ratio: Xe133
     // Note that R/B is not defined with a null fission rate.
     // At radioactive equilibrium in the intra-granular Booth limit, this cumulative ratio

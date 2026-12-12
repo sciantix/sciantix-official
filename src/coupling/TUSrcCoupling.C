@@ -102,7 +102,8 @@ void getSciantixOptions(int Sciantix_options[], double Sciantix_scaling_factors[
     }
     Sciantix_scaling_factors[9]  = 1.0;  // sf_hbs_pore_nucleation_rate // author: E.Cappellari, POLIMI-CEA 2026
     Sciantix_scaling_factors[10] = 1.0;  // sf_hbs_athermal_vacancy_diffusivity // author: E.Cappellari, POLIMI-CEA 2026
-
+    Sciantix_scaling_factors[11] = 1.0;  // sf_hbs_sigma_r // author: E.Cappellari, POLIMI-CEA 2026
+    Sciantix_scaling_factors[12] = 1.0;  // sf_hbs_k // author: E.Cappellari, POLIMI-CEA 2026
     input_check.close();
     input_settings.close();
     input_scaling_factors.close();
