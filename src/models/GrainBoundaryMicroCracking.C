@@ -27,7 +27,8 @@ void Simulation::GrainBoundaryMicroCracking()
         return;
 
     // author: E.Cappellari, POLIMI-CEA 2026: gas at the grain boundary before the model, to measure what it releases
-    const double gb_gas_before = sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue();
+    const double gb_gas_before = sciantix_variable["Xe at grain boundary"].getFinalValue() +
+                                 sciantix_variable["Kr at grain boundary"].getFinalValue();
 
     // Model declaration
     Model  model_;
@@ -290,6 +291,7 @@ void Simulation::GrainBoundaryMicroCracking()
     // grain boundary scales with the coverage the cracks remove; nothing for iReleaseMode = 1, 2, whose cracked share
     // is released in InterGranularBubbleBehavior.C)
     sciantix_variable["Gas released by grain boundary microcracking"].setFinalValue(
-        sciantix_variable["Gas released by grain boundary microcracking"].getFinalValue() +  gb_gas_before - (sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue())
-    );
+        sciantix_variable["Gas released by grain boundary microcracking"].getFinalValue() + gb_gas_before -
+        (sciantix_variable["Xe at grain boundary"].getFinalValue() +
+         sciantix_variable["Kr at grain boundary"].getFinalValue()));
 }

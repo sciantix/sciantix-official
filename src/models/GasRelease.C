@@ -77,8 +77,8 @@ void Simulation::GasRelease()
                                                      "HBS pore venting",
                                                      "HBS fragmentation",
                                                      "open porosity venting"};
-        const double produced = xe_produced_total + kr_produced_total;
-        double       counted  = 0.0;
+        const double                   produced   = xe_produced_total + kr_produced_total;
+        double                         counted    = 0.0;
         for (const std::string& mechanism : mechanisms)
         {
             const double fraction =

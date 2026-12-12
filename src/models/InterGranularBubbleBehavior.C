@@ -171,9 +171,10 @@ void Simulation::InterGranularBubbleBehavior()
     //     dR = -(f_1 - f_0) (1 - v_m) + f_m (v_1 - v_0)  (v_m, f_m means over the step: exact),
     //     R_1 = (1 - f_1) + v_1 f_1,
     // the positive parts of the two terms of dR sharing the dR of the model (clipped at 0).
-    const double gb_gas_before_release = sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue();
-    double       cracked_share         = 0.0;
-    auto         crackedShare          = [&](double v0, double v1, double r1, double dr)
+    const double gb_gas_before_release = sciantix_variable["Xe at grain boundary"].getFinalValue() +
+                                         sciantix_variable["Kr at grain boundary"].getFinalValue();
+    double cracked_share = 0.0;
+    auto   crackedShare  = [&](double v0, double v1, double r1, double dr)
     {
         const double f0         = sciantix_variable["Intergranular fractional intactness"].getInitialValue();
         const double f1         = sciantix_variable["Intergranular fractional intactness"].getFinalValue();
@@ -783,14 +784,14 @@ void Simulation::InterGranularBubbleBehavior()
 
     // author: E.Cappellari, POLIMI-CEA 2026: what the release mode took from the grain boundary
     {
-        const double released = gb_gas_before_release - 
-            (sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue());
+        const double released = gb_gas_before_release - (sciantix_variable["Xe at grain boundary"].getFinalValue() +
+                                                         sciantix_variable["Kr at grain boundary"].getFinalValue());
         sciantix_variable["Gas released by grain boundary bubble venting"].setFinalValue(
-            sciantix_variable["Gas released by grain boundary bubble venting"].getFinalValue() +  (1.0 - cracked_share) * released
-        );
+            sciantix_variable["Gas released by grain boundary bubble venting"].getFinalValue() +
+            (1.0 - cracked_share) * released);
         sciantix_variable["Gas released by grain boundary microcracking"].setFinalValue(
-            sciantix_variable["Gas released by grain boundary microcracking"].getFinalValue() +  cracked_share * released
-        );
+            sciantix_variable["Gas released by grain boundary microcracking"].getFinalValue() +
+            cracked_share * released);
     }
 
     model2_.setRef(reference2);

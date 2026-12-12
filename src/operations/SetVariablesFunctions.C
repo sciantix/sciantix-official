@@ -550,8 +550,8 @@ std::vector<std::string> getScalingFactorsNames()
         "Dummy",
         "HBS pore nucleation rate",          // author: E.Cappellari, POLIMI-CEA 2026
         "HBS athermal vacancy diffusivity",  // author: E.Cappellari, POLIMI-CEA 2026
-        "HBS sigma_R",                 // author: E.Cappellari, POLIMI-CEA 2026
-        "HBS K",                         // author: E.Cappellari, POLIMI-CEA 2026
+        "HBS sigma_R",                       // author: E.Cappellari, POLIMI-CEA 2026
+        "HBS K",                             // author: E.Cappellari, POLIMI-CEA 2026
     };
 
     return names;

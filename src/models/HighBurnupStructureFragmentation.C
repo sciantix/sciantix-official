@@ -50,10 +50,10 @@
 namespace
 {
     // s_hat of MMM for option 4 [P] [N]: the surrogate over the Latin hypercube of utilities/HBFF/mmm_surrogate.py
-    // (mmm_outputs/surrogate_pk_sciantix.txt), read from input_hbs_shat.txt in the folder of the case. Without that file option 4 keeps the mean field of
-    // J19. In every class of pores ln s_hat ~ normal(mu, sig), with mu and ln sig = f(z), z_d = (x_d - mean_d) / std_d,
-    // the inputs x_d (xi, s, eta_bar, u; the pk surrogate has xi, s, u since 02/12/2026) clipped to the range of the
-    // runs (option 4 breaks no new pore while xi or s of the state is outside it):
+    // (mmm_outputs/surrogate_pk_sciantix.txt), read from input_hbs_shat.txt in the folder of the case. Without that file
+    // option 4 keeps the mean field of J19. In every class of pores ln s_hat ~ normal(mu, sig), with mu and ln sig = f(z),
+    // z_d = (x_d - mean_d) / std_d, the inputs x_d (xi, s, eta_bar, u; the pk surrogate has xi, s, u since 02/12/2026)
+    // clipped to the range of the runs (option 4 breaks no new pore while xi or s of the state is outside it):
     //    f(z) = beta_0 + sum_d beta_d z_d + scale * amplitude2 * sum_j alpha_j exp(-0.5 sum_d ((z_d - z_jd) /
     //    length_d)^2)
     // (linear trend + Gaussian process with an RBF kernel). The file is the surrogate only, as mmm_surrogate.py writes
@@ -792,11 +792,14 @@ void Simulation::HighBurnupStructureFragmentation()
                 const double bu_ghm      = sciantix_variable["Burnup"].getFinalValue() / 0.8815;  // (GWd/tHM)
                 const double sigma_r_lim = 2600.0e6 * (1.0 - 0.92 / 2.0 * (1.0 + std::tanh((bu_ghm - 17.0) / 5.0)));
                 const double sigma_r = (mmm.active ? sigma_r_lim : 21.0e6) * scaling_factors["HBS sigma_R"].getValue();
-                const double toughness = 0.2e6 * scaling_factors["HBS K"].getValue(); // MPa (m)^0.5, material toughness
-                const double d_perc     = 0.187; // (/) number fraction of broken pores at which they percolate (two Delaunay
+                const double toughness =
+                    0.2e6 * scaling_factors["HBS K"].getValue();  // MPa (m)^0.5, material toughness
+                const double d_perc =
+                    0.187;  // (/) number fraction of broken pores at which they percolate (two Delaunay
                 //                  neighbours both broken are linked), mean of the 35 MMM cells of the hypercube (0.187
                 //                  +/- 0.020); TBC: to be substituted by the surrogate
-                const double l_fragment = 30.0e-6;  // (m), size of the fragments set at the onset, taken as the RVE size
+                const double l_fragment =
+                    30.0e-6;  // (m), size of the fragments set at the onset, taken as the RVE size
                 // Punching limit of the overpressure of a pore, c_dp / R with c_dp = G b:
                 //      -   G of dense UO2 at T (Pu = 0, x = 0, porosity 0) from NEA/NSC/R(2024)1 Eq. 7.2;
                 //      -   b = a / sqrt(2), the Burgers vector 1/2 <110> of the fluorite from NEA/NSC/R(2024)1 2.2,
@@ -808,7 +811,8 @@ void Simulation::HighBurnupStructureFragmentation()
                 // Nodes x_i, weights w_i of the classes (class_nodes()).
                 // The criteria see the unvented moments: with S, S_2 the retained shares of the first and second moment,
                 //     n = n_retained / S (above),   Var(n) = (Var_retained + n_retained^2) / S_2 - n^2
-                // TBC: we could try to see the impact in MMM with multiple runs of having the pores empty once they broke combined with the damage of the sigma_r*(1-d) to verify wheter it is a good assumption
+                // TBC: we could try to see the impact in MMM with multiple runs of having the pores empty once they broke
+                // combined with the damage of the sigma_r*(1-d) to verify wheter it is a good assumption
                 const std::vector<double>& x          = class_nodes().x;
                 const std::vector<double>& w          = class_nodes().w;
                 const double               n_retained = sciantix_variable["Xe atoms per HBS pore"].getFinalValue();
@@ -1055,7 +1059,7 @@ void Simulation::HighBurnupStructureFragmentation()
                         psi += cut * v[i];
                         eta_a += cut * held_at_end(i);
                     }
-                    const double u0       = psi > 0.0 ? pore_pressure(eta_a, psi) - Ph : 0.0;  // (Pa) closed crack
+                    const double u0   = psi > 0.0 ? pore_pressure(eta_a, psi) - Ph : 0.0;  // (Pa) closed crack
                     const double a    = 0.5 * l_fragment;  // (m) radius of the macro-crack
                     double       load = 0.0;
                     if (u0 > 0.0)
@@ -1066,7 +1070,7 @@ void Simulation::HighBurnupStructureFragmentation()
                         const double u = bracketed_root(excess_u, 0.0, u0, u0, excess_u(u0), 1.0e-13 * u0);
                         load           = 2.0 * u * std::sqrt(a / M_PI) / toughness;
                     }
-                    const double a_c = load >= 1.0 ? a : 0.0;
+                    const double a_c       = load >= 1.0 ? a : 0.0;
                     const double onset_old = sciantix_variable["HBS fragmentation onset"].getInitialValue();
                     const double onset     = std::max(onset_old, ratio >= 1.0 && load >= 1.0 ? 1.0 : 0.0);
                     sciantix_variable["HBS network ratio"].setFinalValue(ratio);
@@ -1089,22 +1093,23 @@ void Simulation::HighBurnupStructureFragmentation()
                 }
 
                 // Retained first and second moment of n before and after this step,
-                //     sum_i w_i (1 - c_i) [(1 - q_i) n_i + q_i h_i]   and   sum_i w_i (1 - c_i) [(1 - q_i) n_i^2 + q_i h_i^2],
+                //     sum_i w_i (1 - c_i) [(1 - q_i) n_i + q_i h_i]   and   sum_i w_i (1 - c_i) [(1 - q_i) n_i^2 + q_i
+                //     h_i^2],
                 // h_i the gas of a vented pore (the cut ones hold none); D = sum_i w_i beta_i, G = released share of
                 // sum_i w_i n_i = n
                 double kept_old = 0.0, kept_new = 0.0, kept2_old = 0.0, kept2_new = 0.0, gas_released = 0.0;
                 for (int i = 0; i < HBFF_N_CLASSES; ++i)
                 {
-                    const double n_i      = n_class[i];
-                    const double d_q      = q[i] - q_old[i];
+                    const double n_i       = n_class[i];
+                    const double d_q       = q[i] - q_old[i];
                     const double uncut_old = 1.0 - cut_old[i], uncut = 1.0 - cut[i];
                     kept_old += w[i] * uncut_old * ((1.0 - q_old[i]) * n_i + q_old[i] * held_old[i]);
                     kept2_old += w[i] * uncut_old * ((1.0 - q_old[i]) * n_i * n_i + q_old[i] * held2_old[i]);
                     kept_new += w[i] * held_at_end(i);
                     kept2_new +=
                         w[i] * uncut * ((1.0 - q[i]) * n_i * n_i + q_old[i] * held2_kept[i] + d_q * held2_new[i]);
-                    gas_released += w[i] * (cut[i] * n_i + uncut * (q_old[i] * (n_i - held_kept[i]) +
-                                                                     d_q * (n_i - held_new[i])));
+                    gas_released +=
+                        w[i] * (cut[i] * n_i + uncut * (q_old[i] * (n_i - held_kept[i]) + d_q * (n_i - held_new[i])));
                     d_star += w[i] * beta[i];
                 }
                 g_star = gas_released / n;
@@ -1221,10 +1226,10 @@ void Simulation::HighBurnupStructureFragmentation()
     // the surfaces of the fragments and the vented ones open to their cluster: HBS fragmentation; before it, and for
     // the other options, the broken pores vent through their micro-cracks: HBS pore venting.
     {
-        const double vented = hbs_pore_gas_before - sciantix_variable["Xe in HBS pores"].getFinalValue();
-        const bool   fragmented =
-            option == 4 && sciantix_variable["HBS fragmentation onset"].getFinalValue() >= 1.0;
-        const std::string name = std::string("Gas released by ") + (fragmented ? "HBS fragmentation" : "HBS pore venting");
+        const double vented     = hbs_pore_gas_before - sciantix_variable["Xe in HBS pores"].getFinalValue();
+        const bool   fragmented = option == 4 && sciantix_variable["HBS fragmentation onset"].getFinalValue() >= 1.0;
+        const std::string name =
+            std::string("Gas released by ") + (fragmented ? "HBS fragmentation" : "HBS pore venting");
         sciantix_variable[name].setFinalValue(sciantix_variable[name].getFinalValue() + vented);
     }
 

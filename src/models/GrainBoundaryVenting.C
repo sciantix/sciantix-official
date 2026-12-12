@@ -107,7 +107,9 @@ void Simulation::GrainBoundaryVenting()
 
     model.push(model_);
 
-    const double gb_gas_before = sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue();  // author: E.Cappellari, POLIMI-CEA 2026
+    const double gb_gas_before =
+        sciantix_variable["Xe at grain boundary"].getFinalValue() +
+        sciantix_variable["Kr at grain boundary"].getFinalValue();  // author: E.Cappellari, POLIMI-CEA 2026
 
     for (auto& system : sciantix_system)
     {
@@ -122,7 +124,9 @@ void Simulation::GrainBoundaryVenting()
 
     // author: E.Cappellari, POLIMI-CEA 2026: the vented share of the gas that arrived leaves the fuel (GasRelease.C)
     sciantix_variable["Gas released by open porosity venting"].setFinalValue(
-        sciantix_variable["Gas released by open porosity venting"].getFinalValue() +  gb_gas_before -  (sciantix_variable["Xe at grain boundary"].getFinalValue() + sciantix_variable["Kr at grain boundary"].getFinalValue()));
+        sciantix_variable["Gas released by open porosity venting"].getFinalValue() + gb_gas_before -
+        (sciantix_variable["Xe at grain boundary"].getFinalValue() +
+         sciantix_variable["Kr at grain boundary"].getFinalValue()));
 }
 
 double Simulation::athermalVentingFactor(double open_porosity,
