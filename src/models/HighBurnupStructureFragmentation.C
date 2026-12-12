@@ -741,29 +741,30 @@ void Simulation::HighBurnupStructureFragmentation()
             //     no dependence on the class and no scatter); with it the s_hat of MMM, a surrogate of RVE runs at zero
             //     macroscopic stress: P_h enters by superposition only (sigma_i = s_hat net - P_h). No new pore breaks
             //     while the state (xi, s) is outside the range of the runs; u of the classes is clipped to it.
-            //   - [?] with input_hbs_shat.txt, the three constants of the criteria (below) are set through their
-            //     scaling factors, fitted on one dataset (NFIR anneal, 11/12/2026) for the pore state it was made on (a
-            //     change of the porosity model or of its scaling factors needs a new fit). Without the file sigma_R is
-            //     the 21 MPa of J19, not fitted.
+            //   - [?] with input_hbs_shat.txt, sigma_R and K_low (below) can be scaled (sf_hbs_sigma_r, sf_hbs_k;
+            //     K_high = K_low). K_low (06/12/2026) and L (11/12/2026, not scaled) are fitted on one dataset (NFIR
+            //     anneal) for the pore state it was made on (a change of the porosity model or of its scaling factors
+            //     needs a new fit); sigma_R is sigma_lim(Bu) of OperaHPC, not fitted. Without the file
+            //     sigma_R is the 21 MPa of J19 (scalable, not fitted) and K_low is not used.
             //   - [?] coupled criterion: K_low is one toughness for every class and T; the crack of the energy
             //     condition has the radius of the pore and no gas expands into it.
             //   - [?] a broken pore keeps the gas of the pressure at which its crack closes (sigma_i = 0, with the
-            //     median s_hat of its class, not the higher one of the pores of the class that broke). [N] That gas is
-            //     not a state variable: each step starts from the residual of the state at its start, so after a
-            //     cooling or a rise of P_h a broken pore is counted again with gas it had already lost, and the next
-            //     heating or fall of P_h vents it once more (release overestimated in cycled histories, e.g. the
-            //     multiple-step cases of regression/hbs_turnbull2015).
+            //     median s_hat of its class, not the higher one of the pores of the class that broke; xi / (1 - xi)
+            //     without input_hbs_shat.txt). [N] That gas is not a state variable: each step starts from the
+            //     residual of the state at its start, so after a cooling or a rise of P_h a broken pore is counted
+            //     again with gas it had already lost, and the next heating or fall of P_h vents it once more (release
+            //     overestimated in cycled histories, e.g. the multiple-step cases of regression/hbs_turnbull2015).
             //   - [?] fragmentation (with input_hbs_shat.txt): one toughness for the micro- and the macro-crack (K_high =
-            //     K_low) and one D_perc; the macro-crack is a penny crack in a mean field of cut pores, of any radius
-            //     from 1 um to 10 cm once the broken pores percolate (no strength condition bounds it from above and no
-            //     distance to a free surface; the upper end exceeds the pellet), and its vented pores count as closed
-            //     voids. The onset is one flag for the whole HBS.
+            //     K_low) and one D_perc; the macro-crack is a penny crack of radius L / 2 in a mean field of cut
+            //     pores (no distance to a free surface), and its vented pores count as closed voids. The onset is one
+            //     flag for the whole HBS.
             //   - [?] fragments (with input_hbs_shat.txt): one size L = 30 um, set at the onset (no size distribution,
             //     not tied to the macro-crack). At the onset the pores cut by the surfaces of the fragments (share
             //     1 - (1 - 2 R_i / L)^3 of class i, blind to s_hat) and all the vented pores (the cluster that
             //     percolates) open and release all their gas; from then on a pore that vents releases all its gas
             //     (it joins the open cluster), the intact ones go on with the venting criteria. [N] The cut share
-            //     follows the current R_i of the class with L fixed (no state per class).
+            //     follows the current R_i of the class with L fixed (no state per class), capped at the broken
+            //     fraction of the step before: the intact pores a larger R_i would cut stay intact.
             //   - [?] after a break the pores do not interact: the pressure of a broken pore is not removed from the
             //     load of its neighbours (no cascade).
             const ShatSurrogate& mmm = shat_surrogate();
@@ -785,29 +786,17 @@ void Simulation::HighBurnupStructureFragmentation()
 
             if (state_valid && pg > 0.0)
             {
-                // Constants of the criteria, each times its optional entry of input_scaling_factors.txt (default 1):
-                //   sigma_R        (Pa) rupture stress at the pore wall (venting), sf_hbs_sigma_r_micro: with the s_hat
-                //                  of MMM sigma_lim = 208 MPa, the value above 40 GWd/tHM (within 0.1 %) of
-                //                  sigma_lim(Bu) = sigma_rupt0 (1 - p1 / 2 (1 + tanh((Bu - p2) / p3))), sigma_rupt0 =
-                //                  2600 MPa, p1 = 0.92, p2 = 17 GWd/tHM, p3 = 5 GWd/tHM [?] reference (the HBS pores
-                //                  of formation model 3 appear from 51 GWd/tHM); without it the 21 MPa of J19 Table 4
-                //   K_low          (Pa m^0.5) toughness of the micro-crack at the pore wall, sf_hbs_k_low: 0.2 MPa m^0.5
-                //                  [?] (least rms of the NFIR release on the disc state with sigma_R 200 MPa, 06/12/2026)
-                //   K_high         (Pa m^0.5) toughness of the macro-crack: K_low, the macro-crack runs through the same
-                //                  HBS as the micro-cracks [?] (sf_hbs_k_high not used)
-                //   D_perc         (/) number fraction of broken pores at which they percolate (two Delaunay
+                // Constants
+                // (Pa) rupture stress, OperaHPC deliverable: sigma_rupt0 (1 - p1 / 2 (1 + tanh((Bu - p2) / p3))), Bu in
+                // GWd/tHM (SCIANTIX Burnup in MWd/kgUO2 / 0.8815 kgHM/kgUO2)
+                const double bu_ghm      = sciantix_variable["Burnup"].getFinalValue() / 0.8815;  // (GWd/tHM)
+                const double sigma_r_lim = 2600.0e6 * (1.0 - 0.92 / 2.0 * (1.0 + std::tanh((bu_ghm - 17.0) / 5.0)));
+                const double sigma_r = (mmm.active ? sigma_r_lim : 21.0e6) * scaling_factors["HBS sigma_R"].getValue();
+                const double toughness = 0.2e6 * scaling_factors["HBS K"].getValue(); // MPa (m)^0.5, material toughness
+                const double d_perc     = 0.187; // (/) number fraction of broken pores at which they percolate (two Delaunay
                 //                  neighbours both broken are linked), mean of the 35 MMM cells of the hypercube (0.187
-                //                  +/- 0.020); not scaled
-                //   L              (m) size of the fragments set at the onset: 30 um [?] (in the 30-45 um of the least
-                //                  rms of the NFIR release with L = 2 a_c, 11/12/2026; NFIR pieces below 100 um); not
-                //                  scaled
-                const double sigma_lim = 2600.0e6 * (1.0 - 0.92);  // (Pa)
-                const double sigma_r =
-                    (mmm.active ? sigma_lim : 21.0e6) * scaling_factors["HBS sigma_R"].getValue();
-                const double k_low      = 0.2e6 * scaling_factors["HBS K"].getValue();
-                const double k_high     = k_low;
-                const double d_perc     = 0.187;
-                const double l_fragment = 30.0e-6;  // (m)
+                //                  +/- 0.020); TBC: to be substituted by the surrogate
+                const double l_fragment = 30.0e-6;  // (m), size of the fragments set at the onset, taken as the RVE size
                 // Punching limit of the overpressure of a pore, c_dp / R with c_dp = G b:
                 //      -   G of dense UO2 at T (Pu = 0, x = 0, porosity 0) from NEA/NSC/R(2024)1 Eq. 7.2;
                 //      -   b = a / sqrt(2), the Burgers vector 1/2 <110> of the fluorite from NEA/NSC/R(2024)1 2.2,
@@ -819,6 +808,7 @@ void Simulation::HighBurnupStructureFragmentation()
                 // Nodes x_i, weights w_i of the classes (class_nodes()).
                 // The criteria see the unvented moments: with S, S_2 the retained shares of the first and second moment,
                 //     n = n_retained / S (above),   Var(n) = (Var_retained + n_retained^2) / S_2 - n^2
+                // TBC: we could try to see the impact in MMM with multiple runs of having the pores empty once they broke combined with the damage of the sigma_r*(1-d) to verify wheter it is a good assumption
                 const std::vector<double>& x          = class_nodes().x;
                 const std::vector<double>& w          = class_nodes().w;
                 const double               n_retained = sciantix_variable["Xe atoms per HBS pore"].getFinalValue();
@@ -919,6 +909,7 @@ void Simulation::HighBurnupStructureFragmentation()
 
                 const std::vector<double> beta_old = beta;
 
+                // TBC the following procedures for pores cut by fragmetns
                 // Pores cut by the surfaces of the fragments. In a fragment of size L (cube of side L, sphere of
                 // diameter L) the pores of radius R_i with the centre closer than R_i to its surface are cut:
                 //     c_i = 1 - (1 - 2 R_i / L)^3   (~ 6 R_i / L; 1 for 2 R_i >= L),   c_i = 0 for L = 0 (no fragments).
@@ -951,7 +942,7 @@ void Simulation::HighBurnupStructureFragmentation()
                 // Rupture stress of class i, coupled criterion with the s_hat of MMM (below): sigma_c,i = max(sigma_R,
                 // K_low sqrt(pi / (4 R_i))); sigma_R with the mean field of J19
                 auto sigma_c_of = [&](double r_i)
-                { return mmm.active ? std::max(sigma_r, k_low * std::sqrt(M_PI / (4.0 * r_i))) : sigma_r; };
+                { return mmm.active ? std::max(sigma_r, toughness * std::sqrt(M_PI / (4.0 * r_i))) : sigma_r; };
 
                 // diagnostics
                 sciantix_variable["HBS closure fraction"].setFinalValue(f_closure);
@@ -977,8 +968,7 @@ void Simulation::HighBurnupStructureFragmentation()
                     //
                     // b*_i, the share of the class that meets it:
                     //      - 0 or 1 with the mean field of J19; with the s_hat of MMM b*_i = Phi((mu_i - ln t_i) /
-                    //      sig_i),
-                    //        t_i = (sigma_c,i + P_h) / (p_i - 2 gamma / R_i - P_h),
+                    //      sig_i),  t_i = (sigma_c,i + P_h) / (p_i - 2 gamma / R_i - P_h),
                     //      - and 0 if the net pressure is not positive or the state is outside the range of the runs.
                     const double net    = p_i - 2.0 * fuel_.getSurfaceTension() / r_i - Ph;
                     double       b_star = 0.0;
@@ -992,8 +982,7 @@ void Simulation::HighBurnupStructureFragmentation()
                                                                        (sig_node[i] * std::sqrt(2.0)));
                     }
 
-                    // q_i <- max(q_i, b*_i) on the uncut pores: a pore that vented once stays counted as broken (it
-                    // keeps its micro-crack, and counts for the percolation below)
+                    // q_i <- max(q_i, b*_i) on the uncut pores: a pore that vented once stays counted as broken
                     q[i]    = std::max(q_old[i], b_star);
                     beta[i] = cut[i] + q[i] * (1.0 - cut[i]);
                 }
@@ -1034,18 +1023,16 @@ void Simulation::HighBurnupStructureFragmentation()
                 };
 
                 // Fragmentation
-                //   Network: the broken pores form a cluster that spans the material for D >= D_perc,
-                //            the number fraction at which the broken pores of the MMM cells percolate
-                //            (two Delaunay neighbours both broken are linked); network ratio = D / D_perc.
+                //   Network: the broken pores form a cluster that spans the material for D >= D_perc.
                 //   Crack:   a penny crack of radius a whose plane cuts the pores of every class, 2 N_p w_i R_i
                 //            per unit area; the gas expands into their volume and the opening of the crack,
                 //            u(a) = P_EoS(eta_A / (psi + beta u a / pi), T) - P_h,   K_I(a) = 2 u(a) sqrt(a / pi),
                 //            beta = 16 (1 - nu^2) / (3 E) (Sneddon), E and nu of dense UO2 at T (NEA/NSC/R(2024)1.
                 //
-                //   Condition (u falls with a; nothing bounds a from above but the end of the scan):
-                //       3. K_I(a) >= K_high,
-                //   macro-crack load = max over a in [1 um, 10 cm] of K_I / K_high,
-                //   macro-crack radius = the smallest a with K_I >= K_high (0 if none).
+                //   Condition on the crack of the size of the fragments, a = L / 2:
+                //       3. K_I(L / 2) >= K_high,
+                //   macro-crack load = K_I(L / 2) / K_high,
+                //   macro-crack radius = L / 2 if the load is at least 1 (0 otherwise).
                 //   Fragmentation onset: 1 from the first step with both the network ratio and the macro-crack load at
                 //   least 1.
                 //   Fragments: at the onset their size is set to L (l_fragment); the pores cut by their surfaces (c_i
@@ -1069,21 +1056,17 @@ void Simulation::HighBurnupStructureFragmentation()
                         eta_a += cut * held_at_end(i);
                     }
                     const double u0       = psi > 0.0 ? pore_pressure(eta_a, psi) - Ph : 0.0;  // (Pa) closed crack
-                    const int    a_points = 121;  // [N] 1 um - 10 cm, evenly spaced in ln a; u in [0, u0]
-                    double       load = 0.0, a_c = 0.0;
-                    for (int j = 0; j < a_points && u0 > 0.0; ++j)
+                    const double a    = 0.5 * l_fragment;  // (m) radius of the macro-crack
+                    double       load = 0.0;
+                    if (u0 > 0.0)
                     {
-                        const double a = 1.0e-6 * std::pow(1.0e5, double(j) / (a_points - 1));
                         // u: root of the gas pressure in the crack open at u minus u (u0 at u = 0, decreasing)
                         auto excess_u = [&](double u_)
                         { return pore_pressure(eta_a, psi + beta_c * u_ * a / M_PI) - Ph - u_; };
-                        const double u      = bracketed_root(excess_u, 0.0, u0, u0, excess_u(u0), 1.0e-13 * u0);
-                        const double k_i    = 2.0 * u * std::sqrt(a / M_PI);
-                        const double load_a = k_i / k_high;
-                        load                = std::max(load, load_a);
-                        if (a_c == 0.0 && load_a >= 1.0)
-                            a_c = a;
+                        const double u = bracketed_root(excess_u, 0.0, u0, u0, excess_u(u0), 1.0e-13 * u0);
+                        load           = 2.0 * u * std::sqrt(a / M_PI) / toughness;
                     }
+                    const double a_c = load >= 1.0 ? a : 0.0;
                     const double onset_old = sciantix_variable["HBS fragmentation onset"].getInitialValue();
                     const double onset     = std::max(onset_old, ratio >= 1.0 && load >= 1.0 ? 1.0 : 0.0);
                     sciantix_variable["HBS network ratio"].setFinalValue(ratio);
