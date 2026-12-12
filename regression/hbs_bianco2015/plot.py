@@ -15,10 +15,13 @@ The release of the rim point is compared directly with the measured transient FG
 """
 
 import os
+import sys
 import matplotlib.pyplot as plt
 import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
+from release_variables import plot_release
 DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 # jernkvist, kulacsy, lefm: options 1, 2, 3; j19damage: option 4, mean field of J19; mmm: option 4, s_hat of MMM
 OPTIONS = ["jernkvist", "kulacsy", "lefm", "j19damage", "mmm"]
@@ -39,7 +42,8 @@ def load(case):
     return dict(t=(t[s] - t_test) * 3600.0, T=col("Temperature")[s], P=-col("Hydrostatic_stress")[s], D=col("HBS_fragmented_fraction")[s],
                 G=col("HBS_burst_release_fraction")[s], rel=100.0 * (col("Fission_gas_release")[s] - col("Fission_gas_release")[i_test]),
                 pre=100.0 * col("Fission_gas_release")[i_test], por=100.0 * col("HBS_porosity")[i_test],
-                frac=col("Restructured_volume_fraction")[i_test])
+                frac=col("Restructured_volume_fraction")[i_test], i_test=i_test, n=len(t),
+                bu=col("Burnup")[:i_test] / 0.8814)
 
 def main():
     os.makedirs(os.path.join(SCRIPT_DIR, "figures"), exist_ok=True)
@@ -75,6 +79,12 @@ def main():
             fig.suptitle("Bianco 2015, %s, %s (rim before the test: restructured %.2f, HBS porosity %.1f %%, FGR %.1f %%)" % (
                 info["label"], opt, r["frac"], r["por"], r["pre"]))
             fig.tight_layout(); fig.savefig(os.path.join(fig_dir, "plot_bianco_%s.png" % rod), dpi=200); plt.close(fig)
+            # contributions to the fission gas release and pressures of the bubbles and of the HBS pores
+            plot_release(os.path.join(SCRIPT_DIR, "test_%s_%s" % (rod, opt), "output.txt"),
+                         (("base", np.arange(r["i_test"]), r["bu"], "Burnup (MWd/kgHM)"),
+                          ("test", np.arange(r["i_test"], r["n"]), r["t"], "Time (s)")),
+                         "Bianco 2015, %s, %s" % (info["label"], opt),
+                         os.path.join(fig_dir, "plot_bianco_release_%s" % rod))
             print("%-4s %-10s pre: restructured %.2f porosity %.2f %% FGR %.1f %% | D at 728 s %.2f, end %.2f; rim release %.1f %% "
                   "(measured %.1f %%)" % (rod, opt, r["frac"], r["por"], r["pre"], r["D"][np.searchsorted(r["t"], 728.0)],
                                           r["D"][-1], r["rel"][-1], info["fgr"]))

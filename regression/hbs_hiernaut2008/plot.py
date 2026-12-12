@@ -14,11 +14,14 @@ is released to 0.1 MPa, so a burst on unloading at 600 K appears as a step at th
 """
 
 import os
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
+from release_variables import plot_release
 DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 # jernkvist, kulacsy, lefm: options 1, 2, 3; j19damage: option 4, mean field of J19; mmm: option 4, s_hat of MMM
 OPTIONS = ["jernkvist", "kulacsy", "lefm", "j19damage", "mmm"]
@@ -44,6 +47,7 @@ def load(case):
     out["D"], out["G"] = col("HBS_fragmented_fraction")[j:], col("HBS_burst_release_fraction")[j:]
     out["bu"] = col("Burnup")[:i0] / UO2_TO_HM
     out["por"] = 100.0 * col("HBS_porosity")[:i0]
+    out["i0"], out["j"], out["n"] = i0, j, len(t)
     return out
 
 
@@ -93,6 +97,13 @@ def main():
         axs[2].set_xlabel("Temperature (K)"); axs[2].set_ylabel("Burst release fraction G")
         for a in axs: a.legend(frameon=False, fontsize=8)
         fig.tight_layout(); fig.savefig(os.path.join(fig_dir, "plot_hiernaut_state.png"), dpi=200); plt.close(fig)
+        # contributions to the fission gas release and pressures of the bubbles and of the HBS pores
+        for p in ("outer", "inner"):
+            plot_release(os.path.join(SCRIPT_DIR, "test_%s_%s" % (p, opt), "output.txt"),
+                         (("base", np.arange(r[p]["i0"]), r[p]["bu"], "Burnup (MWd/kgHM)"),
+                          ("anneal", np.arange(r[p]["j"], r[p]["n"]), r[p]["T"], "Temperature (K)")),
+                         "Hiernaut 2008, %s, %s" % (p, opt),
+                         os.path.join(fig_dir, "plot_hiernaut_release_%s" % p))
         print("%-10s base FGR outer %.1f %% inner %.1f %%; sum at 900/1100/1500/2000 K: %s" % (
             opt, r["outer"]["base_fgr"], r["inner"]["base_fgr"], " ".join("%.0f" % np.interp(k, grid, tot) for k in (900, 1100, 1500, 2000))))
 

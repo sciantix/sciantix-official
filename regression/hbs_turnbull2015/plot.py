@@ -12,8 +12,8 @@ are drawn.
 Cases test_HBWR_<test>_<model>, one test per row of Table I, all with the inputs of test_HBWR_ph0_<model>:
 base irradiation at 903.15 K, 2e19 fiss/m3/s, confining stress 0 -> 70 MPa, up to 71 MWd/kgU (62.6 MWd/kgUO2); cooling
 to 293.15 K in 0.01 h with the pressure of the test, constant from there on; then
-    single ramp      0.01 h at 293.15 K, ramp at the rate of Table I to the terminal temperature, 60 s there [?], cooling
-                     to 293.15 K in 60 s [?];
+    single ramp      0.01 h at 293.15 K, ramp at the rate of Table I to the terminal temperature, no hold there (none
+                     given in T15; the release of the fragmentation is instantaneous), cooling to 293.15 K in 60 s [?];
     multiple ramps   the same cycle to 1000, 1100, ..., 1500 C [?] (the temperatures of the steps are not given).
     ph0 (0.1 MPa, single), ph20, ph150 (single), ph20_multiple, ph30_multiple, ph60_multiple, ph150_multiple, all at
     6050 C/s to 1500 C; ph20_fast (9350 C/s to 1600 C, single).
@@ -68,6 +68,7 @@ DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 
 sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
 from fragmentation_variables import plot_variables
+from release_variables import plot_release
 # model: the case suffix, and the description in the titles
 MODELS = {"jernkvist": "option 1 (J19)", "kulacsy": "option 2 (K15)", "lefm": "option 3 (LEFM)",
           "j19damage": "option 4, mean field of J19",
@@ -193,14 +194,19 @@ def diagnostics(case, model, d):
 
 
 def variables(case, model, d, prefix="test_HBWR_"):
-    """figures/<model>/variables/<case>_base.png and <case>_test.png: every variable of the fragmentation model."""
+    """figures/<model>/variables/<case>_base.png and <case>_test.png: every variable of the fragmentation model;
+    figures/<model>/release/<case>_base.png and <case>_test.png: contributions to the fission gas release and
+    pressures of the bubbles and of the HBS pores."""
     k, b = d["start"], d["base"]
-    plot_variables(os.path.join(folder(case, model, prefix), "output.txt"),
-                   (("base", np.arange(b + 1), d["Burnup"][:b + 1] / 0.8815, "Burnup (MWd/kgU)"),
-                    ("test", np.arange(k, len(d["Time"])), (d["Time"][k:] - d["Time"][k]) * 3600.0,
-                     "Time from the first ramp (s)")),
+    parts = (("base", np.arange(b + 1), d["Burnup"][:b + 1] / 0.8815, "Burnup (MWd/kgU)"),
+             ("test", np.arange(k, len(d["Time"])), (d["Time"][k:] - d["Time"][k]) * 3600.0,
+              "Time from the first ramp (s)"))
+    plot_variables(os.path.join(folder(case, model, prefix), "output.txt"), parts,
                    "Turnbull 2015, %s%s, %s" % (prefix, case, MODELS[model]),
                    os.path.join(SCRIPT_DIR, "figures", model, "variables", prefix + case))
+    plot_release(os.path.join(folder(case, model, prefix), "output.txt"), parts,
+                 "Turnbull 2015, %s%s, %s" % (prefix, case, MODELS[model]),
+                 os.path.join(SCRIPT_DIR, "figures", model, "release", prefix + case))
 
 
 def onsets(d):

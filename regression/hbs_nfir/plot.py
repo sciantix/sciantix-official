@@ -38,6 +38,7 @@ DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 sys.path.insert(0, os.path.join(SCRIPT_DIR, "..", "..", "utilities", "HBFF"))
 from pore_distribution import classes_of_row, read_output, state_of_row  # pore classes of option 4
 from fragmentation_variables import plot_variables
+from release_variables import plot_release
 
 
 MODELS = ["jernkvist", "kulacsy", "lefm", "j19damage", "mmm"]  # the cases test_<model>
@@ -72,7 +73,7 @@ def main(FIG_DIR, CASE):
     rel = fgr[sel] - fgr[sel][0]
     keep = np.concatenate(([True], np.diff(tm) > 1e-9))
     tm_u, rel_u = tm[keep], rel[keep]
-    inst = np.gradient(rel_u, tm_u)
+    inst = np.gradient(rel_u, tm_u) / 60.0  # (%/s) as Fig. 9: its integral over the minutes x 60 s is the 30 %
 
     # --- temperature
     tt = read_xy("TemperatureAnnealing.txt")
@@ -91,7 +92,7 @@ def main(FIG_DIR, CASE):
     a1.set_xlabel("Time (min)"); a1.set_ylabel("Cumulative release (% of produced)"); a1.legend(frameon=False)
     a2.plot(ins[:, 0], ins[:, 1], "o", ms=3, mfc="none", label="Kr-85 (Fig. 9)")
     a2.plot(tm_u, inst, "-", label="SCIANTIX")
-    a2.set_xlabel("Time (min)"); a2.set_ylabel("Instantaneous release (%/min)"); a2.legend(frameon=False)
+    a2.set_xlabel("Time (min)"); a2.set_ylabel("Instantaneous release (%/s)"); a2.legend(frameon=False)
     fig.tight_layout(); fig.savefig(os.path.join(FIG_DIR, "plot_frag_NFIR_release.png"), dpi=200); plt.close(fig)
 
     # --- pore size distribution, scaled so that its bin sum is the model HBS porosity, as the bars sum to the
@@ -182,6 +183,12 @@ def main(FIG_DIR, CASE):
                     ("anneal", np.nonzero(sel)[0], tm, "Time from the start of the anneal (min)")),
                    "NFIR, " + os.path.basename(CASE)[len("test_"):],
                    os.path.join(FIG_DIR, "plot_frag_NFIR_variables"))
+    # --- contributions to the fission gas release and pressures of the bubbles and of the HBS pores
+    plot_release(os.path.join(CASE, "output.txt"),
+                 (("base", rows, col("Burnup")[rows] / UO2_TO_HM, "Burnup (MWd/kgHM)"),
+                  ("anneal", np.nonzero(sel)[0], tm, "Time from the start of the anneal (min)")),
+                 "NFIR, " + os.path.basename(CASE)[len("test_"):],
+                 os.path.join(FIG_DIR, "plot_frag_NFIR_release"))
 
 
 def history(case, name, t_start_h, unit, unit_label, window_h=None):
