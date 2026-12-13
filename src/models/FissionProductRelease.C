@@ -41,7 +41,11 @@ void Simulation::FissionProductRelease()
                 hbsInventory(system.getFissionProductName() + " at grain boundary HBS") -
                 hbsInventory(system.getFissionProductName() + " in HBS pores"));
 
-            if (sciantix_variable[system.getFissionProductName() + " released"].getFinalValue() < 0.0)
+            // The release is a difference of inventories of the order of the production, so a
+            // value below 1e-12 of it is round-off (platform dependent) and is set to zero.
+            const double produced = sciantix_variable[system.getFissionProductName() + " produced"].getFinalValue() +
+                                    hbsInventory(system.getFissionProductName() + " produced in HBS");
+            if (sciantix_variable[system.getFissionProductName() + " released"].getFinalValue() < 1e-12 * produced)
                 sciantix_variable[system.getFissionProductName() + " released"].setFinalValue(0.0);
         }
         if (system.getRestructuredMatrix() == 0 && system.isVolatileFP())
