@@ -9,16 +9,22 @@ tags:
 
 authors:
   - name: Davide Pizzocri
+    orcid: 0000-0003-2256-8409
     affiliation: 1
   - name: Giovanni Zullo
+    orcid: 0000-0002-9139-2454
     affiliation: 1
   - name: Elisa Cappellari
+    orcid: 0009-0000-2638-8419
     affiliation: 1
   - name: Giovanni Nicodemo
+    orcid: 0009-0009-3916-4639
     affiliation: 1
   - name: Aya Zayat
+    orcid: 0009-0008-7058-7624
     affiliation: 1
   - name: Lelio Luzzi
+    orcid: 0000-0002-9754-4535
     affiliation: 1
 
 affiliations:
@@ -75,9 +81,7 @@ Together, the verified numerical solvers and the regression-testing infrastructu
 
 # AI usage disclosure
 
-Generative AI tools were used in the preparation and refinement of parts of the documentation (e.g., language polishing, structural suggestions, and formatting assistance). 
-
-No generative AI tools were used in the development of the SCIANTIX software, in the implementation of its physical models or numerical solvers, or in the preparation of validation results.
+Generative AI tools were used to assist with the documentation, with parts of the paper text, and with limited changes to the build configuration, the continuous integration and the testing scripts during the review. All AI-assisted changes were reviewed, tested and approved by the authors. The physical models, the numerical solvers and the validation results were developed without generative AI tools.
 
 # Author contributions
 
