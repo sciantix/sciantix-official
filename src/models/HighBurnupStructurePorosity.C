@@ -71,17 +71,19 @@ static double ImplicitVacanciesPerPore(double  n_vp0,
         return std::max(0.0, 0.5 * (x0 + sqrt(x0 * x0 + 4.0 * a * dt)) - u);
     };
 
-    double n_vp = step(n_vp0);
-    for (int it = 0; it < 50; ++it)
+    // Root of h(n) = step(n) - n by bisection. A relaxed fixed-point iteration cycles for
+    // pores of a few atoms at the nucleation onset, and the value it stopped at depended on
+    // the platform round-off. h(0) = step(0) >= 0, so a sign change is bracketed by doubling.
+    double lo = 0.0, hi = std::max(1.0, 2.0 * (n_vp0 + u));
+    for (int it = 0; it < 200 && step(hi) > hi; ++it)
+        hi *= 2.0;
+    for (int it = 0; it < 200 && hi - lo > 1e-12 * (hi + u); ++it)
     {
-        double next = 0.5 * (n_vp + step(n_vp));
-        if (fabs(next - n_vp) <= 1e-8 * (n_vp + u))
-        {
-            n_vp = next;
-            break;
-        }
-        n_vp = next;
+        const double mid = 0.5 * (lo + hi);
+        (step(mid) > mid ? lo : hi) = mid;
     }
+    const double n_vp = 0.5 * (lo + hi);
+    step(n_vp);  // leaves a and b evaluated at the returned root
     return n_vp;
 }
 
