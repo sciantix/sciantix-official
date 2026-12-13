@@ -79,7 +79,7 @@ static double ImplicitVacanciesPerPore(double  n_vp0,
         hi *= 2.0;
     for (int it = 0; it < 200 && hi - lo > 1e-12 * (hi + u); ++it)
     {
-        const double mid = 0.5 * (lo + hi);
+        const double mid            = 0.5 * (lo + hi);
         (step(mid) > mid ? lo : hi) = mid;
     }
     const double n_vp = 0.5 * (lo + hi);
