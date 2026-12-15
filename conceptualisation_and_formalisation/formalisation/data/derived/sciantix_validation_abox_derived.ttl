@@ -23,6 +23,7 @@
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix schema: <https://schema.org/> .
 d:case-4163-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4163-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4163-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -32,12 +33,15 @@ d:case-4163-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4163-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4163-4-comparison-deviation prov:wasGeneratedBy d:case-4163-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 132.095425 ;
 	skos:prefLabel "deviation, case 4163-4"@en ;
 	a val:Deviation .
-d:case-4163-4-comparison prov:generated d:case-4163-4-comparison-deviation .
+d:case-4163-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4163-4-comparison-deviation .
 d:case-4163-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4163-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4163-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -47,12 +51,15 @@ d:case-4163-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4163-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4163-3-comparison-deviation prov:wasGeneratedBy d:case-4163-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 5.029971428571428571 ;
 	skos:prefLabel "deviation, case 4163-3"@en ;
 	a val:Deviation .
-d:case-4163-3-comparison prov:generated d:case-4163-3-comparison-deviation .
+d:case-4163-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4163-3-comparison-deviation .
 d:case-4163-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4163-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4163-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -62,12 +69,15 @@ d:case-4163-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4163-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4163-2-comparison-deviation prov:wasGeneratedBy d:case-4163-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue -25.644847457627118644 ;
 	skos:prefLabel "deviation, case 4163-2"@en ;
 	a val:Deviation .
-d:case-4163-2-comparison prov:generated d:case-4163-2-comparison-deviation .
+d:case-4163-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4163-2-comparison-deviation .
 d:case-4163-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4163-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4163-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -77,12 +87,15 @@ d:case-4163-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4163-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4163-1-comparison-deviation prov:wasGeneratedBy d:case-4163-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue -34.751583333333333333 ;
 	skos:prefLabel "deviation, case 4163-1"@en ;
 	a val:Deviation .
-d:case-4163-1-comparison prov:generated d:case-4163-1-comparison-deviation .
+d:case-4163-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4163-1-comparison-deviation .
 d:case-4162-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4162-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4162-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -92,12 +105,15 @@ d:case-4162-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4162-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4162-4-comparison-deviation prov:wasGeneratedBy d:case-4162-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 97.464534883720930232 ;
 	skos:prefLabel "deviation, case 4162-4"@en ;
 	a val:Deviation .
-d:case-4162-4-comparison prov:generated d:case-4162-4-comparison-deviation .
+d:case-4162-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4162-4-comparison-deviation .
 d:case-4162-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4162-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4162-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -107,12 +123,15 @@ d:case-4162-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4162-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4162-3-comparison-deviation prov:wasGeneratedBy d:case-4162-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 69.490744186046511627 ;
 	skos:prefLabel "deviation, case 4162-3"@en ;
 	a val:Deviation .
-d:case-4162-3-comparison prov:generated d:case-4162-3-comparison-deviation .
+d:case-4162-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4162-3-comparison-deviation .
 d:case-4162-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4162-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4162-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -122,12 +141,15 @@ d:case-4162-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4162-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4162-2-comparison-deviation prov:wasGeneratedBy d:case-4162-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 79.754652173913043478 ;
 	skos:prefLabel "deviation, case 4162-2"@en ;
 	a val:Deviation .
-d:case-4162-2-comparison prov:generated d:case-4162-2-comparison-deviation .
+d:case-4162-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4162-2-comparison-deviation .
 d:case-4162-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4162-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4162-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -137,12 +159,15 @@ d:case-4162-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4162-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4162-1-comparison-deviation prov:wasGeneratedBy d:case-4162-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 24.339514285714285714 ;
 	skos:prefLabel "deviation, case 4162-1"@en ;
 	a val:Deviation .
-d:case-4162-1-comparison prov:generated d:case-4162-1-comparison-deviation .
+d:case-4162-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4162-1-comparison-deviation .
 d:case-4140-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4140-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4140-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -152,12 +177,15 @@ d:case-4140-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4140-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4140-2-comparison-deviation prov:wasGeneratedBy d:case-4140-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 446.080055555555555555 ;
 	skos:prefLabel "deviation, case 4140-2"@en ;
 	a val:Deviation .
-d:case-4140-2-comparison prov:generated d:case-4140-2-comparison-deviation .
+d:case-4140-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4140-2-comparison-deviation .
 d:case-4140-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4140-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4140-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -167,12 +195,15 @@ d:case-4140-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4140-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4140-1-comparison-deviation prov:wasGeneratedBy d:case-4140-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 296.358846153846153846 ;
 	skos:prefLabel "deviation, case 4140-1"@en ;
 	a val:Deviation .
-d:case-4140-1-comparison prov:generated d:case-4140-1-comparison-deviation .
+d:case-4140-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4140-1-comparison-deviation .
 d:case-4136-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4136-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4136-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -182,12 +213,15 @@ d:case-4136-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4136-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4136-4-comparison-deviation prov:wasGeneratedBy d:case-4136-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 410.785727272727272727 ;
 	skos:prefLabel "deviation, case 4136-4"@en ;
 	a val:Deviation .
-d:case-4136-4-comparison prov:generated d:case-4136-4-comparison-deviation .
+d:case-4136-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4136-4-comparison-deviation .
 d:case-4136-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4136-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4136-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -197,12 +231,15 @@ d:case-4136-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4136-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4136-3-comparison-deviation prov:wasGeneratedBy d:case-4136-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 130.826076923076923076 ;
 	skos:prefLabel "deviation, case 4136-3"@en ;
 	a val:Deviation .
-d:case-4136-3-comparison prov:generated d:case-4136-3-comparison-deviation .
+d:case-4136-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4136-3-comparison-deviation .
 d:case-4136-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4136-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4136-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -212,12 +249,15 @@ d:case-4136-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4136-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4136-2-comparison-deviation prov:wasGeneratedBy d:case-4136-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 15.050112903225806451 ;
 	skos:prefLabel "deviation, case 4136-2"@en ;
 	a val:Deviation .
-d:case-4136-2-comparison prov:generated d:case-4136-2-comparison-deviation .
+d:case-4136-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4136-2-comparison-deviation .
 d:case-4136-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4136-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4136-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -227,12 +267,15 @@ d:case-4136-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4136-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4136-1-comparison-deviation prov:wasGeneratedBy d:case-4136-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 31.78195 ;
 	skos:prefLabel "deviation, case 4136-1"@en ;
 	a val:Deviation .
-d:case-4136-1-comparison prov:generated d:case-4136-1-comparison-deviation .
+d:case-4136-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4136-1-comparison-deviation .
 d:case-4135-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4135-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4135-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -242,12 +285,15 @@ d:case-4135-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4135-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4135-3-comparison-deviation prov:wasGeneratedBy d:case-4135-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 1513.392222222222222222 ;
 	skos:prefLabel "deviation, case 4135-3"@en ;
 	a val:Deviation .
-d:case-4135-3-comparison prov:generated d:case-4135-3-comparison-deviation .
+d:case-4135-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4135-3-comparison-deviation .
 d:case-4135-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4135-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4135-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -257,12 +303,15 @@ d:case-4135-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4135-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4135-2-comparison-deviation prov:wasGeneratedBy d:case-4135-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 1005.15625 ;
 	skos:prefLabel "deviation, case 4135-2"@en ;
 	a val:Deviation .
-d:case-4135-2-comparison prov:generated d:case-4135-2-comparison-deviation .
+d:case-4135-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4135-2-comparison-deviation .
 d:case-4135-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4135-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4135-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -272,12 +321,15 @@ d:case-4135-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4135-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4135-1-comparison-deviation prov:wasGeneratedBy d:case-4135-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 321.934761904761904761 ;
 	skos:prefLabel "deviation, case 4135-1"@en ;
 	a val:Deviation .
-d:case-4135-1-comparison prov:generated d:case-4135-1-comparison-deviation .
+d:case-4135-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4135-1-comparison-deviation .
 d:case-4065-5-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4065-5-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4065-5, factor-2 band"@en ;
 	a val:Outcome .
@@ -287,12 +339,15 @@ d:case-4065-5-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4065-5, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4065-5-comparison-deviation prov:wasGeneratedBy d:case-4065-5-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 249.394285714285714285 ;
 	skos:prefLabel "deviation, case 4065-5"@en ;
 	a val:Deviation .
-d:case-4065-5-comparison prov:generated d:case-4065-5-comparison-deviation .
+d:case-4065-5-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4065-5-comparison-deviation .
 d:case-4065-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4065-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4065-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -302,12 +357,15 @@ d:case-4065-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4065-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4065-4-comparison-deviation prov:wasGeneratedBy d:case-4065-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue -9.973215189873417721 ;
 	skos:prefLabel "deviation, case 4065-4"@en ;
 	a val:Deviation .
-d:case-4065-4-comparison prov:generated d:case-4065-4-comparison-deviation .
+d:case-4065-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4065-4-comparison-deviation .
 d:case-4065-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4065-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4065-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -317,12 +375,15 @@ d:case-4065-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4065-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4065-3-comparison-deviation prov:wasGeneratedBy d:case-4065-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue -25.21790721649484536 ;
 	skos:prefLabel "deviation, case 4065-3"@en ;
 	a val:Deviation .
-d:case-4065-3-comparison prov:generated d:case-4065-3-comparison-deviation .
+d:case-4065-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4065-3-comparison-deviation .
 d:case-4065-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4065-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4065-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -332,12 +393,15 @@ d:case-4065-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4065-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4065-2-comparison-deviation prov:wasGeneratedBy d:case-4065-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue -38.74414074074074074 ;
 	skos:prefLabel "deviation, case 4065-2"@en ;
 	a val:Deviation .
-d:case-4065-2-comparison prov:generated d:case-4065-2-comparison-deviation .
+d:case-4065-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4065-2-comparison-deviation .
 d:case-4065-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4065-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4065-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -347,12 +411,15 @@ d:case-4065-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4065-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4065-1-comparison-deviation prov:wasGeneratedBy d:case-4065-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue -34.695688 ;
 	skos:prefLabel "deviation, case 4065-1"@en ;
 	a val:Deviation .
-d:case-4065-1-comparison prov:generated d:case-4065-1-comparison-deviation .
+d:case-4065-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4065-1-comparison-deviation .
 d:case-4064-5-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4064-5-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4064-5, factor-2 band"@en ;
 	a val:Outcome .
@@ -362,12 +429,15 @@ d:case-4064-5-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4064-5, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4064-5-comparison-deviation prov:wasGeneratedBy d:case-4064-5-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 158.687966101694915254 ;
 	skos:prefLabel "deviation, case 4064-5"@en ;
 	a val:Deviation .
-d:case-4064-5-comparison prov:generated d:case-4064-5-comparison-deviation .
+d:case-4064-5-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4064-5-comparison-deviation .
 d:case-4064-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4064-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4064-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -377,12 +447,15 @@ d:case-4064-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4064-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4064-4-comparison-deviation prov:wasGeneratedBy d:case-4064-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 71.108648648648648648 ;
 	skos:prefLabel "deviation, case 4064-4"@en ;
 	a val:Deviation .
-d:case-4064-4-comparison prov:generated d:case-4064-4-comparison-deviation .
+d:case-4064-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4064-4-comparison-deviation .
 d:case-4064-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4064-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4064-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -392,12 +465,15 @@ d:case-4064-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4064-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4064-3-comparison-deviation prov:wasGeneratedBy d:case-4064-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 211.06365079365079365 ;
 	skos:prefLabel "deviation, case 4064-3"@en ;
 	a val:Deviation .
-d:case-4064-3-comparison prov:generated d:case-4064-3-comparison-deviation .
+d:case-4064-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4064-3-comparison-deviation .
 d:case-4064-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4064-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4064-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -407,12 +483,15 @@ d:case-4064-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4064-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4064-2-comparison-deviation prov:wasGeneratedBy d:case-4064-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 245.309651162790697674 ;
 	skos:prefLabel "deviation, case 4064-2"@en ;
 	a val:Deviation .
-d:case-4064-2-comparison prov:generated d:case-4064-2-comparison-deviation .
+d:case-4064-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4064-2-comparison-deviation .
 d:case-4064-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4064-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4064-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -422,12 +501,15 @@ d:case-4064-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4064-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4064-1-comparison-deviation prov:wasGeneratedBy d:case-4064-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 196.615233644859813084 ;
 	skos:prefLabel "deviation, case 4064-1"@en ;
 	a val:Deviation .
-d:case-4064-1-comparison prov:generated d:case-4064-1-comparison-deviation .
+d:case-4064-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4064-1-comparison-deviation .
 d:case-4005-5-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4005-5-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4005-5, factor-2 band"@en ;
 	a val:Outcome .
@@ -437,12 +519,15 @@ d:case-4005-5-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4005-5, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4005-5-comparison-deviation prov:wasGeneratedBy d:case-4005-5-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 516.089259259259259259 ;
 	skos:prefLabel "deviation, case 4005-5"@en ;
 	a val:Deviation .
-d:case-4005-5-comparison prov:generated d:case-4005-5-comparison-deviation .
+d:case-4005-5-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4005-5-comparison-deviation .
 d:case-4005-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4005-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4005-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -452,12 +537,15 @@ d:case-4005-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4005-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4005-4-comparison-deviation prov:wasGeneratedBy d:case-4005-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 82.691648148148148148 ;
 	skos:prefLabel "deviation, case 4005-4"@en ;
 	a val:Deviation .
-d:case-4005-4-comparison prov:generated d:case-4005-4-comparison-deviation .
+d:case-4005-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4005-4-comparison-deviation .
 d:case-4005-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4005-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4005-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -467,12 +555,15 @@ d:case-4005-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4005-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4005-3-comparison-deviation prov:wasGeneratedBy d:case-4005-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 148.655952380952380952 ;
 	skos:prefLabel "deviation, case 4005-3"@en ;
 	a val:Deviation .
-d:case-4005-3-comparison prov:generated d:case-4005-3-comparison-deviation .
+d:case-4005-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4005-3-comparison-deviation .
 d:case-4005-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4005-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4005-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -482,12 +573,15 @@ d:case-4005-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4005-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4005-2-comparison-deviation prov:wasGeneratedBy d:case-4005-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 139.450350877192982456 ;
 	skos:prefLabel "deviation, case 4005-2"@en ;
 	a val:Deviation .
-d:case-4005-2-comparison prov:generated d:case-4005-2-comparison-deviation .
+d:case-4005-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4005-2-comparison-deviation .
 d:case-4005-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4005-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4005-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -497,12 +591,15 @@ d:case-4005-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4005-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4005-1-comparison-deviation prov:wasGeneratedBy d:case-4005-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 63.31202127659574468 ;
 	skos:prefLabel "deviation, case 4005-1"@en ;
 	a val:Deviation .
-d:case-4005-1-comparison prov:generated d:case-4005-1-comparison-deviation .
+d:case-4005-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4005-1-comparison-deviation .
 d:case-4004-6-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4004-6-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4004-6, factor-2 band"@en ;
 	a val:Outcome .
@@ -512,12 +609,15 @@ d:case-4004-6-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4004-6, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4004-6-comparison-deviation prov:wasGeneratedBy d:case-4004-6-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 827.17125 ;
 	skos:prefLabel "deviation, case 4004-6"@en ;
 	a val:Deviation .
-d:case-4004-6-comparison prov:generated d:case-4004-6-comparison-deviation .
+d:case-4004-6-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4004-6-comparison-deviation .
 d:case-4004-5-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4004-5-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4004-5, factor-2 band"@en ;
 	a val:Outcome .
@@ -527,12 +627,15 @@ d:case-4004-5-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4004-5, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4004-5-comparison-deviation prov:wasGeneratedBy d:case-4004-5-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 355.34074074074074074 ;
 	skos:prefLabel "deviation, case 4004-5"@en ;
 	a val:Deviation .
-d:case-4004-5-comparison prov:generated d:case-4004-5-comparison-deviation .
+d:case-4004-5-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4004-5-comparison-deviation .
 d:case-4004-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4004-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4004-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -542,12 +645,15 @@ d:case-4004-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4004-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4004-4-comparison-deviation prov:wasGeneratedBy d:case-4004-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 50.80625 ;
 	skos:prefLabel "deviation, case 4004-4"@en ;
 	a val:Deviation .
-d:case-4004-4-comparison prov:generated d:case-4004-4-comparison-deviation .
+d:case-4004-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4004-4-comparison-deviation .
 d:case-4004-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4004-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4004-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -557,12 +663,15 @@ d:case-4004-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4004-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4004-3-comparison-deviation prov:wasGeneratedBy d:case-4004-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 144.093181818181818181 ;
 	skos:prefLabel "deviation, case 4004-3"@en ;
 	a val:Deviation .
-d:case-4004-3-comparison prov:generated d:case-4004-3-comparison-deviation .
+d:case-4004-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4004-3-comparison-deviation .
 d:case-4004-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4004-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4004-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -572,12 +681,15 @@ d:case-4004-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4004-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4004-2-comparison-deviation prov:wasGeneratedBy d:case-4004-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 84.364857142857142857 ;
 	skos:prefLabel "deviation, case 4004-2"@en ;
 	a val:Deviation .
-d:case-4004-2-comparison prov:generated d:case-4004-2-comparison-deviation .
+d:case-4004-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4004-2-comparison-deviation .
 d:case-4004-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4004-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4004-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -587,12 +699,15 @@ d:case-4004-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4004-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4004-1-comparison-deviation prov:wasGeneratedBy d:case-4004-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 97.148709677419354838 ;
 	skos:prefLabel "deviation, case 4004-1"@en ;
 	a val:Deviation .
-d:case-4004-1-comparison prov:generated d:case-4004-1-comparison-deviation .
+d:case-4004-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4004-1-comparison-deviation .
 d:case-4000-5-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4000-5-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4000-5, factor-2 band"@en ;
 	a val:Outcome .
@@ -602,12 +717,15 @@ d:case-4000-5-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4000-5, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4000-5-comparison-deviation prov:wasGeneratedBy d:case-4000-5-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 837.975294117647058823 ;
 	skos:prefLabel "deviation, case 4000-5"@en ;
 	a val:Deviation .
-d:case-4000-5-comparison prov:generated d:case-4000-5-comparison-deviation .
+d:case-4000-5-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4000-5-comparison-deviation .
 d:case-4000-4-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4000-4-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "unsatisfactory" ;
 	skos:prefLabel "outcome, case 4000-4, factor-2 band"@en ;
 	a val:Outcome .
@@ -617,12 +735,15 @@ d:case-4000-4-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4000-4, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4000-4-comparison-deviation prov:wasGeneratedBy d:case-4000-4-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 115.086869565217391304 ;
 	skos:prefLabel "deviation, case 4000-4"@en ;
 	a val:Deviation .
-d:case-4000-4-comparison prov:generated d:case-4000-4-comparison-deviation .
+d:case-4000-4-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4000-4-comparison-deviation .
 d:case-4000-3-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4000-3-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4000-3, factor-2 band"@en ;
 	a val:Outcome .
@@ -632,12 +753,15 @@ d:case-4000-3-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4000-3, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4000-3-comparison-deviation prov:wasGeneratedBy d:case-4000-3-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 66.526981132075471698 ;
 	skos:prefLabel "deviation, case 4000-3"@en ;
 	a val:Deviation .
-d:case-4000-3-comparison prov:generated d:case-4000-3-comparison-deviation .
+d:case-4000-3-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4000-3-comparison-deviation .
 d:case-4000-2-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4000-2-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4000-2, factor-2 band"@en ;
 	a val:Outcome .
@@ -647,12 +771,15 @@ d:case-4000-2-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4000-2, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4000-2-comparison-deviation prov:wasGeneratedBy d:case-4000-2-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 32.629102941176470588 ;
 	skos:prefLabel "deviation, case 4000-2"@en ;
 	a val:Deviation .
-d:case-4000-2-comparison prov:generated d:case-4000-2-comparison-deviation .
+d:case-4000-2-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4000-2-comparison-deviation .
 d:case-4000-1-comparison-criterion-factor-2-outcome prov:wasGeneratedBy d:case-4000-1-comparison-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	rdf:value "satisfactory" ;
 	skos:prefLabel "outcome, case 4000-1, factor-2 band"@en ;
 	a val:Outcome .
@@ -662,11 +789,13 @@ d:case-4000-1-comparison-criterion-factor-2-judgment p-plan:correspondsToStep d:
 	skos:prefLabel "judgment, case 4000-1, factor-2 band"@en ;
 	a val:Judgment .
 d:case-4000-1-comparison-deviation prov:wasGeneratedBy d:case-4000-1-comparison ;
+	schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
 	qudt:unit unit:PERCENT ;
 	qudt:numericValue 4.02 ;
 	skos:prefLabel "deviation, case 4000-1"@en ;
 	a val:Deviation .
-d:case-4000-1-comparison prov:generated d:case-4000-1-comparison-deviation .
+d:case-4000-1-comparison schema:propertyID sciantix-variable:state_variable:intergranular-gas-swelling ;
+	prov:generated d:case-4000-1-comparison-deviation .
 d:white-2004-validation-domain-fission-rate dcterms:description "minimum and maximum, over the 22 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
 	qudt:unit nmunit:FissionPerM3PerSec ;
 	schema:maxValue "11700000000000000000"^^xsd:double ;

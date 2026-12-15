@@ -14,6 +14,11 @@
 #     to (p-plan:isVariableOfPlan), not any criterion of the graph;
 #   - no division by zero, same unit on the two values;
 #   - labels from the skos:prefLabel of case and criterion.
+# v0.6.1 (15/12/2026):
+#   - comparison, deviation and outcome point to the compared quantity
+#     (schema:propertyID, as for the ranges of the validation domain):
+#     the IRI of the variable catalog, e.g.
+#     sciantix-variable:state_variable:intergranular-gas-swelling.
 PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
@@ -26,11 +31,13 @@ PREFIX schema:  <https://schema.org/>
 PREFIX val:     <https://w3id.org/sciantix/validation#>
 
 CONSTRUCT {
-  ?cmp prov:generated ?dev .
+  ?cmp prov:generated ?dev ;
+       schema:propertyID ?q .
   ?dev a val:Deviation ;
        skos:prefLabel ?devLabel ;
        qudt:numericValue ?D ;
        qudt:unit unit:PERCENT ;
+       schema:propertyID ?q ;
        prov:wasGeneratedBy ?cmp .
 
   ?jdg a val:Judgment ;
@@ -42,6 +49,7 @@ CONSTRUCT {
   ?out a val:Outcome ;
        skos:prefLabel ?outLabel ;
        rdf:value ?outcome ;
+       schema:propertyID ?q ;
        prov:wasGeneratedBy ?jdg .
 }
 WHERE {
