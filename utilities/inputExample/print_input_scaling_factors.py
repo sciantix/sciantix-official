@@ -22,6 +22,8 @@ factors = [
     ("sf_grain_boundary_energy", "grain-boundary energy"),
     ("sf_fabricated_porosity", "fabricated porosity"),
     ("sf_cs_production", "Cs production"),
+    ("sf_hbs_pore_resolution_rate", "HBS pore re-solution rate"),
+    ("sf_hbs_pore_trapping_rate", "HBS pore trapping rate"),
 ]
 
 with open('input_scaling_factors.txt', 'w') as file:

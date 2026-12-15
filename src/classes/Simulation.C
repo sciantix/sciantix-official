@@ -60,9 +60,10 @@ void Simulation::execute()
 
     // FUEL MICROSTRUCTURE
 
+    // The HBS models straddle the fission product block: the restructured volume fraction is
+    // needed before anything else consumes it, while HighBurnupStructurePorosity (below) consumes
+    // the grain boundary inventory that IntragranularDiffusion produces in the same time step.
     HighBurnupStructureFormation();
-
-    HighBurnupStructurePorosity();
 
     GrainGrowth();
 
@@ -92,6 +93,8 @@ void Simulation::execute()
     IntragranularDiffusion();
 
     SetPhaseDiagram();
+
+    HighBurnupStructurePorosity();
 
     GrainBoundaryMicroCracking();
 

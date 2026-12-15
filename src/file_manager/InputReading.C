@@ -194,6 +194,8 @@ static const std::vector<std::string> scaling_factor_keys = {
     "sf_grain_boundary_energy",
     "sf_fabricated_porosity",
     "sf_cs_production",
+    "sf_hbs_pore_resolution_rate",
+    "sf_hbs_pore_trapping_rate",
 };
 
 void ReadScalingFactors(const std::string& path, double Sciantix_scaling_factors[], std::ofstream& input_check)

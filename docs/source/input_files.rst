@@ -228,6 +228,8 @@ This optional file lets the user select model parameters and set a multiplicativ
     1.0    # sf_grain_boundary_energy (scaling factor - grain-boundary energy)
     1.0    # sf_fabricated_porosity (scaling factor - fabricated porosity)
     1.0    # sf_cs_production (scaling factor - Cs production)
+    1.0    # sf_hbs_pore_resolution_rate (scaling factor - HBS pore re-solution rate)
+    1.0    # sf_hbs_pore_trapping_rate (scaling factor - HBS pore trapping rate)
 
 .. _input-nus:
 

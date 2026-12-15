@@ -18,18 +18,34 @@
 
 void Simulation::FissionProductRelease()
 {
+    // The HBS reservoirs are declared only for the gas that is also tracked in
+    // the restructured matrix (Xe). For every other gas they do not exist, so
+    // they enter the balance as zero instead of being looked up.
+    auto hbsInventory = [&](const std::string& variable_name) {
+        return sciantix_variable.isElementPresent(variable_name) ? sciantix_variable[variable_name].getFinalValue()
+                                                                 : 0.0;
+    };
+
     // Calculation of the fission product concentration arrived at the grain boundary, by mass balance.
     for (auto& system : sciantix_system)
     {
         if (system.getRestructuredMatrix() == 0 && system.isGasFP())
         {
             sciantix_variable[system.getFissionProductName() + " released"].setFinalValue(
-                sciantix_variable[system.getFissionProductName() + " produced"].getFinalValue() -
+                sciantix_variable[system.getFissionProductName() + " produced"].getFinalValue() +
+                hbsInventory(system.getFissionProductName() + " produced in HBS") -
                 sciantix_variable[system.getFissionProductName() + " decayed"].getFinalValue() -
                 sciantix_variable[system.getFissionProductName() + " in grain"].getFinalValue() -
-                sciantix_variable[system.getFissionProductName() + " at grain boundary"].getFinalValue());
+                hbsInventory(system.getFissionProductName() + " in grain HBS") -
+                sciantix_variable[system.getFissionProductName() + " at grain boundary"].getFinalValue() -
+                hbsInventory(system.getFissionProductName() + " at grain boundary HBS") -
+                hbsInventory(system.getFissionProductName() + " in HBS pores"));
 
-            if (sciantix_variable[system.getFissionProductName() + " released"].getFinalValue() < 0.0)
+            // The release is a difference of inventories of the order of the production, so a
+            // value below 1e-12 of it is round-off (platform dependent) and is set to zero.
+            const double produced = sciantix_variable[system.getFissionProductName() + " produced"].getFinalValue() +
+                                    hbsInventory(system.getFissionProductName() + " produced in HBS");
+            if (sciantix_variable[system.getFissionProductName() + " released"].getFinalValue() < 1e-12 * produced)
                 sciantix_variable[system.getFissionProductName() + " released"].setFinalValue(0.0);
         }
         if (system.getRestructuredMatrix() == 0 && system.isVolatileFP())
