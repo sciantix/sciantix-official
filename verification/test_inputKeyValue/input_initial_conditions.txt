@@ -1,0 +1,15 @@
+# Same initial conditions as validation/baker/test_Baker1977__1873K, with the key = value syntax.
+Grain_radius[0]                    = 5.0e-06                         # initial grain radius (m)
+Initial_composition_Xe             = 0.0 0.0 0.0 0.0 0.0 0.0         # produced, intragranular, in solution, in bubbles, grain boundary, released (at/m3)
+Initial_composition_Kr             = 0.0 0.0 0.0 0.0 0.0 0.0
+Initial_composition_He             = 0.0 0.0 0.0 0.0 0.0 0.0
+Initial_intragranular_bubbles      = 0.0 0.0                         # concentration (bub/m3), radius (m)
+Burn_up[0]                         = 0.0                             # (MWd/kgUO2)
+Effective_burn_up[0]               = 0.0                             # (MWd/kgUO2)
+Irradiation_time[0]                = 0.0                             # (h)
+Fuel_density[0]                    = 10641.0                         # (kg/m3)
+Initial_composition_U              = 0.0 3.0 0.0 0.0 97.0            # U234 U235 U236 U237 U238 (% of heavy atoms)
+Initial_composition_Xe133          = 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+Initial_composition_Kr85m          = 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+Initial_stoichiometry_deviation[0] = 0.0
+Chromium_content                   = 0.0
