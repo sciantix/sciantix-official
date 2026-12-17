@@ -5009,7 +5009,7 @@ val:ScientificComputingTool dcterms:source "ASN Guide No. 28, Glossary, 'Scienti
 	rdfs:subClassOf prov:SoftwareAgent , sosa:Sensor , schema:SoftwareApplication , <https://w3id.org/emmo#EMMO_8b66ada5_510c_44bd_a8d8_3c64d301a5e9> ;
 	skos:altLabel "SCT"@en , "code"@en ;
 	skos:definition "SCTs are software performing numerical simulation of physical phenomena. They consist of one or more solvers and may comprise pre- and post-processors."@en ;
-	skos:example "SCIANTIX 2.2.1, branch project/NEO4MAT_DIVA."@en ;
+	skos:example "SCIANTIX 2.5 (d:sciantix-2.5): version from project() in CMakeLists.txt, located at the last commit that changed the code (src/, include/)."@en ;
 	skos:prefLabel "scientific computing tool"@en ;
 	skos:scopeNote "Each individual is an identified version of the tool: the validation process concerns an SCT with an identified version (ASN Guide No. 28, Sec. 3.1) and is specific to that version (Sec. 3.5)."@en .
 val:Simulation dcterms:source "ASN Guide No. 28, Glossary, 'Simulation (numerical)'" ;
@@ -5018,7 +5018,7 @@ val:Simulation dcterms:source "ASN Guide No. 28, Glossary, 'Simulation (numerica
 	rdfs:subClassOf prov:Activity , <https://w3id.org/emmo#EMMO_9335cf09_431f_4613_9dab_ce4ceaca965b> ;
 	skos:altLabel "computerized simulation"@en , "numerical simulation"@en ;
 	skos:definition "Action which implements one or more SCTs, with calculation schemes and input data, to produce numerical results describing the evolution of a physical situation."@en ;
-	skos:example "The run of SCIANTIX 2.2.1 on case test_White2004_4000-1."@en ;
+	skos:example "The run of SCIANTIX 2.5 on case test_White2004_4000-1."@en ;
 	skos:prefLabel "simulation"@en ;
 	skos:scopeNote "One run of the code on one validation case."@en .
 val:SimulationProcedure dcterms:source "ASN Guide No. 28, Sec. 3.3 and Sec. 4" ;
@@ -5150,19 +5150,19 @@ d:baker-1977-case-1273K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1273K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1273K ;
 	sosa:hasResult d:baker-1977-case-1273K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1273K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1273K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1273K ;
 	sosa:hasResult d:baker-1977-case-1273K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1273K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1273K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1273K ;
 	sosa:hasResult d:baker-1977-case-1273K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1273K-computed-value-concentration dcterms:description "last row of column index 18 = 5.915905e+23, x 1"@en ;
 	qudt:numericValue "591590500000000000000000"^^xsd:double ;
@@ -5191,7 +5191,7 @@ d:baker-1977-case-1273K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1273K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1273K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1273K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "0537f012312f740c6ed59efe415e5dbbfb499c7ca4c2595e9956033fc410176a" .
 d:baker-1977-case-1273K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -5818,7 +5818,7 @@ d:baker-1977-case-1273K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1273K"@en ;
 	prov:generated d:baker-1977-case-1273K-computed-value-concentration , d:baker-1977-case-1273K-computed-value-radius , d:baker-1977-case-1273K-computed-value-swelling , d:baker-1977-case-1273K-output ;
 	prov:used d:baker-1977-case-1273K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1273K dcterms:hasPart d:baker-1977-case-1273K-input ;
 	dcterms:identifier "test_Baker1977__1273K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -5896,19 +5896,19 @@ d:baker-1977-case-1373K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1373K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1373K ;
 	sosa:hasResult d:baker-1977-case-1373K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1373K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1373K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1373K ;
 	sosa:hasResult d:baker-1977-case-1373K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1373K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1373K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1373K ;
 	sosa:hasResult d:baker-1977-case-1373K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1373K-computed-value-concentration dcterms:description "last row of column index 18 = 5.359141e+23, x 1"@en ;
 	qudt:numericValue "535914100000000000000000"^^xsd:double ;
@@ -5937,7 +5937,7 @@ d:baker-1977-case-1373K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1373K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1373K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1373K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "3d26cfdd6e1060b04ea8984af60e1b6c4986f0ae0ecb64f8ee4ab4ee1b193e4a" .
 d:baker-1977-case-1373K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -6564,7 +6564,7 @@ d:baker-1977-case-1373K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1373K"@en ;
 	prov:generated d:baker-1977-case-1373K-computed-value-concentration , d:baker-1977-case-1373K-computed-value-radius , d:baker-1977-case-1373K-computed-value-swelling , d:baker-1977-case-1373K-output ;
 	prov:used d:baker-1977-case-1373K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1373K dcterms:hasPart d:baker-1977-case-1373K-input ;
 	dcterms:identifier "test_Baker1977__1373K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -6642,19 +6642,19 @@ d:baker-1977-case-1473K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1473K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1473K ;
 	sosa:hasResult d:baker-1977-case-1473K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1473K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1473K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1473K ;
 	sosa:hasResult d:baker-1977-case-1473K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1473K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1473K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1473K ;
 	sosa:hasResult d:baker-1977-case-1473K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1473K-computed-value-concentration dcterms:description "last row of column index 18 = 4.899634e+23, x 1"@en ;
 	qudt:numericValue "489963400000000000000000"^^xsd:double ;
@@ -6683,7 +6683,7 @@ d:baker-1977-case-1473K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1473K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1473K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1473K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a9d8046c432127fa5b5b64b5eff26dd60303cc9ce8f3f656fdc13f10a01995c8" .
 d:baker-1977-case-1473K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -7310,7 +7310,7 @@ d:baker-1977-case-1473K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1473K"@en ;
 	prov:generated d:baker-1977-case-1473K-computed-value-concentration , d:baker-1977-case-1473K-computed-value-radius , d:baker-1977-case-1473K-computed-value-swelling , d:baker-1977-case-1473K-output ;
 	prov:used d:baker-1977-case-1473K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1473K dcterms:hasPart d:baker-1977-case-1473K-input ;
 	dcterms:identifier "test_Baker1977__1473K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -7388,19 +7388,19 @@ d:baker-1977-case-1573K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1573K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1573K ;
 	sosa:hasResult d:baker-1977-case-1573K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1573K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1573K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1573K ;
 	sosa:hasResult d:baker-1977-case-1573K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1573K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1573K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1573K ;
 	sosa:hasResult d:baker-1977-case-1573K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1573K-computed-value-concentration dcterms:description "last row of column index 18 = 4.375703e+23, x 1"@en ;
 	qudt:numericValue "437570300000000000000000"^^xsd:double ;
@@ -7429,7 +7429,7 @@ d:baker-1977-case-1573K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1573K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1573K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1573K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "2e581f037b4b12070be12fa927f118bdd9640d6ab4db88fcf6254e5bd5cb16d2" .
 d:baker-1977-case-1573K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -8056,7 +8056,7 @@ d:baker-1977-case-1573K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1573K"@en ;
 	prov:generated d:baker-1977-case-1573K-computed-value-concentration , d:baker-1977-case-1573K-computed-value-radius , d:baker-1977-case-1573K-computed-value-swelling , d:baker-1977-case-1573K-output ;
 	prov:used d:baker-1977-case-1573K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1573K dcterms:hasPart d:baker-1977-case-1573K-input ;
 	dcterms:identifier "test_Baker1977__1573K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -8134,19 +8134,19 @@ d:baker-1977-case-1673K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1673K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1673K ;
 	sosa:hasResult d:baker-1977-case-1673K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1673K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1673K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1673K ;
 	sosa:hasResult d:baker-1977-case-1673K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1673K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1673K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1673K ;
 	sosa:hasResult d:baker-1977-case-1673K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1673K-computed-value-concentration dcterms:description "last row of column index 18 = 3.827589e+23, x 1"@en ;
 	qudt:numericValue "382758900000000000000000"^^xsd:double ;
@@ -8175,7 +8175,7 @@ d:baker-1977-case-1673K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1673K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1673K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1673K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "0d9e3b7039760bb0f6fe32121003a7687852464aa1add704be6cec5b23ae6e64" .
 d:baker-1977-case-1673K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -8802,7 +8802,7 @@ d:baker-1977-case-1673K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1673K"@en ;
 	prov:generated d:baker-1977-case-1673K-computed-value-concentration , d:baker-1977-case-1673K-computed-value-radius , d:baker-1977-case-1673K-computed-value-swelling , d:baker-1977-case-1673K-output ;
 	prov:used d:baker-1977-case-1673K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1673K dcterms:hasPart d:baker-1977-case-1673K-input ;
 	dcterms:identifier "test_Baker1977__1673K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -8880,19 +8880,19 @@ d:baker-1977-case-1773K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1773K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1773K ;
 	sosa:hasResult d:baker-1977-case-1773K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1773K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1773K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1773K ;
 	sosa:hasResult d:baker-1977-case-1773K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1773K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1773K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1773K ;
 	sosa:hasResult d:baker-1977-case-1773K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1773K-computed-value-concentration dcterms:description "last row of column index 18 = 3.409537e+23, x 1"@en ;
 	qudt:numericValue "340953700000000000000000"^^xsd:double ;
@@ -8921,7 +8921,7 @@ d:baker-1977-case-1773K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1773K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1773K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1773K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "55f52b2d50ad9177530925b3ecdfa0d970553f821a15a45ec91343a9d12b3a87" .
 d:baker-1977-case-1773K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -9548,7 +9548,7 @@ d:baker-1977-case-1773K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1773K"@en ;
 	prov:generated d:baker-1977-case-1773K-computed-value-concentration , d:baker-1977-case-1773K-computed-value-radius , d:baker-1977-case-1773K-computed-value-swelling , d:baker-1977-case-1773K-output ;
 	prov:used d:baker-1977-case-1773K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1773K dcterms:hasPart d:baker-1977-case-1773K-input ;
 	dcterms:identifier "test_Baker1977__1773K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -9626,19 +9626,19 @@ d:baker-1977-case-1873K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1873K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1873K ;
 	sosa:hasResult d:baker-1977-case-1873K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1873K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1873K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1873K ;
 	sosa:hasResult d:baker-1977-case-1873K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1873K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1873K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1873K ;
 	sosa:hasResult d:baker-1977-case-1873K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1873K-computed-value-concentration dcterms:description "last row of column index 18 = 3.094888e+23, x 1"@en ;
 	qudt:numericValue "309488800000000000000000"^^xsd:double ;
@@ -9667,7 +9667,7 @@ d:baker-1977-case-1873K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1873K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1873K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1873K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a32b3c178bb5ace5feb3127ce8a939bdf1119721691f7459cc286c97d6e91859" .
 d:baker-1977-case-1873K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -10294,7 +10294,7 @@ d:baker-1977-case-1873K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1873K"@en ;
 	prov:generated d:baker-1977-case-1873K-computed-value-concentration , d:baker-1977-case-1873K-computed-value-radius , d:baker-1977-case-1873K-computed-value-swelling , d:baker-1977-case-1873K-output ;
 	prov:used d:baker-1977-case-1873K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1873K dcterms:hasPart d:baker-1977-case-1873K-input ;
 	dcterms:identifier "test_Baker1977__1873K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -10372,19 +10372,19 @@ d:baker-1977-case-1973K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1973K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1973K ;
 	sosa:hasResult d:baker-1977-case-1973K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-1973K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1973K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1973K ;
 	sosa:hasResult d:baker-1977-case-1973K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-1973K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 1973K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-1973K ;
 	sosa:hasResult d:baker-1977-case-1973K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-1973K-computed-value-concentration dcterms:description "last row of column index 18 = 2.855945e+23, x 1"@en ;
 	qudt:numericValue "285594500000000000000000"^^xsd:double ;
@@ -10413,7 +10413,7 @@ d:baker-1977-case-1973K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-1973K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1973K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1973K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "efd54daa91c2144411d4be2d387612ff32c1aece4b692f0b6b463774ea768666" .
 d:baker-1977-case-1973K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -11040,7 +11040,7 @@ d:baker-1977-case-1973K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 1973K"@en ;
 	prov:generated d:baker-1977-case-1973K-computed-value-concentration , d:baker-1977-case-1973K-computed-value-radius , d:baker-1977-case-1973K-computed-value-swelling , d:baker-1977-case-1973K-output ;
 	prov:used d:baker-1977-case-1973K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-1973K dcterms:hasPart d:baker-1977-case-1973K-input ;
 	dcterms:identifier "test_Baker1977__1973K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -11118,19 +11118,19 @@ d:baker-1977-case-2073K-computed-concentration a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 2073K, intragranular bubble concentration"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-2073K ;
 	sosa:hasResult d:baker-1977-case-2073K-computed-value-concentration ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-concentration .
 d:baker-1977-case-2073K-computed-radius a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 2073K, intragranular bubble radius"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-2073K ;
 	sosa:hasResult d:baker-1977-case-2073K-computed-value-radius ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-bubble-radius .
 d:baker-1977-case-2073K-computed-swelling a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 2073K, intragranular gas bubble swelling"@en ;
 	sosa:hasFeatureOfInterest d:baker-1977-sample-2073K ;
 	sosa:hasResult d:baker-1977-case-2073K-computed-value-swelling ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intragranular-gas-bubble-swelling .
 d:baker-1977-case-2073K-computed-value-concentration dcterms:description "last row of column index 18 = 2.74449e+23, x 1"@en ;
 	qudt:numericValue "274449000000000000000000"^^xsd:double ;
@@ -11159,7 +11159,7 @@ d:baker-1977-case-2073K-computed-value-swelling dcterms:description "last row of
 d:baker-1977-case-2073K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 2073K"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__2073K/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a405b49c7559bef15a699ad3bd50334f24a770210aeb93634ba9f415dab5ba49" .
 d:baker-1977-case-2073K-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -11786,7 +11786,7 @@ d:baker-1977-case-2073K-simulation p-plan:correspondsToStep d:baker-1977-simulat
 	skos:prefLabel "simulation, case 2073K"@en ;
 	prov:generated d:baker-1977-case-2073K-computed-value-concentration , d:baker-1977-case-2073K-computed-value-radius , d:baker-1977-case-2073K-computed-value-swelling , d:baker-1977-case-2073K-output ;
 	prov:used d:baker-1977-case-2073K-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:baker-1977-case-2073K dcterms:hasPart d:baker-1977-case-2073K-input ;
 	dcterms:identifier "test_Baker1977__2073K" ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
@@ -11895,17 +11895,16 @@ d:mms-verification dcterms:source "Pizzocri, Barani, Luzzi (2020), J. Nucl. Mate
 	a val:Verification ;
 	skos:prefLabel "MMS verification of the SCIANTIX solvers"@en ;
 	prov:used d:solver-sda-non-quasi-stationary .
-d:sciantix-2.2.1 dcterms:hasPart model:densification , model:gas-diffusion , model:gas-production , model:grain-boundary-micro-cracking , model:grain-boundary-venting , model:grain-growth , model:intergranular-bubble-behavior , model:intragranular-bubble-behaviour , d:solver-sda-non-quasi-stationary ;
+d:sciantix-2.5 dcterms:hasPart model:densification , model:gas-diffusion , model:gas-production , model:grain-boundary-micro-cracking , model:grain-boundary-venting , model:grain-growth , model:intergranular-bubble-behavior , model:intragranular-bubble-behaviour , d:solver-sda-non-quasi-stationary ;
 	dcterms:type "simulation code" ;
 	a val:ScientificComputingTool ;
-	rdfs:comment "Name, version, role, documentation and branch from the key 'software' of case_metadata.jsonld. The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."@en ;
-	skos:prefLabel "SCIANTIX 2.2.1"@en ;
+	rdfs:comment "Version from project() in CMakeLists.txt; the link points to the last commit that changed the code (src/, include/). The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."@en ;
+	skos:prefLabel "SCIANTIX 2.5"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/d011176a0e0c7e44e05d0cd3103646c2b5a589f6> ;
 	ssn-system:hasOperatingRange d:baker-1977-validation-domain ;
 	schema:name "SCIANTIX" ;
 	schema:softwareHelp <https://sciantix.github.io/sciantix-official/models.html> ;
-	schema:softwareVersion "2.2.1" ;
-	nmkos:repositoryBranch "project/NEO4MAT_DIVA" .
+	schema:softwareVersion "2.5" .
 d:solver-sda-non-quasi-stationary dcterms:identifier "iDiffusionSolver=2" ;
 	dcterms:source "src/classes/Solver.C" ;
 	a val:NumericalSolver ;

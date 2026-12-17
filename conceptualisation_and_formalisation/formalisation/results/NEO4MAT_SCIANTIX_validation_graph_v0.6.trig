@@ -5104,7 +5104,7 @@ val:ScientificComputingTool dcterms:source "ASN Guide No. 28, Glossary, 'Scienti
 	rdfs:subClassOf prov:SoftwareAgent , sosa:Sensor , schema:SoftwareApplication , <https://w3id.org/emmo#EMMO_8b66ada5_510c_44bd_a8d8_3c64d301a5e9> ;
 	skos:altLabel "SCT"@en , "code"@en ;
 	skos:definition "SCTs are software performing numerical simulation of physical phenomena. They consist of one or more solvers and may comprise pre- and post-processors."@en ;
-	skos:example "SCIANTIX 2.2.1, branch project/NEO4MAT_DIVA."@en ;
+	skos:example "SCIANTIX 2.5 (d:sciantix-2.5): version from project() in CMakeLists.txt, located at the last commit that changed the code (src/, include/)."@en ;
 	skos:prefLabel "scientific computing tool"@en ;
 	skos:scopeNote "Each individual is an identified version of the tool: the validation process concerns an SCT with an identified version (ASN Guide No. 28, Sec. 3.1) and is specific to that version (Sec. 3.5)."@en .
 val:Simulation dcterms:source "ASN Guide No. 28, Glossary, 'Simulation (numerical)'" ;
@@ -5113,7 +5113,7 @@ val:Simulation dcterms:source "ASN Guide No. 28, Glossary, 'Simulation (numerica
 	rdfs:subClassOf prov:Activity , <https://w3id.org/emmo#EMMO_9335cf09_431f_4613_9dab_ce4ceaca965b> ;
 	skos:altLabel "computerized simulation"@en , "numerical simulation"@en ;
 	skos:definition "Action which implements one or more SCTs, with calculation schemes and input data, to produce numerical results describing the evolution of a physical situation."@en ;
-	skos:example "The run of SCIANTIX 2.2.1 on case test_White2004_4000-1."@en ;
+	skos:example "The run of SCIANTIX 2.5 on case test_White2004_4000-1."@en ;
 	skos:prefLabel "simulation"@en ;
 	skos:scopeNote "One run of the code on one validation case."@en .
 val:SimulationProcedure dcterms:source "ASN Guide No. 28, Sec. 3.3 and Sec. 4" ;
@@ -5209,12 +5209,12 @@ d:case-4000-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4000-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4000-1 ;
 	sosa:hasResult d:case-4000-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4000-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4000-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4000-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "cd04b596e756ad6ecb1f5e94006af0c2a29cd108d888cae52d0feaeeb2e64bf9" .
 d:case-4000-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -5844,7 +5844,7 @@ d:case-4000-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4000-1"@en ;
 	prov:generated d:case-4000-1-computed-value , d:case-4000-1-output ;
 	prov:used d:case-4000-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4000-1 dcterms:hasPart d:case-4000-1-input ;
 	dcterms:identifier "test_White2004_4000-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -5886,12 +5886,12 @@ d:case-4000-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4000-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4000-2 ;
 	sosa:hasResult d:case-4000-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4000-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4000-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4000-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "c9962b84199aa7c97ab91942667433bb26fba08849d2f0f562048ac44facc44d" .
 d:case-4000-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -6521,7 +6521,7 @@ d:case-4000-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4000-2"@en ;
 	prov:generated d:case-4000-2-computed-value , d:case-4000-2-output ;
 	prov:used d:case-4000-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4000-2 dcterms:hasPart d:case-4000-2-input ;
 	dcterms:identifier "test_White2004_4000-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -6563,12 +6563,12 @@ d:case-4000-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4000-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4000-3 ;
 	sosa:hasResult d:case-4000-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4000-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4000-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4000-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "0efe91118767f3cd16f3b5ff29a8b86885e81d71412f4e08c342f02788f1a3dc" .
 d:case-4000-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -7198,7 +7198,7 @@ d:case-4000-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4000-3"@en ;
 	prov:generated d:case-4000-3-computed-value , d:case-4000-3-output ;
 	prov:used d:case-4000-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4000-3 dcterms:hasPart d:case-4000-3-input ;
 	dcterms:identifier "test_White2004_4000-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -7240,12 +7240,12 @@ d:case-4000-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4000-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4000-4 ;
 	sosa:hasResult d:case-4000-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4000-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4000-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4000-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "7699d942f42791e40292999295c2e48f2c53502fccf7e002c7d333a8c2a75cdd" .
 d:case-4000-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -7875,7 +7875,7 @@ d:case-4000-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4000-4"@en ;
 	prov:generated d:case-4000-4-computed-value , d:case-4000-4-output ;
 	prov:used d:case-4000-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4000-4 dcterms:hasPart d:case-4000-4-input ;
 	dcterms:identifier "test_White2004_4000-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -7917,12 +7917,12 @@ d:case-4000-5-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4000-5"@en ;
 	sosa:hasFeatureOfInterest d:sample-4000-5 ;
 	sosa:hasResult d:case-4000-5-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4000-5-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4000-5"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4000-5/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "740248226af9818bf8e56ebdb6bcccd886d25608d63ea2b77f029c97e2de7aa7" .
 d:case-4000-5-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -8552,7 +8552,7 @@ d:case-4000-5-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4000-5"@en ;
 	prov:generated d:case-4000-5-computed-value , d:case-4000-5-output ;
 	prov:used d:case-4000-5-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4000-5 dcterms:hasPart d:case-4000-5-input ;
 	dcterms:identifier "test_White2004_4000-5" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -8594,12 +8594,12 @@ d:case-4004-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4004-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4004-1 ;
 	sosa:hasResult d:case-4004-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4004-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4004-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4004-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "79e0df89b6dd441b5bf59fcb0f0ebc767dcd330c25374565bd8f58cc6fbd14bf" .
 d:case-4004-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -9229,7 +9229,7 @@ d:case-4004-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4004-1"@en ;
 	prov:generated d:case-4004-1-computed-value , d:case-4004-1-output ;
 	prov:used d:case-4004-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4004-1 dcterms:hasPart d:case-4004-1-input ;
 	dcterms:identifier "test_White2004_4004-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -9271,12 +9271,12 @@ d:case-4004-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4004-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4004-2 ;
 	sosa:hasResult d:case-4004-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4004-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4004-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4004-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "2cd97141e1af652249209706934efb0a59fbc0457efd7e46a55861555c63f550" .
 d:case-4004-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -9906,7 +9906,7 @@ d:case-4004-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4004-2"@en ;
 	prov:generated d:case-4004-2-computed-value , d:case-4004-2-output ;
 	prov:used d:case-4004-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4004-2 dcterms:hasPart d:case-4004-2-input ;
 	dcterms:identifier "test_White2004_4004-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -9948,12 +9948,12 @@ d:case-4004-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4004-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4004-3 ;
 	sosa:hasResult d:case-4004-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4004-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4004-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4004-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a400a9789938ccc0be856a2f6ea31a536a332f49e358e6d2f406c8411c66dcf2" .
 d:case-4004-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -10583,7 +10583,7 @@ d:case-4004-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4004-3"@en ;
 	prov:generated d:case-4004-3-computed-value , d:case-4004-3-output ;
 	prov:used d:case-4004-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4004-3 dcterms:hasPart d:case-4004-3-input ;
 	dcterms:identifier "test_White2004_4004-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -10625,12 +10625,12 @@ d:case-4004-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4004-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4004-4 ;
 	sosa:hasResult d:case-4004-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4004-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4004-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4004-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a9e09cd6744374079feff2f0d144c87b30d73d7b08fdc7cdbc4c3104db451b80" .
 d:case-4004-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -11260,7 +11260,7 @@ d:case-4004-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4004-4"@en ;
 	prov:generated d:case-4004-4-computed-value , d:case-4004-4-output ;
 	prov:used d:case-4004-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4004-4 dcterms:hasPart d:case-4004-4-input ;
 	dcterms:identifier "test_White2004_4004-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -11302,12 +11302,12 @@ d:case-4004-5-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4004-5"@en ;
 	sosa:hasFeatureOfInterest d:sample-4004-5 ;
 	sosa:hasResult d:case-4004-5-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4004-5-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4004-5"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4004-5/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "3493ab0214e81059b0f3d9658938255df13901a9f2807a0926c87a6bdd18ab58" .
 d:case-4004-5-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -11937,7 +11937,7 @@ d:case-4004-5-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4004-5"@en ;
 	prov:generated d:case-4004-5-computed-value , d:case-4004-5-output ;
 	prov:used d:case-4004-5-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4004-5 dcterms:hasPart d:case-4004-5-input ;
 	dcterms:identifier "test_White2004_4004-5" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -11979,12 +11979,12 @@ d:case-4004-6-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4004-6"@en ;
 	sosa:hasFeatureOfInterest d:sample-4004-6 ;
 	sosa:hasResult d:case-4004-6-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4004-6-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4004-6"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4004-6/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a8c997949da32c6763234604d996949b13dce55ffb07e6d69903fe05412d827a" .
 d:case-4004-6-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -12614,7 +12614,7 @@ d:case-4004-6-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4004-6"@en ;
 	prov:generated d:case-4004-6-computed-value , d:case-4004-6-output ;
 	prov:used d:case-4004-6-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4004-6 dcterms:hasPart d:case-4004-6-input ;
 	dcterms:identifier "test_White2004_4004-6" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -12656,12 +12656,12 @@ d:case-4005-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4005-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4005-1 ;
 	sosa:hasResult d:case-4005-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4005-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4005-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4005-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "9c217e8e69b559329ca6cc63ca79b3983c9354610f4775fe1932cddb6c573802" .
 d:case-4005-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -13291,7 +13291,7 @@ d:case-4005-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4005-1"@en ;
 	prov:generated d:case-4005-1-computed-value , d:case-4005-1-output ;
 	prov:used d:case-4005-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4005-1 dcterms:hasPart d:case-4005-1-input ;
 	dcterms:identifier "test_White2004_4005-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -13333,12 +13333,12 @@ d:case-4005-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4005-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4005-2 ;
 	sosa:hasResult d:case-4005-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4005-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4005-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4005-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "7c22b9ab61d4f2869eee333eee8f4a1f653c019696402b72fe757e31a2d798a2" .
 d:case-4005-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -13968,7 +13968,7 @@ d:case-4005-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4005-2"@en ;
 	prov:generated d:case-4005-2-computed-value , d:case-4005-2-output ;
 	prov:used d:case-4005-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4005-2 dcterms:hasPart d:case-4005-2-input ;
 	dcterms:identifier "test_White2004_4005-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -14010,12 +14010,12 @@ d:case-4005-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4005-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4005-3 ;
 	sosa:hasResult d:case-4005-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4005-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4005-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4005-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "0de578334891696877d7ff1df20ad297828e89d862feae4cb5f8fb74f2c59132" .
 d:case-4005-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -14645,7 +14645,7 @@ d:case-4005-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4005-3"@en ;
 	prov:generated d:case-4005-3-computed-value , d:case-4005-3-output ;
 	prov:used d:case-4005-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4005-3 dcterms:hasPart d:case-4005-3-input ;
 	dcterms:identifier "test_White2004_4005-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -14687,12 +14687,12 @@ d:case-4005-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4005-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4005-4 ;
 	sosa:hasResult d:case-4005-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4005-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4005-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4005-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a7ef6d031c6d76878b3b11e4f53533b43afd136b5a9cd2f0097381ffdfe9d896" .
 d:case-4005-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -15322,7 +15322,7 @@ d:case-4005-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4005-4"@en ;
 	prov:generated d:case-4005-4-computed-value , d:case-4005-4-output ;
 	prov:used d:case-4005-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4005-4 dcterms:hasPart d:case-4005-4-input ;
 	dcterms:identifier "test_White2004_4005-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -15364,12 +15364,12 @@ d:case-4005-5-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4005-5"@en ;
 	sosa:hasFeatureOfInterest d:sample-4005-5 ;
 	sosa:hasResult d:case-4005-5-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4005-5-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4005-5"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4005-5/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "d87472e25644622ca46f2e6610de364daf7359f2a951dd6fa127b0651d4c4284" .
 d:case-4005-5-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -15999,7 +15999,7 @@ d:case-4005-5-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4005-5"@en ;
 	prov:generated d:case-4005-5-computed-value , d:case-4005-5-output ;
 	prov:used d:case-4005-5-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4005-5 dcterms:hasPart d:case-4005-5-input ;
 	dcterms:identifier "test_White2004_4005-5" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -16041,12 +16041,12 @@ d:case-4064-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4064-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4064-1 ;
 	sosa:hasResult d:case-4064-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4064-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4064-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "3e9db686f33e42969fee6316905f19f98ccd54015b5a70179701c304c959f95c" .
 d:case-4064-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -16676,7 +16676,7 @@ d:case-4064-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4064-1"@en ;
 	prov:generated d:case-4064-1-computed-value , d:case-4064-1-output ;
 	prov:used d:case-4064-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4064-1 dcterms:hasPart d:case-4064-1-input ;
 	dcterms:identifier "test_White2004_4064-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -16718,12 +16718,12 @@ d:case-4064-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4064-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4064-2 ;
 	sosa:hasResult d:case-4064-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4064-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4064-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "829438364c8f99b6fd646201e0dcb01513e8ddb0ae075a56a656542d9115eec8" .
 d:case-4064-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -17353,7 +17353,7 @@ d:case-4064-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4064-2"@en ;
 	prov:generated d:case-4064-2-computed-value , d:case-4064-2-output ;
 	prov:used d:case-4064-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4064-2 dcterms:hasPart d:case-4064-2-input ;
 	dcterms:identifier "test_White2004_4064-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -17395,12 +17395,12 @@ d:case-4064-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4064-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4064-3 ;
 	sosa:hasResult d:case-4064-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4064-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4064-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "3348e8289b26aef4b70fee401df3d8e7610b736a0e38465d1119b5c19caa42c5" .
 d:case-4064-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -18030,7 +18030,7 @@ d:case-4064-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4064-3"@en ;
 	prov:generated d:case-4064-3-computed-value , d:case-4064-3-output ;
 	prov:used d:case-4064-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4064-3 dcterms:hasPart d:case-4064-3-input ;
 	dcterms:identifier "test_White2004_4064-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -18072,12 +18072,12 @@ d:case-4064-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4064-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4064-4 ;
 	sosa:hasResult d:case-4064-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4064-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4064-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "2e72da78132cea12be8664363fda1dfb4747b407afe13f1f63d3963be9a6e5fd" .
 d:case-4064-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -18707,7 +18707,7 @@ d:case-4064-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4064-4"@en ;
 	prov:generated d:case-4064-4-computed-value , d:case-4064-4-output ;
 	prov:used d:case-4064-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4064-4 dcterms:hasPart d:case-4064-4-input ;
 	dcterms:identifier "test_White2004_4064-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -18749,12 +18749,12 @@ d:case-4064-5-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4064-5"@en ;
 	sosa:hasFeatureOfInterest d:sample-4064-5 ;
 	sosa:hasResult d:case-4064-5-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4064-5-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4064-5"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-5/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "460e2ece3f777d6852c368bf31f8b27436ce11cd8e92756f04f456ffb9888eee" .
 d:case-4064-5-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -19384,7 +19384,7 @@ d:case-4064-5-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4064-5"@en ;
 	prov:generated d:case-4064-5-computed-value , d:case-4064-5-output ;
 	prov:used d:case-4064-5-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4064-5 dcterms:hasPart d:case-4064-5-input ;
 	dcterms:identifier "test_White2004_4064-5" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -19426,12 +19426,12 @@ d:case-4065-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4065-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4065-1 ;
 	sosa:hasResult d:case-4065-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4065-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4065-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4065-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "af7df29d5a7de90098996435849d7fa00edbb1b0bbcbf0d7d826116063d5e844" .
 d:case-4065-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -20061,7 +20061,7 @@ d:case-4065-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4065-1"@en ;
 	prov:generated d:case-4065-1-computed-value , d:case-4065-1-output ;
 	prov:used d:case-4065-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4065-1 dcterms:hasPart d:case-4065-1-input ;
 	dcterms:identifier "test_White2004_4065-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -20103,12 +20103,12 @@ d:case-4065-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4065-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4065-2 ;
 	sosa:hasResult d:case-4065-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4065-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4065-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4065-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "dc9f5a06ccac8939b859f7127d5c655883cc7a614e1d07c65804cddd7d8e4d5a" .
 d:case-4065-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -20738,7 +20738,7 @@ d:case-4065-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4065-2"@en ;
 	prov:generated d:case-4065-2-computed-value , d:case-4065-2-output ;
 	prov:used d:case-4065-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4065-2 dcterms:hasPart d:case-4065-2-input ;
 	dcterms:identifier "test_White2004_4065-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -20780,12 +20780,12 @@ d:case-4065-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4065-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4065-3 ;
 	sosa:hasResult d:case-4065-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4065-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4065-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4065-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "3ec81d27f26423a099e58a8e71f7b220e2b06b66b335152bf3796dc053806951" .
 d:case-4065-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -21415,7 +21415,7 @@ d:case-4065-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4065-3"@en ;
 	prov:generated d:case-4065-3-computed-value , d:case-4065-3-output ;
 	prov:used d:case-4065-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4065-3 dcterms:hasPart d:case-4065-3-input ;
 	dcterms:identifier "test_White2004_4065-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -21457,12 +21457,12 @@ d:case-4065-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4065-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4065-4 ;
 	sosa:hasResult d:case-4065-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4065-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4065-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4065-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "db102c50172da9064f3147759334566ce6b928ce7e43569b49ed42f9d47d06a3" .
 d:case-4065-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -22092,7 +22092,7 @@ d:case-4065-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4065-4"@en ;
 	prov:generated d:case-4065-4-computed-value , d:case-4065-4-output ;
 	prov:used d:case-4065-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4065-4 dcterms:hasPart d:case-4065-4-input ;
 	dcterms:identifier "test_White2004_4065-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -22134,12 +22134,12 @@ d:case-4065-5-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4065-5"@en ;
 	sosa:hasFeatureOfInterest d:sample-4065-5 ;
 	sosa:hasResult d:case-4065-5-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4065-5-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4065-5"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4065-5/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "e5a97956efeba3361d5cb515ee6e70382e8cc2c6fa5163f389b1c13b0dfd80b7" .
 d:case-4065-5-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -22769,7 +22769,7 @@ d:case-4065-5-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4065-5"@en ;
 	prov:generated d:case-4065-5-computed-value , d:case-4065-5-output ;
 	prov:used d:case-4065-5-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4065-5 dcterms:hasPart d:case-4065-5-input ;
 	dcterms:identifier "test_White2004_4065-5" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -22811,12 +22811,12 @@ d:case-4135-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4135-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4135-1 ;
 	sosa:hasResult d:case-4135-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4135-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4135-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4135-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "112b6fc5106fd06b265ccf02781e5a3035447c09213a7443b78d2a78f1cf7622" .
 d:case-4135-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -23446,7 +23446,7 @@ d:case-4135-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4135-1"@en ;
 	prov:generated d:case-4135-1-computed-value , d:case-4135-1-output ;
 	prov:used d:case-4135-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4135-1 dcterms:hasPart d:case-4135-1-input ;
 	dcterms:identifier "test_White2004_4135-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -23488,12 +23488,12 @@ d:case-4135-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4135-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4135-2 ;
 	sosa:hasResult d:case-4135-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4135-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4135-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4135-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a9d528fb201c203281c09b481429a6472e40581113cb379aac741b7bf260689f" .
 d:case-4135-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -24123,7 +24123,7 @@ d:case-4135-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4135-2"@en ;
 	prov:generated d:case-4135-2-computed-value , d:case-4135-2-output ;
 	prov:used d:case-4135-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4135-2 dcterms:hasPart d:case-4135-2-input ;
 	dcterms:identifier "test_White2004_4135-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -24165,12 +24165,12 @@ d:case-4135-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4135-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4135-3 ;
 	sosa:hasResult d:case-4135-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4135-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4135-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4135-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "bbdf6d554da8b4a9e059c3167a9193f89ccf3d2520a6bc514266d47f0f8117c3" .
 d:case-4135-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -24800,7 +24800,7 @@ d:case-4135-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4135-3"@en ;
 	prov:generated d:case-4135-3-computed-value , d:case-4135-3-output ;
 	prov:used d:case-4135-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4135-3 dcterms:hasPart d:case-4135-3-input ;
 	dcterms:identifier "test_White2004_4135-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -24842,12 +24842,12 @@ d:case-4136-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4136-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4136-1 ;
 	sosa:hasResult d:case-4136-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4136-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4136-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4136-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "c9a134d7d987eb6dca491da46d5033d46c1ec81faf3f1b894238d66362e044b4" .
 d:case-4136-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -25477,7 +25477,7 @@ d:case-4136-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4136-1"@en ;
 	prov:generated d:case-4136-1-computed-value , d:case-4136-1-output ;
 	prov:used d:case-4136-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4136-1 dcterms:hasPart d:case-4136-1-input ;
 	dcterms:identifier "test_White2004_4136-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -25519,12 +25519,12 @@ d:case-4136-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4136-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4136-2 ;
 	sosa:hasResult d:case-4136-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4136-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4136-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4136-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "2004d21ce5b8e3f032e786fcb5a4c2233074436af19e4bb860c50cffc2d4b8c9" .
 d:case-4136-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -26154,7 +26154,7 @@ d:case-4136-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4136-2"@en ;
 	prov:generated d:case-4136-2-computed-value , d:case-4136-2-output ;
 	prov:used d:case-4136-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4136-2 dcterms:hasPart d:case-4136-2-input ;
 	dcterms:identifier "test_White2004_4136-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -26196,12 +26196,12 @@ d:case-4136-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4136-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4136-3 ;
 	sosa:hasResult d:case-4136-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4136-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4136-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4136-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "0749ee0100942c059f445ab848bcf7a5cb315d0aa9624d5503c28fd0542f7eed" .
 d:case-4136-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -26831,7 +26831,7 @@ d:case-4136-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4136-3"@en ;
 	prov:generated d:case-4136-3-computed-value , d:case-4136-3-output ;
 	prov:used d:case-4136-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4136-3 dcterms:hasPart d:case-4136-3-input ;
 	dcterms:identifier "test_White2004_4136-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -26873,12 +26873,12 @@ d:case-4136-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4136-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4136-4 ;
 	sosa:hasResult d:case-4136-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4136-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4136-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4136-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "c22ab19487846f0fbdc0a7c3af513acf2b3a2ad0edead33e7435f9679ecb8b49" .
 d:case-4136-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -27508,7 +27508,7 @@ d:case-4136-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4136-4"@en ;
 	prov:generated d:case-4136-4-computed-value , d:case-4136-4-output ;
 	prov:used d:case-4136-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4136-4 dcterms:hasPart d:case-4136-4-input ;
 	dcterms:identifier "test_White2004_4136-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -27550,12 +27550,12 @@ d:case-4140-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4140-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4140-1 ;
 	sosa:hasResult d:case-4140-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4140-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4140-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4140-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "ab12c2068dc491e459c855094dd21e63126c0a0ab530f817bc301b1982460cac" .
 d:case-4140-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -28185,7 +28185,7 @@ d:case-4140-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4140-1"@en ;
 	prov:generated d:case-4140-1-computed-value , d:case-4140-1-output ;
 	prov:used d:case-4140-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4140-1 dcterms:hasPart d:case-4140-1-input ;
 	dcterms:identifier "test_White2004_4140-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -28227,12 +28227,12 @@ d:case-4140-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4140-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4140-2 ;
 	sosa:hasResult d:case-4140-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4140-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4140-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4140-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "22410df76fa6576f7e408a55d248f745caf67abc7666397cd336d898553660b8" .
 d:case-4140-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -28862,7 +28862,7 @@ d:case-4140-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4140-2"@en ;
 	prov:generated d:case-4140-2-computed-value , d:case-4140-2-output ;
 	prov:used d:case-4140-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4140-2 dcterms:hasPart d:case-4140-2-input ;
 	dcterms:identifier "test_White2004_4140-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -28904,12 +28904,12 @@ d:case-4162-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4162-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4162-1 ;
 	sosa:hasResult d:case-4162-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4162-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4162-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4162-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "72f5d1059943883aa0a42873c199ef38864066bc5e18a81ef900e422a3a3d79b" .
 d:case-4162-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -29539,7 +29539,7 @@ d:case-4162-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4162-1"@en ;
 	prov:generated d:case-4162-1-computed-value , d:case-4162-1-output ;
 	prov:used d:case-4162-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4162-1 dcterms:hasPart d:case-4162-1-input ;
 	dcterms:identifier "test_White2004_4162-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -29581,12 +29581,12 @@ d:case-4162-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4162-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4162-2 ;
 	sosa:hasResult d:case-4162-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4162-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4162-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4162-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "d66d82b86d2f55c599e50bd508d431127155714485731897b47317cf43ed5d98" .
 d:case-4162-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -30216,7 +30216,7 @@ d:case-4162-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4162-2"@en ;
 	prov:generated d:case-4162-2-computed-value , d:case-4162-2-output ;
 	prov:used d:case-4162-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4162-2 dcterms:hasPart d:case-4162-2-input ;
 	dcterms:identifier "test_White2004_4162-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -30258,12 +30258,12 @@ d:case-4162-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4162-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4162-3 ;
 	sosa:hasResult d:case-4162-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4162-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4162-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4162-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "97a8da558a7a13be89042dedf002f430920a33b0a7a521fffbbe3d2241aff15a" .
 d:case-4162-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -30893,7 +30893,7 @@ d:case-4162-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4162-3"@en ;
 	prov:generated d:case-4162-3-computed-value , d:case-4162-3-output ;
 	prov:used d:case-4162-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4162-3 dcterms:hasPart d:case-4162-3-input ;
 	dcterms:identifier "test_White2004_4162-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -30935,12 +30935,12 @@ d:case-4162-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4162-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4162-4 ;
 	sosa:hasResult d:case-4162-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4162-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4162-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4162-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "f31c9a1ba48345f0411e4ceb8aa4352e3cfc4a8b141aed15fba132daf38b3a6c" .
 d:case-4162-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -31570,7 +31570,7 @@ d:case-4162-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4162-4"@en ;
 	prov:generated d:case-4162-4-computed-value , d:case-4162-4-output ;
 	prov:used d:case-4162-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4162-4 dcterms:hasPart d:case-4162-4-input ;
 	dcterms:identifier "test_White2004_4162-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -31612,12 +31612,12 @@ d:case-4163-1-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4163-1"@en ;
 	sosa:hasFeatureOfInterest d:sample-4163-1 ;
 	sosa:hasResult d:case-4163-1-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4163-1-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4163-1"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4163-1/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "d8874718fba9c29285c3a8aedb7dad4f3487382d69a50f6ff3ea7c8be09aff1c" .
 d:case-4163-1-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -32247,7 +32247,7 @@ d:case-4163-1-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4163-1"@en ;
 	prov:generated d:case-4163-1-computed-value , d:case-4163-1-output ;
 	prov:used d:case-4163-1-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4163-1 dcterms:hasPart d:case-4163-1-input ;
 	dcterms:identifier "test_White2004_4163-1" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -32289,12 +32289,12 @@ d:case-4163-2-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4163-2"@en ;
 	sosa:hasFeatureOfInterest d:sample-4163-2 ;
 	sosa:hasResult d:case-4163-2-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4163-2-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4163-2"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4163-2/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "d3a36145bdffa1b4de4cc6b51d5452d4bb81f8f7e1bcc639ceb52b83f9b732be" .
 d:case-4163-2-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -32924,7 +32924,7 @@ d:case-4163-2-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4163-2"@en ;
 	prov:generated d:case-4163-2-computed-value , d:case-4163-2-output ;
 	prov:used d:case-4163-2-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4163-2 dcterms:hasPart d:case-4163-2-input ;
 	dcterms:identifier "test_White2004_4163-2" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -32966,12 +32966,12 @@ d:case-4163-3-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4163-3"@en ;
 	sosa:hasFeatureOfInterest d:sample-4163-3 ;
 	sosa:hasResult d:case-4163-3-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4163-3-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4163-3"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4163-3/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "7a82b227d32ef7f3ad1baf489d679d9a5f9403831ce409a2584a569829b7605e" .
 d:case-4163-3-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -33601,7 +33601,7 @@ d:case-4163-3-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4163-3"@en ;
 	prov:generated d:case-4163-3-computed-value , d:case-4163-3-output ;
 	prov:used d:case-4163-3-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4163-3 dcterms:hasPart d:case-4163-3-input ;
 	dcterms:identifier "test_White2004_4163-3" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -33643,12 +33643,12 @@ d:case-4163-4-computed a val:ComputedObservation ;
 	skos:prefLabel "calculation, case 4163-4"@en ;
 	sosa:hasFeatureOfInterest d:sample-4163-4 ;
 	sosa:hasResult d:case-4163-4-computed-value ;
-	sosa:madeBySensor d:sciantix-2.2.1 ;
+	sosa:madeBySensor d:sciantix-2.5 ;
 	sosa:observedProperty sciantix-variable:state_variable:intergranular-gas-swelling .
 d:case-4163-4-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 4163-4"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4163-4/output_gold.txt> ;
-	prov:wasAttributedTo d:sciantix-2.2.1 ;
+	prov:wasAttributedTo d:sciantix-2.5 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "45d9a5e27648f3b311fb31a3295936b1fc7e853cd10d8671753c8c917a8671c5" .
 d:case-4163-4-ic-0 dcterms:description "initial grain radius (m)" ;
@@ -34278,7 +34278,7 @@ d:case-4163-4-simulation p-plan:correspondsToStep d:simulation-procedure ;
 	skos:prefLabel "simulation, case 4163-4"@en ;
 	prov:generated d:case-4163-4-computed-value , d:case-4163-4-output ;
 	prov:used d:case-4163-4-input ;
-	prov:wasAssociatedWith d:sciantix-2.2.1 .
+	prov:wasAssociatedWith d:sciantix-2.5 .
 d:case-4163-4 dcterms:hasPart d:case-4163-4-input ;
 	dcterms:identifier "test_White2004_4163-4" ;
 	dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> , <https://www.oecd-nea.org/tools/abstract/detail/nea-1705> ;
@@ -34432,17 +34432,16 @@ d:sample-4163-3 dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> ;
 d:sample-4163-4 dcterms:source <https://doi.org/10.1016/j.jnucmat.2003.10.008> ;
 	a sosa:Sample ;
 	skos:prefLabel "fuel sample, case 4163-4"@en .
-d:sciantix-2.2.1 dcterms:hasPart model:densification , model:gas-diffusion , model:gas-production , model:grain-boundary-micro-cracking , model:grain-boundary-venting , model:grain-growth , model:intergranular-bubble-behavior , model:intragranular-bubble-behaviour , d:solver-sda-non-quasi-stationary ;
+d:sciantix-2.5 dcterms:hasPart model:densification , model:gas-diffusion , model:gas-production , model:grain-boundary-micro-cracking , model:grain-boundary-venting , model:grain-growth , model:intergranular-bubble-behavior , model:intragranular-bubble-behaviour , d:solver-sda-non-quasi-stationary ;
 	dcterms:type "simulation code" ;
 	a val:ScientificComputingTool ;
-	rdfs:comment "Name, version, role, documentation and branch from the key 'software' of case_metadata.jsonld. The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."@en ;
-	skos:prefLabel "SCIANTIX 2.2.1"@en ;
+	rdfs:comment "Version from project() in CMakeLists.txt; the link points to the last commit that changed the code (src/, include/). The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."@en ;
+	skos:prefLabel "SCIANTIX 2.5"@en ;
 	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/d011176a0e0c7e44e05d0cd3103646c2b5a589f6> ;
 	ssn-system:hasOperatingRange d:white-2004-validation-domain ;
 	schema:name "SCIANTIX" ;
 	schema:softwareHelp <https://sciantix.github.io/sciantix-official/models.html> ;
-	schema:softwareVersion "2.2.1" ;
-	nmkos:repositoryBranch "project/NEO4MAT_DIVA" .
+	schema:softwareVersion "2.5" .
 d:simulation-procedure dcterms:description "Run of the code on the case."@en ;
 	dcterms:source "runTesting.sh / testing.runner" ;
 	p-plan:isStepOfPlan d:validation-procedure ;

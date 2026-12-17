@@ -44,8 +44,19 @@ from testing.core.semantic import dataset as ds
 from testing.core.semantic.dataset import CODE_METADATA, Dataset, Observable
 from testing.core.semantic.variable_metadata_export import unit_uri, _SETTING_MODEL_MAP
 
-_SCIANTIX_VERSION = "2.2.1"
-_PROJECT_BRANCH = "project/NEO4MAT_DIVA"
+def _sciantix_version() -> str:
+    """Version of the code, from ``project(sciantix VERSION x)`` in
+    CMakeLists.txt (the one printed by sciantix.x --version)."""
+    path = os.path.join(os.path.dirname(ds.VALIDATION_ROOT), "CMakeLists.txt")
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            m = re.search(r"project\s*\(\s*sciantix\s+VERSION\s+([0-9][0-9.]*)", handle.read(), re.I)
+    except OSError:
+        m = None
+    return m.group(1) if m else "unknown"
+
+
+_SCIANTIX_VERSION = _sciantix_version()
 _SCT = f"d:sciantix-{_SCIANTIX_VERSION}"
 _SOLVER = "d:solver-sda-non-quasi-stationary"
 _INPUT_FILES = {
@@ -499,10 +510,11 @@ class _Export:
                   "last commit; export again after committing.")
         return _last_commit(rel)
 
-    def ref(self, cwd: str = None) -> str:
-        """Commit of the code (src/, include/): the version of SCIANTIX."""
+    def ref(self, cwd: str = None) -> Optional[str]:
+        """Commit of the code (src/, include/): the version of SCIANTIX, or
+        None outside git (the link is then left out)."""
         return self.commit_of(os.path.join(REPO_ROOT, "src"),
-                              os.path.join(REPO_ROOT, "include")) or _PROJECT_BRANCH
+                              os.path.join(REPO_ROOT, "include"))
 
     def group_path(self, path: str) -> str:
         return os.path.join(self.d.root, path)
@@ -983,11 +995,10 @@ def _validation_nodes(e: _Export, case_ids: List[str], ref: str,
             "schema:softwareVersion": _SCIANTIX_VERSION,
             "dcterms:type": "simulation code",
             "schema:softwareHelp": _ref("https://sciantix.github.io/sciantix-official/models.html"),
-            "nmkos:repositoryBranch": _PROJECT_BRANCH,
             "prov:atLocation": e.tree(ref, None),
             "dcterms:hasPart": [_ref(m) for m, _ in models] + [_ref(_SOLVER)],
             "ssn-system:hasOperatingRange": _ref(domain),
-            "rdfs:comment": _en("Name, version, role, documentation and branch from the key 'software' of case_metadata.jsonld. The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."),
+            "rdfs:comment": _en("Version from project() in CMakeLists.txt; the link points to the last commit that changed the code (src/, include/). The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."),
         },
     ]
     for m, title in models:
@@ -1097,7 +1108,7 @@ def main(argv=None) -> int:
     d = ds.load(args.group)
     n = export_dataset(d)
     print(f"Exported {n} case(s) of validation/{args.group}, measurements and shared part "
-          f"(code at commit {_Export(d).ref()[:12]}).")
+          f"(SCIANTIX {_SCIANTIX_VERSION}, code at commit {(_Export(d).ref() or 'unknown')[:12]}).")
     return 0
 
 

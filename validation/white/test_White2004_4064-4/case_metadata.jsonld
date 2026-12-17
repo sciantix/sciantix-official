@@ -59,7 +59,7 @@
         "@language": "en"
       },
       "prov:wasAssociatedWith": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "prov:used": {
         "@id": "d:case-4064-4-input"
@@ -90,7 +90,7 @@
         "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
       },
       "sosa:madeBySensor": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "sosa:hasResult": {
         "@id": "d:case-4064-4-computed-value"
@@ -159,7 +159,7 @@
       "schema:contentUrl": "output_gold.txt",
       "nmkos:sha256": "2e72da78132cea12be8664363fda1dfb4747b407afe13f1f63d3963be9a6e5fd",
       "prov:wasAttributedTo": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "prov:atLocation": {
         "@id": "https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-4/output_gold.txt"

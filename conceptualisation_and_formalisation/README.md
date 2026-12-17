@@ -61,7 +61,7 @@ python3 scripts/draw_view.py                        # figures -> results/figures
 
 GraphDB: one file per dataset, `formalisation/results/NEO4MAT_SCIANTIX_validation_graph_v0.6.trig` (White) or `formalisation/results/baker/NEO4MAT_SCIANTIX_validation_graph_baker.trig`. Repository with ruleset RDFS (Optimized); the vocabularies are already in named graphs.
 
-Expected results (SCIANTIX 2.5, 17/12/2026): White 43/43 PASS; 47 490 triples (TBox + 91 JSON-LD files); 817 + 32 triples from the rules; 86 observations; CQ5 33 satisfactory, 10 unsatisfactory (measured swelling times 2, as in `parity_plot.py`). Baker: 15 245 triples (TBox + 23 JSON-LD files); 513 + 32 triples from the rules; 27 + 27 observations; CQ5 27 satisfactory.
+Expected results (SCIANTIX 2.5, 17/12/2026): White 43/43 PASS; 47 446 triples (TBox + 91 JSON-LD files); 817 + 32 triples from the rules; 86 observations; CQ5 33 satisfactory, 10 unsatisfactory (measured swelling times 2, as in `parity_plot.py`). Baker: 15 237 triples (TBox + 23 JSON-LD files); 513 + 32 triples from the rules; 27 + 27 observations; CQ5 27 satisfactory.
 
 ## SCIANTIX files changed (for porting)
 

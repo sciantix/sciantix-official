@@ -149,7 +149,7 @@ val:Simulation a rdfs:Class ;
     skos:altLabel   "numerical simulation"@en , "computerized simulation"@en ;
     skos:definition "Action which implements one or more SCTs, with calculation schemes and input data, to produce numerical results describing the evolution of a physical situation."@en ;
     skos:scopeNote  "One run of the code on one validation case."@en ;
-    skos:example    "The run of SCIANTIX 2.2.1 on case test_White2004_4000-1."@en ;
+    skos:example    "The run of SCIANTIX 2.5 on case test_White2004_4000-1."@en ;
     rdfs:comment    "INIS descriptor COMPUTERIZED SIMULATION: 'Computer calculated representation of a process, device or concept in mathematical form.'"@en ;
     dcterms:source  "ASN Guide No. 28, Glossary, 'Simulation (numerical)'" .
 
@@ -314,7 +314,7 @@ val:ScientificComputingTool a rdfs:Class ;
     skos:altLabel   "SCT"@en , "code"@en ;
     skos:definition "SCTs are software performing numerical simulation of physical phenomena. They consist of one or more solvers and may comprise pre- and post-processors."@en ;
     skos:scopeNote  "Each individual is an identified version of the tool: the validation process concerns an SCT with an identified version (ASN Guide No. 28, Sec. 3.1) and is specific to that version (Sec. 3.5)."@en ;
-    skos:example    "SCIANTIX 2.2.1, branch project/NEO4MAT_DIVA."@en ;
+    skos:example    "SCIANTIX 2.5 (d:sciantix-2.5): version from project() in CMakeLists.txt, located at the last commit that changed the code (src/, include/)."@en ;
     rdfs:comment    "ASN definition, first two sentences."@en ;
     dcterms:source  "ASN Guide No. 28, Glossary, 'Scientific computing tool (SCT)'" .
 

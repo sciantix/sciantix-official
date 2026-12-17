@@ -221,19 +221,18 @@
       }
     },
     {
-      "@id": "d:sciantix-2.2.1",
+      "@id": "d:sciantix-2.5",
       "@type": "val:ScientificComputingTool",
       "skos:prefLabel": {
-        "@value": "SCIANTIX 2.2.1",
+        "@value": "SCIANTIX 2.5",
         "@language": "en"
       },
       "schema:name": "SCIANTIX",
-      "schema:softwareVersion": "2.2.1",
+      "schema:softwareVersion": "2.5",
       "dcterms:type": "simulation code",
       "schema:softwareHelp": {
         "@id": "https://sciantix.github.io/sciantix-official/models.html"
       },
-      "nmkos:repositoryBranch": "project/NEO4MAT_DIVA",
       "prov:atLocation": {
         "@id": "https://github.com/sciantix/sciantix-official/tree/d011176a0e0c7e44e05d0cd3103646c2b5a589f6"
       },
@@ -270,7 +269,7 @@
         "@id": "d:white-2004-validation-domain"
       },
       "rdfs:comment": {
-        "@value": "Name, version, role, documentation and branch from the key 'software' of case_metadata.jsonld. The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases.",
+        "@value": "Version from project() in CMakeLists.txt; the link points to the last commit that changed the code (src/, include/). The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases.",
         "@language": "en"
       }
     },

@@ -65,7 +65,7 @@
         "@language": "en"
       },
       "prov:wasAssociatedWith": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "prov:used": {
         "@id": "d:baker-1977-case-1773K-input"
@@ -102,7 +102,7 @@
         "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
       },
       "sosa:madeBySensor": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "sosa:hasResult": {
         "@id": "d:baker-1977-case-1773K-computed-value-swelling"
@@ -175,7 +175,7 @@
         "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
       },
       "sosa:madeBySensor": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "sosa:hasResult": {
         "@id": "d:baker-1977-case-1773K-computed-value-radius"
@@ -248,7 +248,7 @@
         "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
       },
       "sosa:madeBySensor": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "sosa:hasResult": {
         "@id": "d:baker-1977-case-1773K-computed-value-concentration"
@@ -317,7 +317,7 @@
       "schema:contentUrl": "output_gold.txt",
       "nmkos:sha256": "55f52b2d50ad9177530925b3ecdfa0d970553f821a15a45ec91343a9d12b3a87",
       "prov:wasAttributedTo": {
-        "@id": "d:sciantix-2.2.1"
+        "@id": "d:sciantix-2.5"
       },
       "prov:atLocation": {
         "@id": "https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1773K/output_gold.txt"

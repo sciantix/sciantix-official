@@ -232,7 +232,7 @@ def _provenance(r: Report, d: ds.Dataset):
     else:
         r.add(OK, "commit of the GitHub links",
               "per link, the last commit that changed what it shows; code at "
-              f"{d.repository}/tree/{e.ref()}")
+              f"{d.repository}/tree/{e.ref() or '(not in git)'} (SCIANTIX {ex._SCIANTIX_VERSION})")
     dirty = [p for p in e.group_sources()
              if ex._uncommitted((p,))]
     if dirty:

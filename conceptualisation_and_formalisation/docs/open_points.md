@@ -7,7 +7,7 @@ To decide with the supervisors. None of them changes the structure of the graph.
 - D1: namespaces `sciantix-variable:`, `white-measurement:`, `baker-measurement:` are provisional (`../mapping/README.md`).
 - D2: output rows left out of `output.jsonld`.
 - D5: ramp type and "Separate effect" not exported.
-- GitHub links in the JSON-LD point to `github.com/sciantix/sciantix-official` at the export commit (`796a4095` for White, `eea39a7c` for Baker). A commit that exists only on a fork does not resolve there; on a new SCIANTIX version the files have to be exported again.
+- GitHub links in the JSON-LD (solved 17/12/2026): each link points to the last commit that changed what it shows (input or gold file, sources of a case or of the dataset, measurement files, code), no longer to the export commit; generated files get no commit link (`../../testing/core/semantic/README.md`). Still open: a link resolves only once its commit is on `github.com/sciantix/sciantix-official` (not on a fork, not lost in a squash or rebase of the branch).
 
 ## Formalisation
 
