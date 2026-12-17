@@ -1,6 +1,6 @@
 {
   "format_version": "0.1.0",
-  "schema": "../../white/metadata/schema/input.schema.json",
+  "schema": "../../metadata/schema/input.schema.json",
   "case_id": "test_Baker1977__1373K",
   "dcterms_sources": [
     "https://doi.org/10.1016/0022-3115(77)90195-7"
@@ -35,7 +35,7 @@
       "related_models": [
         "model:grain-growth"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 1,
@@ -46,7 +46,7 @@
       "related_models": [
         "model:gas-diffusion"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 2,
@@ -57,7 +57,7 @@
       "related_models": [
         "model:gas-diffusion"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 3,
@@ -68,7 +68,7 @@
       "related_models": [
         "model:intragranular-bubble-behaviour"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 4,
@@ -79,7 +79,7 @@
       "related_models": [
         "model:intragranular-bubble-behaviour"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 5,
@@ -90,7 +90,7 @@
       "related_models": [
         "model:intragranular-bubble-behaviour"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 6,
@@ -101,7 +101,7 @@
       "related_models": [
         "model:intragranular-bubble-behaviour"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 7,
@@ -119,7 +119,7 @@
       "related_models": [
         "model:intergranular-bubble-behavior"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 9,
@@ -130,7 +130,7 @@
       "related_models": [
         "model:intergranular-bubble-behavior"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 10,
@@ -141,7 +141,7 @@
       "related_models": [
         "model:grain-boundary-micro-cracking"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 11,
@@ -159,7 +159,7 @@
       "related_models": [
         "model:grain-boundary-venting"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 13,
@@ -240,7 +240,7 @@
       "related_models": [
         "model:densification"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     },
     {
       "index": 24,
@@ -251,7 +251,7 @@
       "related_models": [
         "model:intergranular-bubble-behavior"
       ],
-      "model_catalog": "../../white/metadata/models/sciantix_physical_models.jsonld"
+      "model_catalog": "../../metadata/models/sciantix_physical_models.jsonld"
     }
   ],
   "history": {
