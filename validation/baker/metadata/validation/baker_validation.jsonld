@@ -109,10 +109,10 @@
         "@id": "d:baker-1977-validation-procedure"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/eea39a7c78a942d8410b5425b8a579a7ea850c2f/regression/baker"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/baker"
       },
       "rdfs:comment": {
-        "@value": "Members: the Baker cases of regression/baker with an output.txt.",
+        "@value": "Members: the Baker cases of validation/baker with an output.txt.",
         "@language": "en"
       }
     },
@@ -142,7 +142,7 @@
       },
       "nmkos:repositoryBranch": "project/NEO4MAT_DIVA",
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/eea39a7c78a942d8410b5425b8a579a7ea850c2f"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/04b2b76a802ce54cc5c03464e267ac67e539dcfb"
       },
       "dcterms:hasPart": [
         {
@@ -281,7 +281,7 @@
         "@id": "d:baker-1977-validation-procedure"
       },
       "rdfs:comment": {
-        "@value": "-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (regression/core/plot.py, lines 68-71).",
+        "@value": "-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (testing/core/plot.py, lines 81-83).",
         "@language": "en"
       }
     },
@@ -305,7 +305,7 @@
         "@value": "Run of the code on the case.",
         "@language": "en"
       },
-      "dcterms:source": "runRegression.sh / regression.runner",
+      "dcterms:source": "runTesting.sh / testing.runner",
       "p-plan:isStepOfPlan": {
         "@id": "d:baker-1977-validation-procedure"
       }
@@ -321,7 +321,7 @@
         "@value": "Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x scale (100 for the swelling, 1 for bubble radius and concentration).",
         "@language": "en"
       },
-      "dcterms:source": "regression/baker/parity_plot.py",
+      "dcterms:source": "validation/baker/parity_plot.py",
       "p-plan:isStepOfPlan": {
         "@id": "d:baker-1977-validation-procedure"
       },
