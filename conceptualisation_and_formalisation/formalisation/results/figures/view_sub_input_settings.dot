@@ -15,7 +15,7 @@ digraph "view_sub_input_settings" {
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iChromiumSolubility" [label="iChromiumSolubility\n«Entity»", fillcolor="#ffffff"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iDensification" [label="iDensification\n«Entity»", fillcolor="#ffffff"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iDiffusionSolver" [label="iDiffusionSolver\n«Entity»", fillcolor="#ffffff"];
-  "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFissionGasDiffusivity" [label="iFissionGasDiffusivity\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFissionProductDiffusivity" [label="iFissionProductDiffusivity\n«Entity»", fillcolor="#ffffff"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFuelMatrix" [label="iFuelMatrix\n«Entity»", fillcolor="#ffffff"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iGrainBoundaryBehaviour" [label="iGrainBoundaryBehaviour\n«Entity»", fillcolor="#ffffff"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iGrainBoundaryMicroCracking" [label="iGrainBoundaryMicroCracking\n«Entity»", fillcolor="#ffffff"];
@@ -42,7 +42,7 @@ digraph "view_sub_input_settings" {
   "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iChromiumSolubility" [label="dcterms:hasPart"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iDensification" [label="dcterms:hasPart"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iDiffusionSolver" [label="dcterms:hasPart"];
-  "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFissionGasDiffusivity" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFissionProductDiffusivity" [label="dcterms:hasPart"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFuelMatrix" [label="dcterms:hasPart"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iGrainBoundaryBehaviour" [label="dcterms:hasPart"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" -> "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iGrainBoundaryMicroCracking" [label="dcterms:hasPart"];
@@ -66,7 +66,7 @@ digraph "view_sub_input_settings" {
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iDensification" -> "https://w3id.org/nm-kos/sciantix/model#densification" [label="dcterms:references"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iDiffusionSolver" -> "https://w3id.org/nm-kos/sciantix/model#gas-diffusion" [label="dcterms:references"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iDiffusionSolver" -> "https://w3id.org/sciantix/validation/data/solver-sda-non-quasi-stationary" [label="dcterms:references"];
-  "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFissionGasDiffusivity" -> "https://w3id.org/nm-kos/sciantix/model#gas-diffusion" [label="dcterms:references"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iFissionProductDiffusivity" -> "https://w3id.org/nm-kos/sciantix/model#gas-diffusion" [label="dcterms:references"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iGrainBoundaryBehaviour" -> "https://w3id.org/nm-kos/sciantix/model#intergranular-bubble-behavior" [label="dcterms:references"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iGrainBoundaryMicroCracking" -> "https://w3id.org/nm-kos/sciantix/model#grain-boundary-micro-cracking" [label="dcterms:references"];
   "https://w3id.org/sciantix/validation/data/case-4000-1-setting-iGrainBoundaryVacancyDiffusivity" -> "https://w3id.org/nm-kos/sciantix/model#intergranular-bubble-behavior" [label="dcterms:references"];

@@ -19,7 +19,7 @@ Details of the tool, its commands and how to add a dataset: `testing/core/semant
 
 Per case (`validation/<group>/<case>/`):
 
-- `case_metadata.jsonld`: the validation record of the case. Case, input (history columns with their values, 25 settings with the models they refer to, initial-condition blocks), simulation, computed observation and computed value (last row of the output column times the scale, in exact decimal arithmetic), comparison, gold output, regression check.
+- `case_metadata.jsonld`: the validation record of the case. Case, input (history columns with their values, 25 settings with the models they refer to, initial-condition blocks with the key SCIANTIX reads them by), simulation, computed observation and computed value (last row of the output column times the scale, in exact decimal arithmetic), comparison, gold output, regression check.
 - `output.jsonld`: the output node and its 34 columns, each with unit and catalog variable. The rows are not in the JSON-LD (D2).
 - `input.json`, `output.json`: structured copies of the text files (not RDF).
 
@@ -47,3 +47,4 @@ Deviation, judgment, outcome and the ranges of the validation domain are not exp
 
 - `bash testing/core/semantic/acceptance_test.sh`: with the links pinned to `796a4095`, the generic export rewrites the committed White JSON-LD byte for byte; CQ1–CQ5 give the same CSV; the TriG is the same dataset (blank nodes canonicalised by `compare_trig_ox.py`). Baker: pre-flight, export of the 9 cases, rules and CQ1–CQ5, 27 + 27 observations. Last run: 4/12/2026, passed.
 - Mapping of 29/11/2026 (White): 91 JSON-LD files, 0 dropped keys; 43 865 triples; 86 observations; all 2923 triples of the hand-written v0.6 ABox present, except the differences of D5 and D6; CQ1 equal to `parity_plot.py` (largest difference 1.1e-13 %).
+- Mapping of 17/12/2026 (White, SCIANTIX 2.5, measured swelling times 2): 91 JSON-LD files; 47 490 triples; 86 observations; CQ1 equal to `parity_plot.py` (2 x measured, 100 x last row) within the 3 decimals of the CSV. The acceptance test above still pins `796a4095` (before 2.5 and the factor 2): its White comparison is expected to fail until the reference is moved.

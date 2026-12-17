@@ -1,6 +1,6 @@
 caseId,code,setting,value,refersTo,kind
 test_Baker1977__1273K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1273K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1273K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1273K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1273K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -26,7 +26,7 @@ test_Baker1977__1273K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1273K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1273K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__1373K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1373K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1373K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1373K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1373K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -52,7 +52,7 @@ test_Baker1977__1373K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1373K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1373K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__1473K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1473K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1473K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1473K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1473K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -78,7 +78,7 @@ test_Baker1977__1473K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1473K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1473K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__1573K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1573K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1573K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1573K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1573K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -104,7 +104,7 @@ test_Baker1977__1573K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1573K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1573K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__1673K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1673K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1673K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1673K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1673K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -130,7 +130,7 @@ test_Baker1977__1673K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1673K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1673K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__1773K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1773K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1773K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1773K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1773K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -156,7 +156,7 @@ test_Baker1977__1773K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1773K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1773K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__1873K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1873K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1873K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1873K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1873K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -182,7 +182,7 @@ test_Baker1977__1873K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1873K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1873K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__1973K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__1973K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__1973K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__1973K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__1973K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -208,7 +208,7 @@ test_Baker1977__1973K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_Baker1977__1973K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
 test_Baker1977__1973K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
 test_Baker1977__2073K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_Baker1977__2073K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_Baker1977__2073K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_Baker1977__2073K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_Baker1977__2073K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model

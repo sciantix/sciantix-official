@@ -133,18 +133,18 @@
 <polygon fill="#555555" stroke="#555555" points="289.39,-983.29 299.94,-982.36 291.11,-976.5 289.39,-983.29"/>
 <text text-anchor="middle" x="198" y="-957.6" font-family="Helvetica,sans-Serif" font-size="8.00">dcterms:hasPart</text>
 </g>
-<!-- https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionGasDiffusivity -->
+<!-- https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionProductDiffusivity -->
 <g id="node14" class="node">
-<title>https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionGasDiffusivity</title>
-<path fill="#ffffff" stroke="black" d="M387.5,-1062C387.5,-1062 298.5,-1062 298.5,-1062 292.5,-1062 286.5,-1056 286.5,-1050 286.5,-1050 286.5,-1038 286.5,-1038 286.5,-1032 292.5,-1026 298.5,-1026 298.5,-1026 387.5,-1026 387.5,-1026 393.5,-1026 399.5,-1032 399.5,-1038 399.5,-1038 399.5,-1050 399.5,-1050 399.5,-1056 393.5,-1062 387.5,-1062"/>
-<text text-anchor="middle" x="343" y="-1047" font-family="Helvetica,sans-Serif" font-size="10.00">iFissionGasDiffusivity</text>
+<title>https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionProductDiffusivity</title>
+<path fill="#ffffff" stroke="black" d="M395,-1062C395,-1062 291,-1062 291,-1062 285,-1062 279,-1056 279,-1050 279,-1050 279,-1038 279,-1038 279,-1032 285,-1026 291,-1026 291,-1026 395,-1026 395,-1026 401,-1026 407,-1032 407,-1038 407,-1038 407,-1050 407,-1050 407,-1056 401,-1062 395,-1062"/>
+<text text-anchor="middle" x="343" y="-1047" font-family="Helvetica,sans-Serif" font-size="10.00">iFissionProductDiffusivity</text>
 <text text-anchor="middle" x="343" y="-1036" font-family="Helvetica,sans-Serif" font-size="10.00">«Entity»</text>
 </g>
-<!-- https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;input&#45;settings&#45;&gt;https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionGasDiffusivity -->
+<!-- https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;input&#45;settings&#45;&gt;https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionProductDiffusivity -->
 <g id="edge5" class="edge">
-<title>https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;input&#45;settings&#45;&gt;https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionGasDiffusivity</title>
-<path fill="none" stroke="#555555" d="M129.95,-684.23C131.97,-685.98 133.83,-687.9 135.5,-690 212.77,-787.52 98.27,-865.29 168.5,-968 192.95,-1003.76 238.18,-1022.84 276.33,-1032.94"/>
-<polygon fill="#555555" stroke="#555555" points="275.81,-1036.42 286.36,-1035.44 277.5,-1029.62 275.81,-1036.42"/>
+<title>https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;input&#45;settings&#45;&gt;https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionProductDiffusivity</title>
+<path fill="none" stroke="#555555" d="M129.95,-684.23C131.97,-685.98 133.83,-687.9 135.5,-690 212.77,-787.52 98.27,-865.29 168.5,-968 191.42,-1001.52 232.59,-1020.38 269.07,-1030.93"/>
+<polygon fill="#555555" stroke="#555555" points="268.15,-1034.31 278.72,-1033.56 270,-1027.56 268.15,-1034.31"/>
 <text text-anchor="middle" x="198" y="-1017.6" font-family="Helvetica,sans-Serif" font-size="8.00">dcterms:hasPart</text>
 </g>
 <!-- https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFuelMatrix -->
@@ -455,10 +455,10 @@
 <polygon fill="#555555" stroke="#555555" points="557.05,-951.43 566.18,-946.06 555.69,-944.57 557.05,-951.43"/>
 <text text-anchor="middle" x="493.5" y="-968.6" font-family="Helvetica,sans-Serif" font-size="8.00">dcterms:references</text>
 </g>
-<!-- https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionGasDiffusivity&#45;&gt;https://w3id.org/nm&#45;kos/sciantix/model#gas&#45;diffusion -->
+<!-- https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionProductDiffusivity&#45;&gt;https://w3id.org/nm&#45;kos/sciantix/model#gas&#45;diffusion -->
 <g id="edge29" class="edge">
-<title>https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionGasDiffusivity&#45;&gt;https://w3id.org/nm&#45;kos/sciantix/model#gas&#45;diffusion</title>
-<path fill="none" stroke="#555555" d="M399.77,-1043.6C436.61,-1042.48 485.79,-1039.33 528.5,-1031 553.58,-1026.11 580.58,-1017.82 603.36,-1009.89"/>
+<title>https://w3id.org/sciantix/validation/data/case&#45;4000&#45;1&#45;setting&#45;iFissionProductDiffusivity&#45;&gt;https://w3id.org/nm&#45;kos/sciantix/model#gas&#45;diffusion</title>
+<path fill="none" stroke="#555555" d="M407.26,-1043.35C443.11,-1042.04 488.63,-1038.77 528.5,-1031 553.58,-1026.11 580.58,-1017.82 603.36,-1009.89"/>
 <polygon fill="#555555" stroke="#555555" points="604.59,-1013.17 612.84,-1006.53 602.25,-1006.57 604.59,-1013.17"/>
 <text text-anchor="middle" x="493.5" y="-1041.6" font-family="Helvetica,sans-Serif" font-size="8.00">dcterms:references</text>
 </g>

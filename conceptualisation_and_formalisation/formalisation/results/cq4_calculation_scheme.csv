@@ -1,6 +1,6 @@
 caseId,code,setting,value,refersTo,kind
 test_White2004_4000-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4000-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4000-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4000-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4000-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4000-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -8,9 +8,9 @@ test_White2004_4000-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4000-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4000-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4000-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4000-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4000-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4000-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4000-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4000-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4000-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -21,12 +21,12 @@ test_White2004_4000-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4000-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4000-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4000-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4000-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4000-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4000-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4000-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4000-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4000-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4000-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4000-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4000-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -34,9 +34,9 @@ test_White2004_4000-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4000-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4000-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4000-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4000-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4000-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4000-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4000-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -47,12 +47,12 @@ test_White2004_4000-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4000-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4000-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4000-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4000-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4000-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4000-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4000-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4000-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4000-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4000-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4000-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4000-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -60,9 +60,9 @@ test_White2004_4000-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4000-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4000-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4000-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4000-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4000-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4000-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4000-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -73,12 +73,12 @@ test_White2004_4000-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4000-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4000-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4000-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4000-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4000-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4000-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4000-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4000-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4000-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4000-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4000-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4000-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -86,9 +86,9 @@ test_White2004_4000-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4000-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4000-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4000-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4000-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4000-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4000-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4000-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -99,12 +99,12 @@ test_White2004_4000-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4000-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4000-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4000-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4000-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4000-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4000-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4000-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4000-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4000-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4000-5,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4000-5,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4000-5,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -112,9 +112,9 @@ test_White2004_4000-5,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4000-5,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4000-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4000-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4000-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4000-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4000-5,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4000-5,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -125,12 +125,12 @@ test_White2004_4000-5,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4000-5,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4000-5,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4000-5,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4000-5,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4000-5,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4000-5,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4000-5,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4000-5,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4000-5,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4004-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4004-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4004-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -138,9 +138,9 @@ test_White2004_4004-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4004-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4004-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4004-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4004-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4004-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4004-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4004-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -151,12 +151,12 @@ test_White2004_4004-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4004-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4004-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4004-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4004-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4004-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4004-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4004-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4004-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4004-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4004-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4004-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4004-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -164,9 +164,9 @@ test_White2004_4004-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4004-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4004-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4004-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4004-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4004-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4004-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4004-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -177,12 +177,12 @@ test_White2004_4004-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4004-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4004-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4004-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4004-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4004-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4004-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4004-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4004-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4004-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4004-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4004-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4004-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -190,9 +190,9 @@ test_White2004_4004-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4004-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4004-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4004-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4004-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4004-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4004-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4004-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -203,12 +203,12 @@ test_White2004_4004-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4004-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4004-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4004-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4004-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4004-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4004-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4004-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4004-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4004-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4004-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4004-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4004-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -216,9 +216,9 @@ test_White2004_4004-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4004-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4004-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4004-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4004-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4004-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4004-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4004-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -229,12 +229,12 @@ test_White2004_4004-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4004-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4004-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4004-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4004-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4004-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4004-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4004-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4004-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4004-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4004-5,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4004-5,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4004-5,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -242,9 +242,9 @@ test_White2004_4004-5,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4004-5,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4004-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4004-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4004-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4004-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4004-5,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4004-5,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -255,12 +255,12 @@ test_White2004_4004-5,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4004-5,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4004-5,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4004-5,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4004-5,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4004-5,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4004-5,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4004-5,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4004-5,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4004-5,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4004-6,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4004-6,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4004-6,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -268,9 +268,9 @@ test_White2004_4004-6,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4004-6,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4004-6,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4004-6,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4004-6,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4004-6,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4004-6,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4004-6,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -281,12 +281,12 @@ test_White2004_4004-6,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4004-6,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4004-6,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4004-6,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4004-6,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4004-6,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4004-6,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4004-6,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4004-6,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4004-6,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4005-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4005-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4005-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -294,9 +294,9 @@ test_White2004_4005-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4005-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4005-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4005-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4005-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4005-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4005-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4005-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -307,12 +307,12 @@ test_White2004_4005-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4005-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4005-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4005-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4005-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4005-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4005-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4005-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4005-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4005-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4005-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4005-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4005-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -320,9 +320,9 @@ test_White2004_4005-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4005-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4005-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4005-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4005-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4005-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4005-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4005-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -333,12 +333,12 @@ test_White2004_4005-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4005-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4005-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4005-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4005-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4005-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4005-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4005-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4005-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4005-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4005-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4005-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4005-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -346,9 +346,9 @@ test_White2004_4005-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4005-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4005-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4005-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4005-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4005-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4005-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4005-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -359,12 +359,12 @@ test_White2004_4005-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4005-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4005-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4005-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4005-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4005-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4005-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4005-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4005-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4005-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4005-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4005-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4005-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -372,9 +372,9 @@ test_White2004_4005-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4005-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4005-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4005-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4005-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4005-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4005-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4005-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -385,12 +385,12 @@ test_White2004_4005-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4005-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4005-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4005-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4005-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4005-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4005-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4005-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4005-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4005-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4005-5,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4005-5,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4005-5,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -398,9 +398,9 @@ test_White2004_4005-5,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4005-5,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4005-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4005-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4005-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4005-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4005-5,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4005-5,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -411,12 +411,12 @@ test_White2004_4005-5,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4005-5,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4005-5,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4005-5,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4005-5,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4005-5,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4005-5,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4005-5,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4005-5,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4005-5,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4064-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4064-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4064-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -424,9 +424,9 @@ test_White2004_4064-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4064-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4064-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4064-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4064-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4064-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4064-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4064-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -437,12 +437,12 @@ test_White2004_4064-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4064-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4064-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4064-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4064-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4064-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4064-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4064-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4064-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4064-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4064-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4064-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4064-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -450,9 +450,9 @@ test_White2004_4064-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4064-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4064-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4064-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4064-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4064-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4064-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4064-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -463,12 +463,12 @@ test_White2004_4064-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4064-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4064-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4064-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4064-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4064-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4064-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4064-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4064-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4064-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4064-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4064-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4064-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -476,9 +476,9 @@ test_White2004_4064-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4064-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4064-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4064-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4064-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4064-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4064-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4064-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -489,12 +489,12 @@ test_White2004_4064-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4064-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4064-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4064-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4064-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4064-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4064-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4064-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4064-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4064-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4064-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4064-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4064-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -502,9 +502,9 @@ test_White2004_4064-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4064-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4064-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4064-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4064-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4064-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4064-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4064-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -515,12 +515,12 @@ test_White2004_4064-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4064-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4064-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4064-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4064-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4064-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4064-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4064-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4064-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4064-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4064-5,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4064-5,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4064-5,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -528,9 +528,9 @@ test_White2004_4064-5,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4064-5,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4064-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4064-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4064-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4064-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4064-5,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4064-5,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -541,12 +541,12 @@ test_White2004_4064-5,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4064-5,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4064-5,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4064-5,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4064-5,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4064-5,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4064-5,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4064-5,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4064-5,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4064-5,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4065-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4065-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4065-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -554,9 +554,9 @@ test_White2004_4065-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4065-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4065-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4065-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4065-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4065-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4065-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4065-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -567,12 +567,12 @@ test_White2004_4065-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4065-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4065-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4065-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4065-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4065-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4065-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4065-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4065-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4065-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4065-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4065-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4065-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -580,9 +580,9 @@ test_White2004_4065-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4065-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4065-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4065-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4065-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4065-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4065-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4065-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -593,12 +593,12 @@ test_White2004_4065-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4065-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4065-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4065-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4065-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4065-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4065-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4065-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4065-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4065-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4065-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4065-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4065-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -606,9 +606,9 @@ test_White2004_4065-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4065-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4065-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4065-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4065-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4065-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4065-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4065-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -619,12 +619,12 @@ test_White2004_4065-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4065-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4065-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4065-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4065-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4065-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4065-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4065-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4065-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4065-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4065-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4065-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4065-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -632,9 +632,9 @@ test_White2004_4065-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4065-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4065-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4065-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4065-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4065-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4065-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4065-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -645,12 +645,12 @@ test_White2004_4065-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4065-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4065-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4065-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4065-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4065-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4065-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4065-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4065-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4065-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4065-5,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4065-5,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4065-5,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -658,9 +658,9 @@ test_White2004_4065-5,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4065-5,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4065-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4065-5,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4065-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4065-5,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4065-5,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4065-5,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -671,12 +671,12 @@ test_White2004_4065-5,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4065-5,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4065-5,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4065-5,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4065-5,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4065-5,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4065-5,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4065-5,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4065-5,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4065-5,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4135-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4135-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4135-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -684,9 +684,9 @@ test_White2004_4135-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4135-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4135-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4135-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4135-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4135-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4135-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4135-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -697,12 +697,12 @@ test_White2004_4135-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4135-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4135-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4135-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4135-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4135-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4135-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4135-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4135-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4135-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4135-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4135-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4135-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -710,9 +710,9 @@ test_White2004_4135-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4135-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4135-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4135-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4135-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4135-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4135-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4135-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -723,12 +723,12 @@ test_White2004_4135-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4135-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4135-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4135-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4135-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4135-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4135-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4135-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4135-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4135-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4135-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4135-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4135-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -736,9 +736,9 @@ test_White2004_4135-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4135-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4135-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4135-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4135-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4135-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4135-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4135-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -749,12 +749,12 @@ test_White2004_4135-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4135-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4135-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4135-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4135-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4135-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4135-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4135-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4135-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4135-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4136-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4136-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4136-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -762,9 +762,9 @@ test_White2004_4136-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4136-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4136-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4136-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4136-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4136-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4136-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4136-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -775,12 +775,12 @@ test_White2004_4136-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4136-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4136-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4136-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4136-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4136-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4136-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4136-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4136-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4136-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4136-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4136-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4136-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -788,9 +788,9 @@ test_White2004_4136-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4136-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4136-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4136-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4136-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4136-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4136-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4136-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -801,12 +801,12 @@ test_White2004_4136-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4136-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4136-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4136-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4136-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4136-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4136-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4136-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4136-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4136-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4136-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4136-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4136-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -814,9 +814,9 @@ test_White2004_4136-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4136-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4136-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4136-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4136-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4136-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4136-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4136-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -827,12 +827,12 @@ test_White2004_4136-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4136-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4136-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4136-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4136-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4136-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4136-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4136-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4136-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4136-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4136-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4136-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4136-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -840,9 +840,9 @@ test_White2004_4136-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4136-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4136-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4136-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4136-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4136-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4136-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4136-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -853,12 +853,12 @@ test_White2004_4136-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4136-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4136-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4136-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4136-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4136-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4136-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4136-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4136-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4136-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4140-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4140-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4140-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -866,9 +866,9 @@ test_White2004_4140-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4140-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4140-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4140-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4140-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4140-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4140-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4140-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -879,12 +879,12 @@ test_White2004_4140-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4140-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4140-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4140-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4140-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4140-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4140-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4140-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4140-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4140-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4140-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4140-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4140-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -892,9 +892,9 @@ test_White2004_4140-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4140-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4140-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4140-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4140-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4140-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4140-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4140-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -905,12 +905,12 @@ test_White2004_4140-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4140-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4140-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4140-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4140-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4140-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4140-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4140-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4140-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4140-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4162-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4162-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4162-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -918,9 +918,9 @@ test_White2004_4162-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4162-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4162-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4162-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4162-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4162-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4162-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4162-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -931,12 +931,12 @@ test_White2004_4162-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4162-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4162-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4162-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4162-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4162-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4162-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4162-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4162-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4162-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4162-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4162-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4162-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -944,9 +944,9 @@ test_White2004_4162-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4162-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4162-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4162-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4162-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4162-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4162-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4162-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -957,12 +957,12 @@ test_White2004_4162-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4162-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4162-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4162-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4162-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4162-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4162-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4162-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4162-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4162-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4162-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4162-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4162-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -970,9 +970,9 @@ test_White2004_4162-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4162-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4162-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4162-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4162-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4162-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4162-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4162-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -983,12 +983,12 @@ test_White2004_4162-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4162-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4162-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4162-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4162-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4162-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4162-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4162-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4162-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4162-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4162-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4162-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4162-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -996,9 +996,9 @@ test_White2004_4162-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4162-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4162-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4162-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4162-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4162-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4162-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4162-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -1009,12 +1009,12 @@ test_White2004_4162-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4162-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4162-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4162-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4162-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4162-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4162-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4162-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4162-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4162-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4163-1,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4163-1,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4163-1,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -1022,9 +1022,9 @@ test_White2004_4163-1,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4163-1,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4163-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4163-1,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4163-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4163-1,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4163-1,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4163-1,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -1035,12 +1035,12 @@ test_White2004_4163-1,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4163-1,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4163-1,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4163-1,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4163-1,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4163-1,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4163-1,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4163-1,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4163-1,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4163-1,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4163-2,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4163-2,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4163-2,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -1048,9 +1048,9 @@ test_White2004_4163-2,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4163-2,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4163-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4163-2,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4163-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4163-2,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4163-2,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4163-2,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -1061,12 +1061,12 @@ test_White2004_4163-2,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4163-2,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4163-2,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4163-2,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4163-2,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4163-2,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4163-2,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4163-2,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4163-2,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4163-2,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4163-3,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4163-3,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4163-3,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -1074,9 +1074,9 @@ test_White2004_4163-3,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4163-3,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4163-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4163-3,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4163-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4163-3,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4163-3,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4163-3,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -1087,12 +1087,12 @@ test_White2004_4163-3,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4163-3,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4163-3,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4163-3,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4163-3,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4163-3,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4163-3,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4163-3,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4163-3,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4163-3,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
-test_White2004_4163-4,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_White2004_4163-4,SCIANTIX 2.2.1,iFissionProductDiffusivity,1,Gas diffusion,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
 test_White2004_4163-4,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
@@ -1100,9 +1100,9 @@ test_White2004_4163-4,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble beha
 test_White2004_4163-4,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iOutput,1,,
-test_White2004_4163-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_White2004_4163-4,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,2,Intergranular bubble behavior,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
-test_White2004_4163-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_White2004_4163-4,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,2,Grain-boundary micro-cracking,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iFuelMatrix,0,,
 test_White2004_4163-4,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
 test_White2004_4163-4,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
@@ -1113,7 +1113,7 @@ test_White2004_4163-4,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
 test_White2004_4163-4,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
 test_White2004_4163-4,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
 test_White2004_4163-4,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
-test_White2004_4163-4,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_White2004_4163-4,SCIANTIX 2.2.1,iBubbleDiffusivity,1,,
 test_White2004_4163-4,SCIANTIX 2.2.1,iChromiumSolubility,0,,
 test_White2004_4163-4,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
-test_White2004_4163-4,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_White2004_4163-4,SCIANTIX 2.2.1,iReleaseMode,1,Intergranular bubble behavior,physical model

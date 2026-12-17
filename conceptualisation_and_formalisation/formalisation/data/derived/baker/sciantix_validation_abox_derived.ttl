@@ -23,42 +23,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix schema: <https://schema.org/> .
-d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 2073K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-2073K-comparison-radius-deviation ;
-	skos:prefLabel "judgment, case 2073K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-2073K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-radius ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue -3.6424 ;
-	skos:prefLabel "deviation, case 2073K"@en ;
-	a val:Deviation .
-d:baker-1977-case-2073K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	prov:generated d:baker-1977-case-2073K-comparison-radius-deviation .
-d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 2073K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-2073K-comparison-swelling-deviation ;
-	skos:prefLabel "judgment, case 2073K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-2073K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-swelling ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue -35.199741935483870967 ;
-	skos:prefLabel "deviation, case 2073K"@en ;
-	a val:Deviation .
-d:baker-1977-case-2073K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	prov:generated d:baker-1977-case-2073K-comparison-swelling-deviation .
 d:baker-1977-case-2073K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-concentration-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	rdf:value "satisfactory" ;
@@ -77,6 +41,42 @@ d:baker-1977-case-2073K-comparison-concentration-deviation prov:wasGeneratedBy d
 	a val:Deviation .
 d:baker-1977-case-2073K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	prov:generated d:baker-1977-case-2073K-comparison-concentration-deviation .
+d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 2073K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-2073K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-2073K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 2073K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-2073K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-swelling ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -35.199741935483870967 ;
+	skos:prefLabel "deviation, case 2073K"@en ;
+	a val:Deviation .
+d:baker-1977-case-2073K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	prov:generated d:baker-1977-case-2073K-comparison-swelling-deviation .
+d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 2073K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-2073K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-2073K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 2073K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-2073K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-2073K-comparison-radius ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -3.6424 ;
+	skos:prefLabel "deviation, case 2073K"@en ;
+	a val:Deviation .
+d:baker-1977-case-2073K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	prov:generated d:baker-1977-case-2073K-comparison-radius-deviation .
 d:baker-1977-case-1973K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1973K-comparison-concentration-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	rdf:value "satisfactory" ;
@@ -149,24 +149,6 @@ d:baker-1977-case-1873K-comparison-swelling-deviation prov:wasGeneratedBy d:bake
 	a val:Deviation .
 d:baker-1977-case-1873K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
 	prov:generated d:baker-1977-case-1873K-comparison-swelling-deviation .
-d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 1873K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-1873K-comparison-concentration-deviation ;
-	skos:prefLabel "judgment, case 1873K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-1873K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-concentration ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue "-35.52316666666666"^^xsd:double ;
-	skos:prefLabel "deviation, case 1873K"@en ;
-	a val:Deviation .
-d:baker-1977-case-1873K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	prov:generated d:baker-1977-case-1873K-comparison-concentration-deviation .
 d:baker-1977-case-1873K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-radius-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
 	rdf:value "satisfactory" ;
@@ -185,6 +167,24 @@ d:baker-1977-case-1873K-comparison-radius-deviation prov:wasGeneratedBy d:baker-
 	a val:Deviation .
 d:baker-1977-case-1873K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
 	prov:generated d:baker-1977-case-1873K-comparison-radius-deviation .
+d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1873K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1873K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1873K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1873K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1873K-comparison-concentration ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-35.52316666666666"^^xsd:double ;
+	skos:prefLabel "deviation, case 1873K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1873K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	prov:generated d:baker-1977-case-1873K-comparison-concentration-deviation .
 d:baker-1977-case-1773K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-concentration-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	rdf:value "satisfactory" ;
@@ -203,24 +203,6 @@ d:baker-1977-case-1773K-comparison-concentration-deviation prov:wasGeneratedBy d
 	a val:Deviation .
 d:baker-1977-case-1773K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	prov:generated d:baker-1977-case-1773K-comparison-concentration-deviation .
-d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 1773K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-1773K-comparison-radius-deviation ;
-	skos:prefLabel "judgment, case 1773K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-1773K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-radius ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue 10.873977272727272727 ;
-	skos:prefLabel "deviation, case 1773K"@en ;
-	a val:Deviation .
-d:baker-1977-case-1773K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	prov:generated d:baker-1977-case-1773K-comparison-radius-deviation .
 d:baker-1977-case-1773K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-swelling-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
 	rdf:value "satisfactory" ;
@@ -239,6 +221,42 @@ d:baker-1977-case-1773K-comparison-swelling-deviation prov:wasGeneratedBy d:bake
 	a val:Deviation .
 d:baker-1977-case-1773K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
 	prov:generated d:baker-1977-case-1773K-comparison-swelling-deviation .
+d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1773K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1773K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1773K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1773K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1773K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1773K-comparison-radius ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue 10.873977272727272727 ;
+	skos:prefLabel "deviation, case 1773K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1773K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	prov:generated d:baker-1977-case-1773K-comparison-radius-deviation .
+d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1673K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1673K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1673K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1673K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-concentration ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-32.84931578947368"^^xsd:double ;
+	skos:prefLabel "deviation, case 1673K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1673K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	prov:generated d:baker-1977-case-1673K-comparison-concentration-deviation .
 d:baker-1977-case-1673K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-swelling-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
 	rdf:value "satisfactory" ;
@@ -275,60 +293,6 @@ d:baker-1977-case-1673K-comparison-radius-deviation prov:wasGeneratedBy d:baker-
 	a val:Deviation .
 d:baker-1977-case-1673K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
 	prov:generated d:baker-1977-case-1673K-comparison-radius-deviation .
-d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 1673K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-1673K-comparison-concentration-deviation ;
-	skos:prefLabel "judgment, case 1673K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-1673K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1673K-comparison-concentration ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue "-32.84931578947368"^^xsd:double ;
-	skos:prefLabel "deviation, case 1673K"@en ;
-	a val:Deviation .
-d:baker-1977-case-1673K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	prov:generated d:baker-1977-case-1673K-comparison-concentration-deviation .
-d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 1573K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-1573K-comparison-swelling-deviation ;
-	skos:prefLabel "judgment, case 1573K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-1573K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-swelling ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue -16.539744444444444444 ;
-	skos:prefLabel "deviation, case 1573K"@en ;
-	a val:Deviation .
-d:baker-1977-case-1573K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	prov:generated d:baker-1977-case-1573K-comparison-swelling-deviation .
-d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 1573K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-1573K-comparison-concentration-deviation ;
-	skos:prefLabel "judgment, case 1573K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-1573K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-concentration ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue "-31.629640624999997"^^xsd:double ;
-	skos:prefLabel "deviation, case 1573K"@en ;
-	a val:Deviation .
-d:baker-1977-case-1573K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
-	prov:generated d:baker-1977-case-1573K-comparison-concentration-deviation .
 d:baker-1977-case-1573K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-radius-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
 	rdf:value "satisfactory" ;
@@ -347,6 +311,42 @@ d:baker-1977-case-1573K-comparison-radius-deviation prov:wasGeneratedBy d:baker-
 	a val:Deviation .
 d:baker-1977-case-1573K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
 	prov:generated d:baker-1977-case-1573K-comparison-radius-deviation .
+d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1573K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1573K-comparison-concentration-deviation ;
+	skos:prefLabel "judgment, case 1573K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1573K-comparison-concentration-deviation prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-concentration ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue "-31.629640624999997"^^xsd:double ;
+	skos:prefLabel "deviation, case 1573K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1573K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
+	prov:generated d:baker-1977-case-1573K-comparison-concentration-deviation .
+d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1573K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1573K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1573K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1573K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1573K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1573K-comparison-swelling ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -16.539744444444444444 ;
+	skos:prefLabel "deviation, case 1573K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1573K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	prov:generated d:baker-1977-case-1573K-comparison-swelling-deviation .
 d:baker-1977-case-1473K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-radius-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
 	rdf:value "satisfactory" ;
@@ -365,24 +365,6 @@ d:baker-1977-case-1473K-comparison-radius-deviation prov:wasGeneratedBy d:baker-
 	a val:Deviation .
 d:baker-1977-case-1473K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
 	prov:generated d:baker-1977-case-1473K-comparison-radius-deviation .
-d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 1473K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-1473K-comparison-swelling-deviation ;
-	skos:prefLabel "judgment, case 1473K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-1473K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-swelling ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue -30.5919125 ;
-	skos:prefLabel "deviation, case 1473K"@en ;
-	a val:Deviation .
-d:baker-1977-case-1473K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
-	prov:generated d:baker-1977-case-1473K-comparison-swelling-deviation .
 d:baker-1977-case-1473K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-concentration-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	rdf:value "satisfactory" ;
@@ -401,6 +383,24 @@ d:baker-1977-case-1473K-comparison-concentration-deviation prov:wasGeneratedBy d
 	a val:Deviation .
 d:baker-1977-case-1473K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	prov:generated d:baker-1977-case-1473K-comparison-concentration-deviation .
+d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1473K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1473K-comparison-swelling-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1473K-comparison-swelling-deviation ;
+	skos:prefLabel "judgment, case 1473K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1473K-comparison-swelling-deviation prov:wasGeneratedBy d:baker-1977-case-1473K-comparison-swelling ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -30.5919125 ;
+	skos:prefLabel "deviation, case 1473K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1473K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
+	prov:generated d:baker-1977-case-1473K-comparison-swelling-deviation .
 d:baker-1977-case-1373K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1373K-comparison-concentration-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	rdf:value "satisfactory" ;
@@ -473,24 +473,6 @@ d:baker-1977-case-1273K-comparison-swelling-deviation prov:wasGeneratedBy d:bake
 	a val:Deviation .
 d:baker-1977-case-1273K-comparison-swelling schema:propertyID sciantix-variable:state_variable:intragranular-gas-bubble-swelling ;
 	prov:generated d:baker-1977-case-1273K-comparison-swelling-deviation .
-d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-judgment ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	rdf:value "satisfactory" ;
-	skos:prefLabel "outcome, case 1273K, factor-2 band"@en ;
-	a val:Outcome .
-d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
-	prov:generated d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-outcome ;
-	prov:used d:criterion-factor-2 , d:baker-1977-case-1273K-comparison-radius-deviation ;
-	skos:prefLabel "judgment, case 1273K, factor-2 band"@en ;
-	a val:Judgment .
-d:baker-1977-case-1273K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-radius ;
-	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	qudt:unit unit:PERCENT ;
-	qudt:numericValue -9.327072727272727272 ;
-	skos:prefLabel "deviation, case 1273K"@en ;
-	a val:Deviation .
-d:baker-1977-case-1273K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
-	prov:generated d:baker-1977-case-1273K-comparison-radius-deviation .
 d:baker-1977-case-1273K-comparison-concentration-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-concentration-criterion-factor-2-judgment ;
 	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	rdf:value "satisfactory" ;
@@ -509,6 +491,24 @@ d:baker-1977-case-1273K-comparison-concentration-deviation prov:wasGeneratedBy d
 	a val:Deviation .
 d:baker-1977-case-1273K-comparison-concentration schema:propertyID sciantix-variable:state_variable:intragranular-bubble-concentration ;
 	prov:generated d:baker-1977-case-1273K-comparison-concentration-deviation .
+d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-outcome prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-judgment ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	rdf:value "satisfactory" ;
+	skos:prefLabel "outcome, case 1273K, factor-2 band"@en ;
+	a val:Outcome .
+d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
+	prov:generated d:baker-1977-case-1273K-comparison-radius-criterion-factor-2-outcome ;
+	prov:used d:criterion-factor-2 , d:baker-1977-case-1273K-comparison-radius-deviation ;
+	skos:prefLabel "judgment, case 1273K, factor-2 band"@en ;
+	a val:Judgment .
+d:baker-1977-case-1273K-comparison-radius-deviation prov:wasGeneratedBy d:baker-1977-case-1273K-comparison-radius ;
+	schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	qudt:unit unit:PERCENT ;
+	qudt:numericValue -9.327072727272727272 ;
+	skos:prefLabel "deviation, case 1273K"@en ;
+	a val:Deviation .
+d:baker-1977-case-1273K-comparison-radius schema:propertyID sciantix-variable:state_variable:intragranular-bubble-radius ;
+	prov:generated d:baker-1977-case-1273K-comparison-radius-deviation .
 d:baker-1977-validation-domain-temperature dcterms:description "minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"@en ;
 	qudt:unit unit:K ;
 	schema:maxValue 2073 ;

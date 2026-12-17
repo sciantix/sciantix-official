@@ -1,173 +1,173 @@
 parameter,caseId,deviationPct,outcome,peak,rangeMin,rangeMax,position
-Fission rate,test_White2004_4000-1,4.020,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4000-2,32.629,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4000-3,66.527,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4000-4,115.087,unsatisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
-Fission rate,test_White2004_4000-5,837.975,unsatisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
-Fission rate,test_White2004_4004-1,97.149,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4004-2,84.365,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4004-3,144.093,unsatisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4004-4,50.806,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4004-5,355.341,unsatisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
-Fission rate,test_White2004_4004-6,827.171,unsatisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
-Fission rate,test_White2004_4005-1,63.312,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4005-2,139.450,unsatisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4005-3,148.656,unsatisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4005-4,82.692,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
-Fission rate,test_White2004_4005-5,516.089,unsatisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
-Fission rate,test_White2004_4064-1,196.615,unsatisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
-Fission rate,test_White2004_4064-2,245.310,unsatisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
-Fission rate,test_White2004_4064-3,211.064,unsatisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
-Fission rate,test_White2004_4064-4,71.109,satisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
-Fission rate,test_White2004_4064-5,158.688,unsatisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
-Fission rate,test_White2004_4065-1,-34.696,satisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
-Fission rate,test_White2004_4065-2,-38.744,satisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
-Fission rate,test_White2004_4065-3,-25.218,satisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
-Fission rate,test_White2004_4065-4,-9.973,satisfactory,1.120e+19,1.030e+19,1.170e+19,0.643
-Fission rate,test_White2004_4065-5,249.394,unsatisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
-Fission rate,test_White2004_4135-1,321.935,unsatisfactory,9.760e+18,1.030e+19,1.170e+19,-0.386
-Fission rate,test_White2004_4135-2,1005.156,unsatisfactory,9.760e+18,1.030e+19,1.170e+19,-0.386
-Fission rate,test_White2004_4135-3,1513.392,unsatisfactory,9.770e+18,1.030e+19,1.170e+19,-0.379
-Fission rate,test_White2004_4136-1,31.782,satisfactory,1.030e+19,1.030e+19,1.170e+19,0.000
-Fission rate,test_White2004_4136-2,15.050,satisfactory,1.030e+19,1.030e+19,1.170e+19,0.000
-Fission rate,test_White2004_4136-3,130.826,unsatisfactory,1.040e+19,1.030e+19,1.170e+19,0.071
-Fission rate,test_White2004_4136-4,410.786,unsatisfactory,1.040e+19,1.030e+19,1.170e+19,0.071
-Fission rate,test_White2004_4140-1,296.359,unsatisfactory,9.530e+18,1.030e+19,1.170e+19,-0.550
-Fission rate,test_White2004_4140-2,446.080,unsatisfactory,9.540e+18,1.030e+19,1.170e+19,-0.543
-Fission rate,test_White2004_4162-1,24.340,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Fission rate,test_White2004_4162-2,79.755,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Fission rate,test_White2004_4162-3,69.491,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Fission rate,test_White2004_4162-4,97.465,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Fission rate,test_White2004_4163-1,-34.752,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Fission rate,test_White2004_4163-2,-25.645,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Fission rate,test_White2004_4163-3,5.030,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Fission rate,test_White2004_4163-4,132.095,unsatisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
-Hydrostatic stress,test_White2004_4000-1,4.020,satisfactory,-14.800,-32.680,-6.010,0.670
-Hydrostatic stress,test_White2004_4000-2,32.629,satisfactory,-18.500,-32.680,-6.010,0.532
-Hydrostatic stress,test_White2004_4000-3,66.527,satisfactory,-20.300,-32.680,-6.010,0.464
-Hydrostatic stress,test_White2004_4000-4,115.087,unsatisfactory,-18.000,-32.680,-6.010,0.550
-Hydrostatic stress,test_White2004_4000-5,837.975,unsatisfactory,-4.250,-32.680,-6.010,1.066
-Hydrostatic stress,test_White2004_4004-1,97.149,satisfactory,-14.380,-32.680,-6.010,0.686
-Hydrostatic stress,test_White2004_4004-2,84.365,satisfactory,-15.430,-32.680,-6.010,0.647
-Hydrostatic stress,test_White2004_4004-3,144.093,unsatisfactory,-19.200,-32.680,-6.010,0.505
-Hydrostatic stress,test_White2004_4004-4,50.806,satisfactory,-22.910,-32.680,-6.010,0.366
-Hydrostatic stress,test_White2004_4004-5,355.341,unsatisfactory,-12.540,-32.680,-6.010,0.755
-Hydrostatic stress,test_White2004_4004-6,827.171,unsatisfactory,-4.920,-32.680,-6.010,1.041
-Hydrostatic stress,test_White2004_4005-1,63.312,satisfactory,-14.380,-32.680,-6.010,0.686
-Hydrostatic stress,test_White2004_4005-2,139.450,unsatisfactory,-16.000,-32.680,-6.010,0.625
-Hydrostatic stress,test_White2004_4005-3,148.656,unsatisfactory,-19.570,-32.680,-6.010,0.492
-Hydrostatic stress,test_White2004_4005-4,82.692,satisfactory,-20.700,-32.680,-6.010,0.449
-Hydrostatic stress,test_White2004_4005-5,516.089,unsatisfactory,-3.160,-32.680,-6.010,1.107
-Hydrostatic stress,test_White2004_4064-1,196.615,unsatisfactory,-9.850,-32.680,-6.010,0.856
-Hydrostatic stress,test_White2004_4064-2,245.310,unsatisfactory,-10.840,-32.680,-6.010,0.819
-Hydrostatic stress,test_White2004_4064-3,211.064,unsatisfactory,-13.440,-32.680,-6.010,0.721
-Hydrostatic stress,test_White2004_4064-4,71.109,satisfactory,-16.720,-32.680,-6.010,0.598
-Hydrostatic stress,test_White2004_4064-5,158.688,unsatisfactory,-20.970,-32.680,-6.010,0.439
-Hydrostatic stress,test_White2004_4065-1,-34.696,satisfactory,-6.010,-32.680,-6.010,1.000
-Hydrostatic stress,test_White2004_4065-2,-38.744,satisfactory,-6.750,-32.680,-6.010,0.972
-Hydrostatic stress,test_White2004_4065-3,-25.218,satisfactory,-8.180,-32.680,-6.010,0.919
-Hydrostatic stress,test_White2004_4065-4,-9.973,satisfactory,-9.140,-32.680,-6.010,0.883
-Hydrostatic stress,test_White2004_4065-5,249.394,unsatisfactory,-10.220,-32.680,-6.010,0.842
-Hydrostatic stress,test_White2004_4135-1,321.935,unsatisfactory,-9.950,-32.680,-6.010,0.852
-Hydrostatic stress,test_White2004_4135-2,1005.156,unsatisfactory,-9.970,-32.680,-6.010,0.852
-Hydrostatic stress,test_White2004_4135-3,1513.392,unsatisfactory,-11.040,-32.680,-6.010,0.811
-Hydrostatic stress,test_White2004_4136-1,31.782,satisfactory,-14.510,-32.680,-6.010,0.681
-Hydrostatic stress,test_White2004_4136-2,15.050,satisfactory,-16.680,-32.680,-6.010,0.600
-Hydrostatic stress,test_White2004_4136-3,130.826,unsatisfactory,-19.340,-32.680,-6.010,0.500
-Hydrostatic stress,test_White2004_4136-4,410.786,unsatisfactory,-17.140,-32.680,-6.010,0.583
-Hydrostatic stress,test_White2004_4140-1,296.359,unsatisfactory,-10.800,-32.680,-6.010,0.820
-Hydrostatic stress,test_White2004_4140-2,446.080,unsatisfactory,-11.710,-32.680,-6.010,0.786
-Hydrostatic stress,test_White2004_4162-1,24.340,satisfactory,-30.950,-32.680,-6.010,0.065
-Hydrostatic stress,test_White2004_4162-2,79.755,satisfactory,-32.680,-32.680,-6.010,
-Hydrostatic stress,test_White2004_4162-3,69.491,satisfactory,-27.860,-32.680,-6.010,0.181
-Hydrostatic stress,test_White2004_4162-4,97.465,satisfactory,-21.800,-32.680,-6.010,0.408
-Hydrostatic stress,test_White2004_4163-1,-34.752,satisfactory,-26.870,-32.680,-6.010,0.218
-Hydrostatic stress,test_White2004_4163-2,-25.645,satisfactory,-27.540,-32.680,-6.010,0.193
-Hydrostatic stress,test_White2004_4163-3,5.030,satisfactory,-29.440,-32.680,-6.010,0.121
-Hydrostatic stress,test_White2004_4163-4,132.095,unsatisfactory,-11.060,-32.680,-6.010,0.811
-Temperature,test_White2004_4000-1,4.020,satisfactory,2048.000,1933.000,2195.000,0.439
-Temperature,test_White2004_4000-2,32.629,satisfactory,2016.000,1933.000,2195.000,0.317
-Temperature,test_White2004_4000-3,66.527,satisfactory,1974.000,1933.000,2195.000,0.156
-Temperature,test_White2004_4000-4,115.087,unsatisfactory,1893.000,1933.000,2195.000,-0.153
-Temperature,test_White2004_4000-5,837.975,unsatisfactory,1804.000,1933.000,2195.000,-0.492
-Temperature,test_White2004_4004-1,97.149,satisfactory,2080.000,1933.000,2195.000,0.561
-Temperature,test_White2004_4004-2,84.365,satisfactory,2068.000,1933.000,2195.000,0.515
-Temperature,test_White2004_4004-3,144.093,unsatisfactory,2029.000,1933.000,2195.000,0.366
-Temperature,test_White2004_4004-4,50.806,satisfactory,1966.000,1933.000,2195.000,0.126
-Temperature,test_White2004_4004-5,355.341,unsatisfactory,1878.000,1933.000,2195.000,-0.210
-Temperature,test_White2004_4004-6,827.171,unsatisfactory,1831.000,1933.000,2195.000,-0.389
-Temperature,test_White2004_4005-1,63.312,satisfactory,2080.000,1933.000,2195.000,0.561
-Temperature,test_White2004_4005-2,139.450,unsatisfactory,2062.000,1933.000,2195.000,0.492
-Temperature,test_White2004_4005-3,148.656,unsatisfactory,2018.000,1933.000,2195.000,0.324
-Temperature,test_White2004_4005-4,82.692,satisfactory,1933.000,1933.000,2195.000,0.000
-Temperature,test_White2004_4005-5,516.089,unsatisfactory,1811.000,1933.000,2195.000,-0.466
-Temperature,test_White2004_4064-1,196.615,unsatisfactory,2142.000,1933.000,2195.000,0.798
-Temperature,test_White2004_4064-2,245.310,unsatisfactory,2126.000,1933.000,2195.000,0.737
-Temperature,test_White2004_4064-3,211.064,unsatisfactory,2080.000,1933.000,2195.000,0.561
-Temperature,test_White2004_4064-4,71.109,satisfactory,2005.000,1933.000,2195.000,0.275
-Temperature,test_White2004_4064-5,158.688,unsatisfactory,1944.000,1933.000,2195.000,0.042
-Temperature,test_White2004_4065-1,-34.696,satisfactory,2195.000,1933.000,2195.000,1.000
-Temperature,test_White2004_4065-2,-38.744,satisfactory,2179.000,1933.000,2195.000,0.939
-Temperature,test_White2004_4065-3,-25.218,satisfactory,2140.000,1933.000,2195.000,0.790
-Temperature,test_White2004_4065-4,-9.973,satisfactory,2111.000,1933.000,2195.000,0.679
-Temperature,test_White2004_4065-5,249.394,unsatisfactory,2078.000,1933.000,2195.000,0.553
-Temperature,test_White2004_4135-1,321.935,unsatisfactory,2055.000,1933.000,2195.000,0.466
-Temperature,test_White2004_4135-2,1005.156,unsatisfactory,2055.000,1933.000,2195.000,0.466
-Temperature,test_White2004_4135-3,1513.392,unsatisfactory,2039,1933.000,2195.000,0.405
-Temperature,test_White2004_4136-1,31.782,satisfactory,2125.000,1933.000,2195.000,0.733
-Temperature,test_White2004_4136-2,15.050,satisfactory,2114.000,1933.000,2195.000,0.691
-Temperature,test_White2004_4136-3,130.826,unsatisfactory,2082.000,1933.000,2195.000,0.569
-Temperature,test_White2004_4136-4,410.786,unsatisfactory,2022.000,1933.000,2195.000,0.340
-Temperature,test_White2004_4140-1,296.359,unsatisfactory,2022.000,1933.000,2195.000,0.340
-Temperature,test_White2004_4140-2,446.080,unsatisfactory,2015.000,1933.000,2195.000,0.313
-Temperature,test_White2004_4162-1,24.340,satisfactory,2071.000,1933.000,2195.000,0.527
-Temperature,test_White2004_4162-2,79.755,satisfactory,2061.000,1933.000,2195.000,0.489
-Temperature,test_White2004_4162-3,69.491,satisfactory,2033.000,1933.000,2195.000,0.382
-Temperature,test_White2004_4162-4,97.465,satisfactory,1971.000,1933.000,2195.000,0.145
-Temperature,test_White2004_4163-1,-34.752,satisfactory,2077.000,1933.000,2195.000,0.550
-Temperature,test_White2004_4163-2,-25.645,satisfactory,2072.000,1933.000,2195.000,0.531
-Temperature,test_White2004_4163-3,5.030,satisfactory,2037.000,1933.000,2195.000,0.397
-Temperature,test_White2004_4163-4,132.095,unsatisfactory,1976.000,1933.000,2195.000,0.164
-Time,test_White2004_4000-1,4.020,satisfactory,35607.124,12812.569,35804.232,0.991
-Time,test_White2004_4000-2,32.629,satisfactory,35607.124,12812.569,35804.232,0.991
-Time,test_White2004_4000-3,66.527,satisfactory,35550.253,12812.569,35804.232,0.989
-Time,test_White2004_4000-4,115.087,unsatisfactory,35437.059,12812.569,35804.232,0.984
-Time,test_White2004_4000-5,837.975,unsatisfactory,35268.624,12812.569,35804.232,0.977
-Time,test_White2004_4004-1,97.149,satisfactory,35293.672,12812.569,35804.232,0.978
-Time,test_White2004_4004-2,84.365,satisfactory,35293.672,12812.569,35804.232,0.978
-Time,test_White2004_4004-3,144.093,unsatisfactory,35237.259,12812.569,35804.232,0.975
-Time,test_White2004_4004-4,50.806,satisfactory,35181.028,12812.569,35804.232,0.973
-Time,test_White2004_4004-5,355.341,unsatisfactory,35013.416,12812.569,35804.232,0.966
-Time,test_White2004_4004-6,827.171,unsatisfactory,34930.213,12812.569,35804.232,0.962
-Time,test_White2004_4005-1,63.312,satisfactory,35804.232,12812.569,35804.232,1.000
-Time,test_White2004_4005-2,139.450,unsatisfactory,35804.232,12812.569,35804.232,1.000
-Time,test_White2004_4005-3,148.656,unsatisfactory,35746.994,12812.569,35804.232,0.998
-Time,test_White2004_4005-4,82.692,satisfactory,35633.069,12812.569,35804.232,0.993
-Time,test_White2004_4005-5,516.089,unsatisfactory,35379.397,12812.569,35804.232,0.982
-Time,test_White2004_4064-1,196.615,unsatisfactory,29315.768,12812.569,35804.232,0.718
-Time,test_White2004_4064-2,245.310,unsatisfactory,29315.768,12812.569,35804.232,0.718
-Time,test_White2004_4064-3,211.064,unsatisfactory,29265.211,12812.569,35804.232,0.716
-Time,test_White2004_4064-4,71.109,satisfactory,29181.373,12812.569,35804.232,0.712
-Time,test_White2004_4064-5,158.688,unsatisfactory,29147.984,12812.569,35804.232,0.710
-Time,test_White2004_4065-1,-34.696,satisfactory,12882.632,12812.569,35804.232,0.003
-Time,test_White2004_4065-2,-38.744,satisfactory,12874.808,12812.569,35804.232,0.003
-Time,test_White2004_4065-3,-25.218,satisfactory,12835.835,12812.569,35804.232,0.001
-Time,test_White2004_4065-4,-9.973,satisfactory,12812.569,12812.569,35804.232,
-Time,test_White2004_4065-5,249.394,unsatisfactory,12789.391,12812.569,35804.232,-0.001
-Time,test_White2004_4135-1,321.935,unsatisfactory,22612.749,12812.569,35804.232,0.426
-Time,test_White2004_4135-2,1005.156,unsatisfactory,22612.749,12812.569,35804.232,0.426
-Time,test_White2004_4135-3,1513.392,unsatisfactory,22582.933,12812.569,35804.232,0.425
-Time,test_White2004_4136-1,31.782,satisfactory,20321.712,12812.569,35804.232,0.327
-Time,test_White2004_4136-2,15.050,satisfactory,20306.748,12812.569,35804.232,0.326
-Time,test_White2004_4136-3,130.826,unsatisfactory,20261.992,12812.569,35804.232,0.324
-Time,test_White2004_4136-4,410.786,unsatisfactory,20202.636,12812.569,35804.232,0.321
-Time,test_White2004_4140-1,296.359,unsatisfactory,20321.712,12812.569,35804.232,0.327
-Time,test_White2004_4140-2,446.080,unsatisfactory,20321.712,12812.569,35804.232,0.327
-Time,test_White2004_4162-1,24.340,satisfactory,16621.332,12812.569,35804.232,0.166
-Time,test_White2004_4162-2,79.755,satisfactory,16621.332,12812.569,35804.232,0.166
-Time,test_White2004_4162-3,69.491,satisfactory,16592.153,12812.569,35804.232,0.164
-Time,test_White2004_4162-4,97.465,satisfactory,16534.111,12812.569,35804.232,0.162
-Time,test_White2004_4163-1,-34.752,satisfactory,15538.860,12812.569,35804.232,0.119
-Time,test_White2004_4163-2,-25.645,satisfactory,15538.860,12812.569,35804.232,0.119
-Time,test_White2004_4163-3,5.030,satisfactory,15513.463,12812.569,35804.232,0.117
-Time,test_White2004_4163-4,132.095,unsatisfactory,15462.927,12812.569,35804.232,0.115
+Fission rate,test_White2004_4000-1,-6.569,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4000-2,31.667,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4000-3,6.366,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4000-4,23.398,satisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
+Fission rate,test_White2004_4000-5,110.499,unsatisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
+Fission rate,test_White2004_4004-1,15.739,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4004-2,13.573,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4004-3,68.717,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4004-4,2.335,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4004-5,-21.479,satisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
+Fission rate,test_White2004_4004-6,31.267,satisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
+Fission rate,test_White2004_4005-1,-7.411,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4005-2,43.846,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4005-3,63.346,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4005-4,-49.145,satisfactory,1.080e+19,1.030e+19,1.170e+19,0.357
+Fission rate,test_White2004_4005-5,-28.973,satisfactory,1.090e+19,1.030e+19,1.170e+19,0.429
+Fission rate,test_White2004_4064-1,9.596,satisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
+Fission rate,test_White2004_4064-2,28.592,satisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
+Fission rate,test_White2004_4064-3,81.851,satisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
+Fission rate,test_White2004_4064-4,13.940,satisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
+Fission rate,test_White2004_4064-5,43.457,satisfactory,1.170e+19,1.030e+19,1.170e+19,1.000
+Fission rate,test_White2004_4065-1,-39.239,satisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
+Fission rate,test_White2004_4065-2,-37.339,satisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
+Fission rate,test_White2004_4065-3,-15.756,satisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
+Fission rate,test_White2004_4065-4,7.343,satisfactory,1.120e+19,1.030e+19,1.170e+19,0.643
+Fission rate,test_White2004_4065-5,247.835,unsatisfactory,1.110e+19,1.030e+19,1.170e+19,0.571
+Fission rate,test_White2004_4135-1,223.904,unsatisfactory,9.760e+18,1.030e+19,1.170e+19,-0.386
+Fission rate,test_White2004_4135-2,749.219,unsatisfactory,9.760e+18,1.030e+19,1.170e+19,-0.386
+Fission rate,test_White2004_4135-3,1333.750,unsatisfactory,9.770e+18,1.030e+19,1.170e+19,-0.379
+Fission rate,test_White2004_4136-1,30.141,satisfactory,1.030e+19,1.030e+19,1.170e+19,0.000
+Fission rate,test_White2004_4136-2,18.413,satisfactory,1.030e+19,1.030e+19,1.170e+19,0.000
+Fission rate,test_White2004_4136-3,154.066,unsatisfactory,1.040e+19,1.030e+19,1.170e+19,0.071
+Fission rate,test_White2004_4136-4,430.985,unsatisfactory,1.040e+19,1.030e+19,1.170e+19,0.071
+Fission rate,test_White2004_4140-1,213.762,unsatisfactory,9.530e+18,1.030e+19,1.170e+19,-0.550
+Fission rate,test_White2004_4140-2,338.990,unsatisfactory,9.540e+18,1.030e+19,1.170e+19,-0.543
+Fission rate,test_White2004_4162-1,30.000,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Fission rate,test_White2004_4162-2,89.056,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Fission rate,test_White2004_4162-3,73.205,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Fission rate,test_White2004_4162-4,120.343,unsatisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Fission rate,test_White2004_4163-1,-7.064,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Fission rate,test_White2004_4163-2,5.467,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Fission rate,test_White2004_4163-3,38.708,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Fission rate,test_White2004_4163-4,40.223,satisfactory,1.100e+19,1.030e+19,1.170e+19,0.500
+Hydrostatic stress,test_White2004_4000-1,-6.569,satisfactory,-14.800,-32.680,-3.160,0.606
+Hydrostatic stress,test_White2004_4000-2,31.667,satisfactory,-18.500,-32.680,-3.160,0.480
+Hydrostatic stress,test_White2004_4000-3,6.366,satisfactory,-20.300,-32.680,-3.160,0.419
+Hydrostatic stress,test_White2004_4000-4,23.398,satisfactory,-18.000,-32.680,-3.160,0.497
+Hydrostatic stress,test_White2004_4000-5,110.499,unsatisfactory,-4.250,-32.680,-3.160,0.963
+Hydrostatic stress,test_White2004_4004-1,15.739,satisfactory,-14.380,-32.680,-3.160,0.620
+Hydrostatic stress,test_White2004_4004-2,13.573,satisfactory,-15.430,-32.680,-3.160,0.584
+Hydrostatic stress,test_White2004_4004-3,68.717,satisfactory,-19.200,-32.680,-3.160,0.457
+Hydrostatic stress,test_White2004_4004-4,2.335,satisfactory,-22.910,-32.680,-3.160,0.331
+Hydrostatic stress,test_White2004_4004-5,-21.479,satisfactory,-12.540,-32.680,-3.160,0.682
+Hydrostatic stress,test_White2004_4004-6,31.267,satisfactory,-4.920,-32.680,-3.160,0.940
+Hydrostatic stress,test_White2004_4005-1,-7.411,satisfactory,-14.380,-32.680,-3.160,0.620
+Hydrostatic stress,test_White2004_4005-2,43.846,satisfactory,-16.000,-32.680,-3.160,0.565
+Hydrostatic stress,test_White2004_4005-3,63.346,satisfactory,-19.570,-32.680,-3.160,0.444
+Hydrostatic stress,test_White2004_4005-4,-49.145,satisfactory,-20.700,-32.680,-3.160,0.406
+Hydrostatic stress,test_White2004_4005-5,-28.973,satisfactory,-3.160,-32.680,-3.160,1.000
+Hydrostatic stress,test_White2004_4064-1,9.596,satisfactory,-9.850,-32.680,-3.160,0.773
+Hydrostatic stress,test_White2004_4064-2,28.592,satisfactory,-10.840,-32.680,-3.160,0.740
+Hydrostatic stress,test_White2004_4064-3,81.851,satisfactory,-13.440,-32.680,-3.160,0.652
+Hydrostatic stress,test_White2004_4064-4,13.940,satisfactory,-16.720,-32.680,-3.160,0.541
+Hydrostatic stress,test_White2004_4064-5,43.457,satisfactory,-20.970,-32.680,-3.160,0.397
+Hydrostatic stress,test_White2004_4065-1,-39.239,satisfactory,-6.010,-32.680,-3.160,0.903
+Hydrostatic stress,test_White2004_4065-2,-37.339,satisfactory,-6.750,-32.680,-3.160,0.878
+Hydrostatic stress,test_White2004_4065-3,-15.756,satisfactory,-8.180,-32.680,-3.160,0.830
+Hydrostatic stress,test_White2004_4065-4,7.343,satisfactory,-9.140,-32.680,-3.160,0.797
+Hydrostatic stress,test_White2004_4065-5,247.835,unsatisfactory,-10.220,-32.680,-3.160,0.761
+Hydrostatic stress,test_White2004_4135-1,223.904,unsatisfactory,-9.950,-32.680,-3.160,0.770
+Hydrostatic stress,test_White2004_4135-2,749.219,unsatisfactory,-9.970,-32.680,-3.160,0.769
+Hydrostatic stress,test_White2004_4135-3,1333.750,unsatisfactory,-11.040,-32.680,-3.160,0.733
+Hydrostatic stress,test_White2004_4136-1,30.141,satisfactory,-14.510,-32.680,-3.160,0.616
+Hydrostatic stress,test_White2004_4136-2,18.413,satisfactory,-16.680,-32.680,-3.160,0.542
+Hydrostatic stress,test_White2004_4136-3,154.066,unsatisfactory,-19.340,-32.680,-3.160,0.452
+Hydrostatic stress,test_White2004_4136-4,430.985,unsatisfactory,-17.140,-32.680,-3.160,0.526
+Hydrostatic stress,test_White2004_4140-1,213.762,unsatisfactory,-10.800,-32.680,-3.160,0.741
+Hydrostatic stress,test_White2004_4140-2,338.990,unsatisfactory,-11.710,-32.680,-3.160,0.710
+Hydrostatic stress,test_White2004_4162-1,30.000,satisfactory,-30.950,-32.680,-3.160,0.059
+Hydrostatic stress,test_White2004_4162-2,89.056,satisfactory,-32.680,-32.680,-3.160,
+Hydrostatic stress,test_White2004_4162-3,73.205,satisfactory,-27.860,-32.680,-3.160,0.163
+Hydrostatic stress,test_White2004_4162-4,120.343,unsatisfactory,-21.800,-32.680,-3.160,0.369
+Hydrostatic stress,test_White2004_4163-1,-7.064,satisfactory,-26.870,-32.680,-3.160,0.197
+Hydrostatic stress,test_White2004_4163-2,5.467,satisfactory,-27.540,-32.680,-3.160,0.174
+Hydrostatic stress,test_White2004_4163-3,38.708,satisfactory,-29.440,-32.680,-3.160,0.110
+Hydrostatic stress,test_White2004_4163-4,40.223,satisfactory,-11.060,-32.680,-3.160,0.732
+Temperature,test_White2004_4000-1,-6.569,satisfactory,2048.000,1811.000,2195.000,0.617
+Temperature,test_White2004_4000-2,31.667,satisfactory,2016.000,1811.000,2195.000,0.534
+Temperature,test_White2004_4000-3,6.366,satisfactory,1974.000,1811.000,2195.000,0.424
+Temperature,test_White2004_4000-4,23.398,satisfactory,1893.000,1811.000,2195.000,0.214
+Temperature,test_White2004_4000-5,110.499,unsatisfactory,1804.000,1811.000,2195.000,-0.018
+Temperature,test_White2004_4004-1,15.739,satisfactory,2080.000,1811.000,2195.000,0.701
+Temperature,test_White2004_4004-2,13.573,satisfactory,2068.000,1811.000,2195.000,0.669
+Temperature,test_White2004_4004-3,68.717,satisfactory,2029.000,1811.000,2195.000,0.568
+Temperature,test_White2004_4004-4,2.335,satisfactory,1966.000,1811.000,2195.000,0.404
+Temperature,test_White2004_4004-5,-21.479,satisfactory,1878.000,1811.000,2195.000,0.174
+Temperature,test_White2004_4004-6,31.267,satisfactory,1831.000,1811.000,2195.000,0.052
+Temperature,test_White2004_4005-1,-7.411,satisfactory,2080.000,1811.000,2195.000,0.701
+Temperature,test_White2004_4005-2,43.846,satisfactory,2062.000,1811.000,2195.000,0.654
+Temperature,test_White2004_4005-3,63.346,satisfactory,2018.000,1811.000,2195.000,0.539
+Temperature,test_White2004_4005-4,-49.145,satisfactory,1933.000,1811.000,2195.000,0.318
+Temperature,test_White2004_4005-5,-28.973,satisfactory,1811.000,1811.000,2195.000,0.000
+Temperature,test_White2004_4064-1,9.596,satisfactory,2142.000,1811.000,2195.000,0.862
+Temperature,test_White2004_4064-2,28.592,satisfactory,2126.000,1811.000,2195.000,0.820
+Temperature,test_White2004_4064-3,81.851,satisfactory,2080.000,1811.000,2195.000,0.701
+Temperature,test_White2004_4064-4,13.940,satisfactory,2005.000,1811.000,2195.000,0.505
+Temperature,test_White2004_4064-5,43.457,satisfactory,1944.000,1811.000,2195.000,0.346
+Temperature,test_White2004_4065-1,-39.239,satisfactory,2195.000,1811.000,2195.000,1.000
+Temperature,test_White2004_4065-2,-37.339,satisfactory,2179.000,1811.000,2195.000,0.958
+Temperature,test_White2004_4065-3,-15.756,satisfactory,2140.000,1811.000,2195.000,0.857
+Temperature,test_White2004_4065-4,7.343,satisfactory,2111.000,1811.000,2195.000,0.781
+Temperature,test_White2004_4065-5,247.835,unsatisfactory,2078.000,1811.000,2195.000,0.695
+Temperature,test_White2004_4135-1,223.904,unsatisfactory,2055.000,1811.000,2195.000,0.635
+Temperature,test_White2004_4135-2,749.219,unsatisfactory,2055.000,1811.000,2195.000,0.635
+Temperature,test_White2004_4135-3,1333.750,unsatisfactory,2039,1811.000,2195.000,0.594
+Temperature,test_White2004_4136-1,30.141,satisfactory,2125.000,1811.000,2195.000,0.818
+Temperature,test_White2004_4136-2,18.413,satisfactory,2114.000,1811.000,2195.000,0.789
+Temperature,test_White2004_4136-3,154.066,unsatisfactory,2082.000,1811.000,2195.000,0.706
+Temperature,test_White2004_4136-4,430.985,unsatisfactory,2022.000,1811.000,2195.000,0.549
+Temperature,test_White2004_4140-1,213.762,unsatisfactory,2022.000,1811.000,2195.000,0.549
+Temperature,test_White2004_4140-2,338.990,unsatisfactory,2015.000,1811.000,2195.000,0.531
+Temperature,test_White2004_4162-1,30.000,satisfactory,2071.000,1811.000,2195.000,0.677
+Temperature,test_White2004_4162-2,89.056,satisfactory,2061.000,1811.000,2195.000,0.651
+Temperature,test_White2004_4162-3,73.205,satisfactory,2033.000,1811.000,2195.000,0.578
+Temperature,test_White2004_4162-4,120.343,unsatisfactory,1971.000,1811.000,2195.000,0.417
+Temperature,test_White2004_4163-1,-7.064,satisfactory,2077.000,1811.000,2195.000,0.693
+Temperature,test_White2004_4163-2,5.467,satisfactory,2072.000,1811.000,2195.000,0.680
+Temperature,test_White2004_4163-3,38.708,satisfactory,2037.000,1811.000,2195.000,0.589
+Temperature,test_White2004_4163-4,40.223,satisfactory,1976.000,1811.000,2195.000,0.430
+Time,test_White2004_4000-1,-6.569,satisfactory,35607.124,12812.569,35804.232,0.991
+Time,test_White2004_4000-2,31.667,satisfactory,35607.124,12812.569,35804.232,0.991
+Time,test_White2004_4000-3,6.366,satisfactory,35550.253,12812.569,35804.232,0.989
+Time,test_White2004_4000-4,23.398,satisfactory,35437.059,12812.569,35804.232,0.984
+Time,test_White2004_4000-5,110.499,unsatisfactory,35268.624,12812.569,35804.232,0.977
+Time,test_White2004_4004-1,15.739,satisfactory,35293.672,12812.569,35804.232,0.978
+Time,test_White2004_4004-2,13.573,satisfactory,35293.672,12812.569,35804.232,0.978
+Time,test_White2004_4004-3,68.717,satisfactory,35237.259,12812.569,35804.232,0.975
+Time,test_White2004_4004-4,2.335,satisfactory,35181.028,12812.569,35804.232,0.973
+Time,test_White2004_4004-5,-21.479,satisfactory,35013.416,12812.569,35804.232,0.966
+Time,test_White2004_4004-6,31.267,satisfactory,34930.213,12812.569,35804.232,0.962
+Time,test_White2004_4005-1,-7.411,satisfactory,35804.232,12812.569,35804.232,1.000
+Time,test_White2004_4005-2,43.846,satisfactory,35804.232,12812.569,35804.232,1.000
+Time,test_White2004_4005-3,63.346,satisfactory,35746.994,12812.569,35804.232,0.998
+Time,test_White2004_4005-4,-49.145,satisfactory,35633.069,12812.569,35804.232,0.993
+Time,test_White2004_4005-5,-28.973,satisfactory,35379.397,12812.569,35804.232,0.982
+Time,test_White2004_4064-1,9.596,satisfactory,29315.768,12812.569,35804.232,0.718
+Time,test_White2004_4064-2,28.592,satisfactory,29315.768,12812.569,35804.232,0.718
+Time,test_White2004_4064-3,81.851,satisfactory,29265.211,12812.569,35804.232,0.716
+Time,test_White2004_4064-4,13.940,satisfactory,29181.373,12812.569,35804.232,0.712
+Time,test_White2004_4064-5,43.457,satisfactory,29147.984,12812.569,35804.232,0.710
+Time,test_White2004_4065-1,-39.239,satisfactory,12882.632,12812.569,35804.232,0.003
+Time,test_White2004_4065-2,-37.339,satisfactory,12874.808,12812.569,35804.232,0.003
+Time,test_White2004_4065-3,-15.756,satisfactory,12835.835,12812.569,35804.232,0.001
+Time,test_White2004_4065-4,7.343,satisfactory,12812.569,12812.569,35804.232,
+Time,test_White2004_4065-5,247.835,unsatisfactory,12789.391,12812.569,35804.232,-0.001
+Time,test_White2004_4135-1,223.904,unsatisfactory,22612.749,12812.569,35804.232,0.426
+Time,test_White2004_4135-2,749.219,unsatisfactory,22612.749,12812.569,35804.232,0.426
+Time,test_White2004_4135-3,1333.750,unsatisfactory,22582.933,12812.569,35804.232,0.425
+Time,test_White2004_4136-1,30.141,satisfactory,20321.712,12812.569,35804.232,0.327
+Time,test_White2004_4136-2,18.413,satisfactory,20306.748,12812.569,35804.232,0.326
+Time,test_White2004_4136-3,154.066,unsatisfactory,20261.992,12812.569,35804.232,0.324
+Time,test_White2004_4136-4,430.985,unsatisfactory,20202.636,12812.569,35804.232,0.321
+Time,test_White2004_4140-1,213.762,unsatisfactory,20321.712,12812.569,35804.232,0.327
+Time,test_White2004_4140-2,338.990,unsatisfactory,20321.712,12812.569,35804.232,0.327
+Time,test_White2004_4162-1,30.000,satisfactory,16621.332,12812.569,35804.232,0.166
+Time,test_White2004_4162-2,89.056,satisfactory,16621.332,12812.569,35804.232,0.166
+Time,test_White2004_4162-3,73.205,satisfactory,16592.153,12812.569,35804.232,0.164
+Time,test_White2004_4162-4,120.343,unsatisfactory,16534.111,12812.569,35804.232,0.162
+Time,test_White2004_4163-1,-7.064,satisfactory,15538.860,12812.569,35804.232,0.119
+Time,test_White2004_4163-2,5.467,satisfactory,15538.860,12812.569,35804.232,0.119
+Time,test_White2004_4163-3,38.708,satisfactory,15513.463,12812.569,35804.232,0.117
+Time,test_White2004_4163-4,40.223,satisfactory,15462.927,12812.569,35804.232,0.115

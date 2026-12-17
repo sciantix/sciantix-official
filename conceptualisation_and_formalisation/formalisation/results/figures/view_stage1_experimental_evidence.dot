@@ -3,7 +3,6 @@ digraph "view_stage1_experimental_evidence" {
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
   edge [fontname="Helvetica", fontsize=8, color="#555555"];
   "https://doi.org/10.1016/j.jnucmat.2003.10.008" [label="White (2004)\n«Text»", fillcolor="#cfe2f3"];
-  "https://w3id.org/nm-kos/sciantix/model#intergranular-bubble-behavior" [label="Intergranular bubble behavior\n«PhysicalModel»", fillcolor="#fce5cd"];
   "https://w3id.org/nm-kos/sciantix/variable#state_variable:intergranular-gas-swelling" [label="Intergranular gas swelling\n«VariableOfInterest»", fillcolor="#d9ead3"];
   "https://w3id.org/nm-kos/sciantix/white-measurement#test_White2004_4000-1" [label="measurement, case 4000-1\n«ExperimentalObservation»", fillcolor="#cfe2f3"];
   "https://w3id.org/sciantix/validation/data/case-4000-1" [label="case 4000-1\n«ValidationCase»", fillcolor="#d9ead3"];
@@ -11,7 +10,6 @@ digraph "view_stage1_experimental_evidence" {
   "https://w3id.org/sciantix/validation/data/sample-4000-1" [label="fuel sample, case 4000-1\n«Sample»", fillcolor="#cfe2f3"];
   "https://w3id.org/sciantix/validation/data/white-2004-dataset" [label="White intergranular swelling validation targets for SCIANTIX regression cases\n«Dataset»", fillcolor="#cfe2f3"];
   "https://www.oecd-nea.org/tools/abstract/detail/nea-1705" [label="https://www.oecd-nea.org/tools/abstract/detail/nea-1705\n«Dataset»", fillcolor="#cfe2f3"];
-  "https://w3id.org/nm-kos/sciantix/variable#state_variable:intergranular-gas-swelling" -> "https://w3id.org/nm-kos/sciantix/model#intergranular-bubble-behavior" [label="dcterms:references"];
   "https://w3id.org/nm-kos/sciantix/white-measurement#test_White2004_4000-1" -> "https://w3id.org/sciantix/validation/data/sample-4000-1" [label="sosa:hasFeatureOfInterest"];
   "https://w3id.org/nm-kos/sciantix/white-measurement#test_White2004_4000-1" -> "https://w3id.org/sciantix/validation/data/case-4000-1-measured-value" [label="sosa:hasResult"];
   "https://w3id.org/nm-kos/sciantix/white-measurement#test_White2004_4000-1" -> "https://w3id.org/nm-kos/sciantix/variable#state_variable:intergranular-gas-swelling" [label="sosa:observedProperty"];
@@ -24,6 +22,5 @@ digraph "view_stage1_experimental_evidence" {
   subgraph cluster_legend { label="legend"; fontname="Helvetica"; fontsize=10; color="#bbbbbb";
     "legend0" [label="experimental evidence", fillcolor="#cfe2f3", fontsize=9];
     "legend1" [label="validation case and domain", fillcolor="#d9ead3", fontsize=9];
-    "legend2" [label="code under validation", fillcolor="#fce5cd", fontsize=9];
   }
 }
