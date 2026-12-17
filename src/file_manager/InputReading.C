@@ -30,9 +30,13 @@
  * @return The entries of the file, by key.
  *
  * input_settings.txt, input_initial_conditions.txt and input_scaling_factors.txt share one
- * format: every entry is a single line
+ * format: every entry is a single line, written either as
  *
- *     <value(s)>  #  <Key> (<description>)
+ *     <Key> = <value(s)>  [# <comment>]
+ *
+ * or, as in earlier versions, as
+ *
+ *     <value(s)>  #  <Key> [<comment>]
  *
  * where <Key> is the first token after the '#'.
  */
@@ -48,20 +52,32 @@ NamedInput ParseNamedEntries(const std::string& path)
     {
         ++line_number;
         const std::size_t hash   = line.find('#');
-        const std::string before = line.substr(0, hash);
+        std::string       before = line.substr(0, hash);
 
         if (before.find_first_not_of(" \t\r") == std::string::npos)
             continue;  // blank line, or a comment line
 
-        std::string key;
-        if (hash != std::string::npos)
-            std::istringstream(line.substr(hash + 1)) >> key;
+        std::string       key;
+        const std::size_t equal = before.find('=');
+        if (equal != std::string::npos)
+        {
+            // key = value(s)  [# comment]
+            std::istringstream key_stream(before.substr(0, equal));
+            std::string        extra;
+            key_stream >> key >> extra;
+            if (!extra.empty())
+                key.clear();  // more than one word before '=': not a key
+            before = before.substr(equal + 1);
+        }
+        else if (hash != std::string::npos)
+            std::istringstream(line.substr(hash + 1)) >> key;  // value(s)  # key  [comment]
 
         if (key.empty())
             ErrorMessages::Fatal(file_name.c_str(),
                                  "line " + std::to_string(line_number) +
-                                     " has a value but no key; entries are written as \"<value(s)> # <key>\" "
-                                     "(convert older inputs with utilities/inputExample/convert_to_named_inputs.py)");
+                                     " has a value but no key; entries are written as \"<key> = <value(s)>\" or "
+                                     "\"<value(s)> # <key>\" (convert older inputs with "
+                                     "utilities/inputExample/convert_to_named_inputs.py)");
 
         // Silently keeping one of two values would run the case with an input the file contradicts
         if (parsed.value.count(key))
@@ -105,22 +121,118 @@ static bool lookUpEntry(const std::string& key, const NamedInput& parsed, std::s
 }
 
 /**
+ * Named values of the settings, by key without the leading 'i'. Every setting also accepts its
+ * integer index, so options without a name here (test or verification options) stay available.
+ */
+static const std::map<std::string, std::map<std::string, unsigned short int>> setting_names = {
+    {"GrainGrowth", {{"none", 0}, {"ainscough", 1}, {"van_uffelen", 2}}},
+    {"FissionProductDiffusivity",
+     {{"constant", 0},
+      {"turnbull", 1},
+      {"matzke", 2},
+      {"turnbull_beyer", 3},
+      {"ronchi", 4},
+      {"hbs", 5},
+      {"owen", 7},
+      {"nicodemo", 8},
+      {"cooper", 9},
+      {"zero", 99}}},
+    {"DiffusionSolver", {{"sda_quasi_stationary", 1}, {"sda", 2}, {"nus", 4}}},
+    {"IntraGranularBubbleBehavior",
+     {{"constant", 0}, {"pizzocri", 1}, {"white_tucker", 2}, {"similarity_ratio", 3}, {"none", 99}}},
+    {"ResolutionRate", {{"constant", 0}, {"turnbull", 1}, {"losonen", 2}, {"cognini", 3}, {"none", 99}}},
+    {"TrappingRate", {{"constant", 0}, {"ham", 1}, {"none", 99}}},
+    {"NucleationRate", {{"constant", 0}, {"olander_wongsawaeng", 1}, {"none", 99}}},
+    {"Output", {{"default", 1}}},
+    {"GrainBoundaryVacancyDiffusivity", {{"constant", 0}, {"reynolds_burton", 1}, {"white", 2}, {"hbs", 5}}},
+    {"GrainBoundaryBehaviour", {{"none", 0}, {"pastore", 1}}},
+    {"GrainBoundaryMicroCracking", {{"none", 0}, {"barani", 1}, {"cappellari", 2}}},
+    {"FuelMatrix", {{"uo2", 0}, {"uo2_hbs", 1}, {"mox", 2}}},
+    {"GrainBoundaryVenting", {{"none", 0}, {"pizzocri", 1}, {"claisse_van_uffelen", 2}, {"pagani", 3}}},
+    {"RadioactiveFissionGas", {{"off", 0}, {"on", 1}}},
+    {"Helium", {{"off", 0}, {"on", 1}}},
+    {"HeDiffusivity",
+     {{"constant", 0}, {"luzzi_limited_damage", 1}, {"luzzi_significant_damage", 2}, {"talip", 3}, {"zero", 99}}},
+    {"GrainBoundarySweeping", {{"none", 0}, {"transuranus", 1}}},
+    {"HighBurnupStructureFormation", {{"none", 0}, {"barani", 1}}},
+    {"HighBurnupStructurePorosity", {{"none", 0}, {"spino", 1}}},
+    {"HeliumProductionRate", {{"zero", 0}, {"ternary_fission", 1}, {"cechet", 2}, {"constant", 3}}},
+    {"StoichiometryDeviation",
+     {{"none", 0}, {"cox", 1}, {"bittel", 2}, {"abrefah", 3}, {"imamura", 4}, {"langmuir", 5}, {"prescribed_om", 9}}},
+    {"BubbleDiffusivity", {{"none", 0}, {"volume", 1}}},
+    {"ChromiumSolubility", {{"riglet_martial", 0}, {"optimised", 1}}},
+    {"Densification", {{"none", 0}, {"van_uffelen", 1}}},
+    {"ReleaseMode", {{"white", 0}, {"pastore", 1}}},
+    {"Thermochimica", {{"off", 0}, {"outer_node", 1}, {"all_nodes", 2}}},
+    {"NUSOutput", {{"off", 0}, {"on", 1}}},
+    {"NUSAnimation", {{"off", 0}, {"on", 1}}},
+    {"NonSym", {{"sphere", 0}, {"implantation", 1}}},
+    {"GrainBoundaryResolution", {{"off", 0}, {"on", 1}}},
+};
+
+/**
  * @brief Reads one setting from a parsed input_settings.txt.
- * @param variable_name The key of the setting.
+ * @param variable_name The key of the setting, with the leading 'i' (e.g. iGrainGrowth).
  * @param settings The parsed settings file.
  * @param output_file Stream where the setting is logged (input_check.txt).
  * @return The setting; 0 when the file leaves it out.
+ *
+ * The setting can be given with or without the leading 'i' (iGrainGrowth or GrainGrowth), and its
+ * value as an integer index or by name (2 or van_uffelen, see setting_names).
  */
 unsigned short int
 ReadOneSetting(const std::string& variable_name, const NamedInput& settings, std::ofstream& output_file)
 {
-    std::vector<double> values{0.0};
-    lookUpEntry(variable_name, settings, 1, values);
+    const std::string name = variable_name.substr(1);  // the key without the leading 'i'
 
-    if (values[0] < 0.0 || values[0] != static_cast<unsigned short int>(values[0]))
-        ErrorMessages::Fatal("InputReading.C", "the setting \"" + variable_name + "\" must be a non-negative integer");
+    const bool with_i    = settings.value.count(variable_name) > 0;
+    const bool without_i = settings.value.count(name) > 0;
+    if (with_i && without_i)
+        ErrorMessages::Fatal("InputReading.C",
+                             "the setting \"" + name + "\" is given twice, as " + variable_name + " and as " + name);
 
-    const unsigned short int variable = static_cast<unsigned short int>(values[0]);
+    unsigned short int variable(0);
+    if (with_i || without_i)
+    {
+        const std::string& key = with_i ? variable_name : name;
+        settings.consumed.insert(key);
+
+        std::istringstream stream(settings.value.at(key));
+        std::string        word, extra;
+        stream >> word >> extra;
+        if (word.empty() || !extra.empty())
+            ErrorMessages::Fatal("InputReading.C", "the setting \"" + key + "\" must hold exactly one value");
+
+        std::istringstream number(word);
+        double             numeric(0.0);
+        if (number >> numeric && number.eof())
+        {
+            // A number, accepted as in v2.5 when it is a non-negative integer (e.g. 2 or 2.0)
+            if (numeric < 0.0 || numeric != static_cast<unsigned short int>(numeric))
+                ErrorMessages::Fatal("InputReading.C", "the setting \"" + key + "\" must be a non-negative integer");
+            variable = static_cast<unsigned short int>(numeric);
+        }
+        else
+        {
+            const auto                                       names = setting_names.find(name);
+            const std::map<std::string, unsigned short int>  none;
+            const std::map<std::string, unsigned short int>& known =
+                names == setting_names.end() ? none : names->second;
+            const auto value = known.find(word);
+            if (value == known.end())
+            {
+                std::string accepted;
+                for (const auto& option : known)
+                    accepted += (accepted.empty() ? "" : ", ") + option.first;
+                ErrorMessages::Fatal("InputReading.C",
+                                     "\"" + word + "\" is not a value of the setting \"" + key +
+                                         "\"; give a non-negative integer" +
+                                         (accepted.empty() ? std::string() : " or one of: " + accepted));
+            }
+            variable = value->second;
+        }
+    }
+
     output_file << variable_name << " = " << variable << std::endl;
     return variable;
 }

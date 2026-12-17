@@ -1,0 +1,28 @@
+# Same case as validation/baker/test_Baker1977__1873K, written with the key = value syntax.
+# Options are given by name, except two that keep the integer and the old key, to check that
+# the three forms can be mixed. The output must match the original case.
+GrainGrowth                     = ainscough             # Ainscough et al. (1973)
+FissionProductDiffusivity       = turnbull              # Turnbull et al. (1988)
+DiffusionSolver                 = sda                   # SDA without quasi-stationary hypothesis
+IntraGranularBubbleBehavior     = pizzocri              # Pizzocri et al. (2018)
+ResolutionRate                  = turnbull              # Turnbull (1971)
+TrappingRate                    = ham                   # Ham (1958)
+NucleationRate                  = olander_wongsawaeng   # Olander and Wongsawaeng (2006)
+Output                          = default
+GrainBoundaryVacancyDiffusivity = reynolds_burton       # Reynolds and Burton (1979)
+GrainBoundaryBehaviour          = pastore               # Pastore et al. (2013)
+GrainBoundaryMicroCracking      = 1                     # integer value: Barani et al. (2017)
+FuelMatrix                      = uo2
+GrainBoundaryVenting            = none
+RadioactiveFissionGas           = off
+Helium                          = off
+HeDiffusivity                   = constant
+GrainBoundarySweeping           = none
+HighBurnupStructureFormation    = none
+HighBurnupStructurePorosity     = none
+HeliumProductionRate            = zero
+StoichiometryDeviation          = none
+BubbleDiffusivity               = none
+ChromiumSolubility              = riglet_martial
+Densification                   = none
+0    #    iReleaseMode (old syntax and old key: coalescence by White (2004))

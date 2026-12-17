@@ -23,28 +23,35 @@ A SCIANTIX case is a folder holding up to four plain-text input files. The code 
      - optional
      - Multiplicative factors applied to selected model parameters
 
-``input_settings.txt``, ``input_initial_conditions.txt`` and ``input_scaling_factors.txt`` share one format. Every entry is a single line:
+``input_settings.txt``, ``input_initial_conditions.txt`` and ``input_scaling_factors.txt`` share one format. Every entry is a single line, written as
+
+.. code-block:: text
+
+    <Key> = <value(s)>    [# <comment>]
+
+or, as in earlier versions of SCIANTIX, as
 
 .. code-block:: text
 
     <value(s)>    #    <Key> [<comment>]
 
-where ``<...>`` marks a placeholder and ``[...]`` an optional part. SCIANTIX looks each entry up by its **key**, the first word after the ``#``. Therefore:
+where ``<...>`` marks a placeholder and ``[...]`` an optional part. The two forms can be mixed in the same file. SCIANTIX looks each entry up by its **key** (the word before the ``=``, or the first word after the ``#``). Therefore:
 
 - the order of the lines does not matter;
-- everything after the key is a free comment for the code user and is not parsed (by convention, a description in round brackets);
+- everything after the ``#`` (after the key, in the second form) is a free comment and is not parsed;
 - a line with nothing but blanks before the ``#`` is a comment line and is ignored, as are blank lines;
 - a line with a value but no key, a key given twice, or a key the code does not know stops the run with an error;
 - an entry that is left out takes its default: 0 in ``input_settings.txt`` and ``input_initial_conditions.txt``, 1.0 in ``input_scaling_factors.txt``.
 
-For example, in
+In ``input_settings.txt`` each setting can be written with or without the leading ``i`` of its key (``GrainGrowth`` or ``iGrainGrowth``, but not both), and its value either as the integer index or by the name given in brackets in the table below. For example, the three lines
 
 .. code-block:: text
 
-    # Models for intragranular gas behaviour
-    1    #    iFissionProductDiffusivity (Turnbull et al. (1988))
+    GrainGrowth = van_uffelen    # Van Uffelen et al. (2013)
+    GrainGrowth = 2
+    2    #    iGrainGrowth (Van Uffelen et al. (2013))
 
-the first line is a comment line, ``1`` is the value, ``iFissionProductDiffusivity`` the key and ``(Turnbull et al. (1988))`` a comment.
+are equivalent. A name that does not exist for a setting stops the run with an error that lists the accepted names. The case ``verification/test_inputKeyValue`` is written with this syntax.
 
 .. note::
 
@@ -56,7 +63,7 @@ the first line is a comment line, ``1`` is the value, ``iFissionProductDiffusivi
 input_settings.txt
 ------------------
 
-The file contains one integer flag per model. Each flag selects a model option: ``0`` generally switches the model off (or uses a constant value), higher integers select a correlation or a variant. The table lists the flags, their options and the page of the documentation that describes the selected model.
+The file contains one flag per model. Each flag selects a model option, by integer index or by name (in brackets): ``0`` generally switches the model off (or uses a constant value), higher integers select a correlation or a variant. The table lists the flags, their options and the page of the documentation that describes the selected model. Options without a name are given by their integer index.
 
 .. list-table::
    :header-rows: 1
@@ -66,91 +73,94 @@ The file contains one integer flag per model. Each flag selects a model option: 
      - Options
      - Model documentation
    * - ``iGrainGrowth``
-     - 0 = no grain growth; 1 = :ref:`Ainscough et al. (1973) <ref-ainscough1973>`; 2 = :ref:`Van Uffelen et al. (2013) <ref-vanuffelen2013>`
+     - 0 (``none``) = no grain growth; 1 (``ainscough``) = :ref:`Ainscough et al. (1973) <ref-ainscough1973>`; 2 (``van_uffelen``) = :ref:`Van Uffelen et al. (2013) <ref-vanuffelen2013>`
      - :doc:`models/grain_growth`
    * - ``iFissionProductDiffusivity``
-     - 0 = constant value; 1 = :ref:`Turnbull et al. (1988) <ref-turnbull1988>`; 2 = Matzke (1980); 3 = :ref:`Turnbull and Beyer (2010) <ref-turnbull2010>`; 4 = Ronchi (2007); 5 = UO\ :sub:`2` HBS; 7 = amorphous Cr-doped UO\ :sub:`2`, Owen et al. (2023); 8 and 10 = Cr-doped UO\ :sub:`2`, :ref:`Nicodemo et al. (2024) <ref-nicodemo2024>`; 9 = Cr-doped UO\ :sub:`2`, Cooper et al. (2021); 99 = zero diffusivity (test option)
+     - 0 (``constant``) = constant value; 1 (``turnbull``) = :ref:`Turnbull et al. (1988) <ref-turnbull1988>`; 2 (``matzke``) = Matzke (1980); 3 (``turnbull_beyer``) = :ref:`Turnbull and Beyer (2010) <ref-turnbull2010>`; 4 (``ronchi``) = Ronchi (2007); 5 (``hbs``) = UO\ :sub:`2` HBS; 7 (``owen``) = amorphous Cr-doped UO\ :sub:`2`, Owen et al. (2023); 8 (``nicodemo``) and 10 = Cr-doped UO\ :sub:`2`, :ref:`Nicodemo et al. (2024) <ref-nicodemo2024>`; 9 (``cooper``) = Cr-doped UO\ :sub:`2`, Cooper et al. (2021); 99 (``zero``) = zero diffusivity (test option)
      - :doc:`models/gas_diffusion`
    * - ``iDiffusionSolver``
-     - 1 = spectral diffusion solver (SDA) with quasi-stationary hypothesis; 2 = SDA without quasi-stationary hypothesis; 4 = generalized SDA with non-uniform source (NUS), Zayat et al.; requires ``non_uniform_source.txt`` (see :ref:`input-nus`)
+     - 1 (``sda_quasi_stationary``) = spectral diffusion solver (SDA) with quasi-stationary hypothesis; 2 (``sda``) = SDA without quasi-stationary hypothesis; 4 (``nus``) = generalized SDA with non-uniform source (NUS), Zayat et al.; requires ``non_uniform_source.txt`` (see :ref:`input-nus`)
      - :doc:`models/gas_diffusion`, :doc:`solvers`
    * - ``iIntraGranularBubbleBehavior``
-     - 0 = constant bubble concentration and radius; 1 = :ref:`Pizzocri et al. (2018) <ref-pizzocri2018>`; 2 = :ref:`White and Tucker (1983) <ref-white1983>`; 3 = annealing and helium behaviour (similarity ratio); 99 = no intragranular bubbles
+     - 0 (``constant``) = constant bubble concentration and radius; 1 (``pizzocri``) = :ref:`Pizzocri et al. (2018) <ref-pizzocri2018>`; 2 (``white_tucker``) = :ref:`White and Tucker (1983) <ref-white1983>`; 3 (``similarity_ratio``) = annealing and helium behaviour (similarity ratio); 99 (``none``) = no intragranular bubbles
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iResolutionRate``
-     - 0 = constant value; 1 = :ref:`Turnbull (1971) <ref-turnbull1971>`; 2 = Lösönen (2002); 3 = thermal resolution, :ref:`Cognini et al. (2021) <ref-cognini2021>`; 99 = no resolution
+     - 0 (``constant``) = constant value; 1 (``turnbull``) = :ref:`Turnbull (1971) <ref-turnbull1971>`; 2 (``losonen``) = Lösönen (2002); 3 (``cognini``) = thermal resolution, :ref:`Cognini et al. (2021) <ref-cognini2021>`; 99 (``none``) = no resolution
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iTrappingRate``
-     - 0 = constant value; 1 = :ref:`Ham (1958) <ref-ham1958>`; 99 = no trapping
+     - 0 (``constant``) = constant value; 1 (``ham``) = :ref:`Ham (1958) <ref-ham1958>`; 99 (``none``) = no trapping
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iNucleationRate``
-     - 0 = constant value; 1 = :ref:`Olander and Wongsawaeng (2006) <ref-olander2006>`; 99 = no nucleation
+     - 0 (``constant``) = constant value; 1 (``olander_wongsawaeng``) = :ref:`Olander and Wongsawaeng (2006) <ref-olander2006>`; 99 (``none``) = no nucleation
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iOutput``
-     - 1 = default output files
+     - 1 (``default``) = default output files
      - :ref:`output-files`
    * - ``iGrainBoundaryVacancyDiffusivity``
-     - 0 = constant value; 1 = :ref:`Reynolds and Burton (1979) <ref-reynolds1979>`; 2 = :ref:`White (2004) <ref-white2004>`; 5 = UO\ :sub:`2` HBS, :ref:`Barani et al. (2022) <ref-barani2022>`
+     - 0 (``constant``) = constant value; 1 (``reynolds_burton``) = :ref:`Reynolds and Burton (1979) <ref-reynolds1979>`; 2 (``white``) = :ref:`White (2004) <ref-white2004>`; 5 (``hbs``) = UO\ :sub:`2` HBS, :ref:`Barani et al. (2022) <ref-barani2022>`
      - :doc:`models/intergranular_bubble_behavior`
    * - ``iGrainBoundaryBehaviour``
-     - 0 = no grain-boundary bubbles; 1 = :ref:`Pastore et al. (2013) <ref-pastore2013>`
+     - 0 (``none``) = no grain-boundary bubbles; 1 (``pastore``) = :ref:`Pastore et al. (2013) <ref-pastore2013>`
      - :doc:`models/intergranular_bubble_behavior`
    * - ``iReleaseMode``
-     - 0 = coalescence by :ref:`White (2004) <ref-white2004>`, saturation threshold of the fractional coverage by :ref:`Pastore et al. (2013) <ref-pastore2013>`; 1 = coalescence by :ref:`Pastore et al. (2013) <ref-pastore2013>`, :ref:`Cappellari et al. (2025) <ref-cappellari2025>`
+     - 0 (``white``) = coalescence by :ref:`White (2004) <ref-white2004>`, saturation threshold of the fractional coverage by :ref:`Pastore et al. (2013) <ref-pastore2013>`; 1 (``pastore``) = coalescence by :ref:`Pastore et al. (2013) <ref-pastore2013>`, :ref:`Cappellari et al. (2025) <ref-cappellari2025>`
      - :doc:`models/intergranular_bubble_behavior`, :doc:`models/grain_boundary_microcracking`
    * - ``iGrainBoundaryMicroCracking``
-     - 0 = no model; 1 = :ref:`Barani et al. (2017) <ref-barani2017>`; 2 = :ref:`Cappellari et al. (2025) <ref-cappellari2025>`
+     - 0 (``none``) = no model; 1 (``barani``) = :ref:`Barani et al. (2017) <ref-barani2017>`; 2 (``cappellari``) = :ref:`Cappellari et al. (2025) <ref-cappellari2025>`
      - :doc:`models/grain_boundary_microcracking`
    * - ``iGrainBoundaryVenting``
-     - 0 = no model; 1 = Pizzocri et al., D6.4 (2020), H2020 Project INSPYRE; 2 = :ref:`Claisse and Van Uffelen (2015) <ref-claisse2015>`; 3 = :ref:`Pagani et al. (2026) <ref-pagani2026>`
+     - 0 (``none``) = no model; 1 (``pizzocri``) = Pizzocri et al., D6.4 (2020), H2020 Project INSPYRE; 2 (``claisse_van_uffelen``) = :ref:`Claisse and Van Uffelen (2015) <ref-claisse2015>`; 3 (``pagani``) = :ref:`Pagani et al. (2026) <ref-pagani2026>`
      - :doc:`models/grain_boundary_venting`
    * - ``iGrainBoundarySweeping``
-     - 0 = no model; 1 = TRANSURANUS swept-volume model
+     - 0 (``none``) = no model; 1 (``transuranus``) = TRANSURANUS swept-volume model
      - :doc:`models/grain_boundary_sweeping`
    * - ``iFuelMatrix``
-     - 0 = UO\ :sub:`2`; 1 = UO\ :sub:`2` with HBS; 2 = MOX
+     - 0 (``uo2``) = UO\ :sub:`2`; 1 (``uo2_hbs``) = UO\ :sub:`2` with HBS; 2 (``mox``) = MOX
      - :doc:`models/microstructure`
    * - ``iHighBurnupStructureFormation``
-     - 0 = no model; 1 = fraction of HBS-restructured volume, :ref:`Barani et al. (2020) <ref-barani2020>`
+     - 0 (``none``) = no model; 1 (``barani``) = fraction of HBS-restructured volume, :ref:`Barani et al. (2020) <ref-barani2020>`
      - :doc:`models/high_burnup_structure_formation`
    * - ``iHighBurnupStructurePorosity``
-     - 0 = no HBS porosity evolution; 1 = HBS porosity evolution based on :ref:`Spino et al. (2006) <ref-spino2006>`
+     - 0 (``none``) = no HBS porosity evolution; 1 (``spino``) = HBS porosity evolution based on :ref:`Spino et al. (2006) <ref-spino2006>`
      - :doc:`models/high_burnup_structure_porosity`
    * - ``iRadioactiveFissionGas``
-     - 0 = no output; 1 = Xe-133 and Kr-85m written to the output. The radioactive gases are always computed; the flag only selects the output
+     - 0 (``off``) = no output; 1 (``on``) = Xe-133 and Kr-85m written to the output. The radioactive gases are always computed; the flag only selects the output
      - :doc:`models/gas_decay`
    * - ``iHelium``
-     - 0 = no output; non-zero = helium written to the output. Helium is always computed; the flag only selects the output
+     - 0 (``off``) = no output; non-zero = helium written to the output. Helium is always computed; the flag only selects the output
      - :doc:`models/gas_production`, :doc:`models/gas_diffusion`
    * - ``iHeDiffusivity``
-     - 0 = constant value; 1 = limited lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`; 2 = significant lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`; 3 = :ref:`Talip et al. (2014) <ref-talip2014>`; 99 = zero diffusivity
+     - 0 (``constant``) = constant value; 1 (``luzzi_limited_damage``) = limited lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`; 2 (``luzzi_significant_damage``) = significant lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`; 3 (``talip``) = :ref:`Talip et al. (2014) <ref-talip2014>`; 99 (``zero``) = zero diffusivity
      - :doc:`models/gas_diffusion`
    * - ``iHeliumProductionRate``
-     - 0 = zero production rate; 1 = helium from ternary fissions; 2 = linear with burnup, Cechet et al. (2021); 3 = constant production rate
+     - 0 (``zero``) = zero production rate; 1 (``ternary_fission``) = helium from ternary fissions; 2 (``cechet``) = linear with burnup, Cechet et al. (2021); 3 (``constant``) = constant production rate
      - :doc:`models/gas_production`
    * - ``iBubbleDiffusivity``
-     - 0 = not considered; 1 = volume diffusivity
+     - 0 (``none``) = not considered; 1 (``volume``) = volume diffusivity
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iStoichiometryDeviation``
-     - 0 = not considered; 1 = :ref:`Cox et al. (1986) <ref-cox1986>`; 2 = :ref:`Bittel et al. (1969) <ref-bittel1969>`; 3 = :ref:`Abrefah et al. (1994) <ref-abrefah1994>`; 4 = :ref:`Imamura et al. (1997) <ref-imamura1997>`; 5 = Langmuir-based approach; 8 = prescribed O/M history. Further options are described in the model page.
+     - 0 (``none``) = not considered; 1 (``cox``) = :ref:`Cox et al. (1986) <ref-cox1986>`; 2 (``bittel``) = :ref:`Bittel et al. (1969) <ref-bittel1969>`; 3 (``abrefah``) = :ref:`Abrefah et al. (1994) <ref-abrefah1994>`; 4 (``imamura``) = :ref:`Imamura et al. (1997) <ref-imamura1997>`; 5 (``langmuir``) = Langmuir-based approach; 9 (``prescribed_om``) = prescribed O/M history, read from the last column of ``input_history.txt``. Further options are described in the model page.
      - :doc:`models/stoichiometry_deviation`, :doc:`models/uo2_thermochemistry`, :doc:`models/gap_partial_pressure`
    * - ``iChromiumSolubility``
-     - 0 = parameter set of :ref:`Riglet-Martial et al. (2014) <ref-rigletmartial2014>`; 1 = optimised coefficients. Values above 0 also activate the chromium outputs
+     - 0 (``riglet_martial``) = parameter set of :ref:`Riglet-Martial et al. (2014) <ref-rigletmartial2014>`; 1 (``optimised``) = optimised coefficients. Values above 0 also activate the chromium outputs
      - :doc:`models/chromium_solubility`
    * - ``iDensification``
-     - 0 = not considered; 1 = fit from :ref:`Van Uffelen (2002) <ref-vanuffelen2002>`
+     - 0 (``none``) = not considered; 1 (``van_uffelen``) = fit from :ref:`Van Uffelen (2002) <ref-vanuffelen2002>`
      - :doc:`models/densification`
+   * - ``iThermochimica``
+     - 0 (``off``) = no thermochemistry; 1 (``outer_node``) = OpenCalphad equilibrium only on the radial nodes of the outer axial slice (coupling with TRANSURANUS), elsewhere as with 0; 2 (``all_nodes``) = OpenCalphad equilibrium at every node. Requires a build with OpenCalphad and ``input_thermochemistry_settings.txt``
+     - :doc:`models/uo2_thermochemistry`
    * - ``iNUSOutput``
-     - 0 = no output; 1 = write the source and initial-condition shapes. Used only with ``iDiffusionSolver = 4``
+     - 0 (``off``) = no output; 1 (``on``) = write the source and initial-condition shapes. Used only with ``iDiffusionSolver = 4``
      - :ref:`input-nus`
    * - ``iNUSAnimation``
-     - 0 = no output; 1 = write the time-resolved source shape (requires ``iNUSOutput = 1``). Used only with ``iDiffusionSolver = 4``
+     - 0 (``off``) = no output; 1 (``on``) = write the time-resolved source shape (requires ``iNUSOutput = 1``). Used only with ``iDiffusionSolver = 4``
      - :ref:`input-nus`
    * - ``iNonSym``
-     - 0 = spherical grain; 1 = implantation geometry (source on a fraction of the sphere). Used only with ``iDiffusionSolver = 4``
+     - 0 (``sphere``) = spherical grain; 1 (``implantation``) = implantation geometry (source on a fraction of the sphere). Used only with ``iDiffusionSolver = 4``
      - :ref:`input-nus`
    * - ``iGrainBoundaryResolution``
-     - 0 = off; 1 = grain-boundary re-solution as a localized source in the outer shell of the grain. Used only with ``iDiffusionSolver = 4``
+     - 0 (``off``) = off; 1 (``on``) = grain-boundary re-solution as a localized source in the outer shell of the grain. Used only with ``iDiffusionSolver = 4``
      - :ref:`input-nus`
 
 Remarks:

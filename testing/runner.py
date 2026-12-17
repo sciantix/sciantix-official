@@ -48,6 +48,7 @@ REGISTRY = [
     ("mox-po2", "verification", "test_MOX_po2", "T_",
         (), OCRequirement("column_degrade", ("upuo-v21.TDB",), OXYGEN_POTENTIAL_MARKERS)),
     ("openPorosity", "verification", "test_openPorosity", "", (), None),
+    ("inputKeyValue", "verification", "test_inputKeyValue", "", (), None),
     ("powerPulse",   "verification", "test_powerPulse",   "", (), None),
     ("oxidation",    "verification", "test_oxidation",    "test_UO2_oxidation", (), None),
     ("vercors",      "verification", "test_vercors5",     "", (), None),
