@@ -390,6 +390,14 @@ def _scaled(value: float, scale: str) -> str:
     return format(product, "f")
 
 
+def _measured_scaled(published: str, scale: str) -> str:
+    """published measured value x measured_scale, exact decimal text. With
+    scale 1 the value is returned as written in the measurements file."""
+    if Decimal(scale) == 1:
+        return published
+    return format((Decimal(published) * Decimal(scale)).normalize(), "f")
+
+
 def _slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
@@ -470,9 +478,10 @@ def export_measurements(d: Dataset) -> str:
         short = d.short(case_id)
         nodes = []
         for o, table in zip(d.observables, tables):
-            value = measured_text(d, o, case_id, table)
-            if value is None:
+            published = measured_text(d, o, case_id, table)
+            if published is None:
                 continue
+            value = _measured_scaled(published, o.measured_scale)
             parts.append(_ref(e.measurement(case_id, o)))
             nodes += [
                 {
@@ -492,6 +501,10 @@ def export_measurements(d: Dataset) -> str:
                     "qudt:unit": _ref(o.unit),
                     "prov:wasDerivedFrom": _ref(dataset_iri),
                     "prov:hasPrimarySource": _ref(d.publication),
+                    # the published number stays traceable when it is rescaled
+                    **({"dcterms:description": _en(
+                        f"published value {published} ({o.file}) x {o.measured_scale}: {o.measured_note}")}
+                       if value != published else {}),
                 },
             ]
         if nodes:

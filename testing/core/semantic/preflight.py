@@ -166,6 +166,12 @@ def _observables(r: Report, d: ds.Dataset, cases: List[str]):
                  and not any(_num_eq(k, u) for u in used if u is not None)]
         if bad:
             r.add(MISSING, f"{name}: measured values numeric", f"{o.file}: keys {bad}")
+        if o.measured_scale.strip() not in ("1", "1.0"):
+            if o.measured_note.strip():
+                r.add(OK, f"{name}: measured value = published x {o.measured_scale}", o.measured_note)
+            else:
+                r.add(MISSING, f"{name}: measured_note",
+                      f"measured_scale = {o.measured_scale} without the reason (measured_note)")
         if no_value:
             r.add(MISSING, f"{name}: a measured value for every case",
                   f"{len(no_value)} case(s) without value in {o.file}: {', '.join(no_value[:10])}")

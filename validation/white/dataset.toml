@@ -47,4 +47,8 @@ column = "Intergranular gas swelling (/)"
 scale = "100"
 unit = "unit:PERCENT"
 file = "data/ig_swelling.txt"
+# Same factor as WHITE_SWELLING_FACTOR in validation/parity_by_topic.py (used by
+# parity_plot.py, bias.py, figure_ramp_groups.py): keep the two equal.
+measured_scale = "2"
+measured_note = "White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers."
 scope_note = "The code gives the swelling as a fraction, not as a percentage (column 'Intergranular gas swelling (/)'); the computed value is multiplied by 100."

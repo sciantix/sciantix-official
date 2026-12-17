@@ -44,6 +44,8 @@ class Observable:
     suffix: str = ""       # added to the IRIs when the dataset has more quantities
     label: str = ""        # added to the labels ("measured value, case X, <label>")
     scope_note: str = ""   # skos:scopeNote of the variable of interest
+    measured_scale: str = "1"  # measured value = published value x measured_scale
+    measured_note: str = ""    # why the published value is rescaled (required if != 1)
 
 
 @dataclass
@@ -114,6 +116,8 @@ def load(group: str) -> Dataset:
             variable=o["variable"], column=o["column"], scale=str(o.get("scale", "1")),
             unit=o["unit"], file=o["file"], suffix=o.get("suffix", ""),
             label=o.get("label", ""), scope_note=o.get("scope_note", ""),
+            measured_scale=str(o.get("measured_scale", "1")),
+            measured_note=o.get("measured_note", ""),
         )
         for o in c.get("observable", [])
     ]
