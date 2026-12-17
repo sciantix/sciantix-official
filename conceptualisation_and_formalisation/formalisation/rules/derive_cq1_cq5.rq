@@ -1,0 +1,99 @@
+# Rule for CQ1 and CQ5: from each Comparison, generate
+#   - the Deviation  D = (C - M) / M x 100, in percent   (CQ1)
+#   - the Judgment, which uses D and the acceptance criterion
+#   - the Outcome, 'satisfactory' or 'unsatisfactory'   (CQ5)
+# Run on TBox + ABox; the result is added to the graph.
+# v0.6 (24/11/2026):
+#   - the comparison uses the measured and computed values (entities),
+#     results (sosa:hasResult) of the two observations of the same
+#     property on the same feature of interest;
+#   - IRIs: the deviation from the comparison; judgment and outcome from
+#     the comparison and the criterion, so that a second comparison or
+#     a second criterion do not overwrite the nodes;
+#   - the criterion is the variable of the plan the comparison belongs
+#     to (p-plan:isVariableOfPlan), not any criterion of the graph;
+#   - no division by zero, same unit on the two values;
+#   - labels from the skos:prefLabel of case and criterion.
+# v0.6.1 (15/12/2026):
+#   - comparison, deviation and outcome point to the compared quantity
+#     (schema:propertyID, as for the ranges of the validation domain):
+#     the IRI of the variable catalog, e.g.
+#     sciantix-variable:state_variable:intergranular-gas-swelling.
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX qudt:    <http://qudt.org/schema/qudt/>
+PREFIX unit:    <http://qudt.org/vocab/unit/>
+PREFIX p-plan:  <http://purl.org/net/p-plan#>
+PREFIX schema:  <https://schema.org/>
+PREFIX val:     <https://w3id.org/sciantix/validation#>
+
+CONSTRUCT {
+  ?cmp prov:generated ?dev ;
+       schema:propertyID ?q .
+  ?dev a val:Deviation ;
+       skos:prefLabel ?devLabel ;
+       qudt:numericValue ?D ;
+       qudt:unit unit:PERCENT ;
+       schema:propertyID ?q ;
+       prov:wasGeneratedBy ?cmp .
+
+  ?jdg a val:Judgment ;
+       skos:prefLabel ?jdgLabel ;
+       prov:used ?dev , ?crit ;
+       prov:generated ?out ;
+       p-plan:correspondsToStep ?astep .
+
+  ?out a val:Outcome ;
+       skos:prefLabel ?outLabel ;
+       rdf:value ?outcome ;
+       schema:propertyID ?q ;
+       prov:wasGeneratedBy ?jdg .
+}
+WHERE {
+  # the comparison and its plan
+  ?cmp a val:Comparison ;
+       prov:used ?case , ?mVal , ?cVal ;
+       p-plan:correspondsToStep ?cstep .
+  ?cstep p-plan:isStepOfPlan ?plan .
+  ?astep a val:AssessmentProcedure ;
+         p-plan:isStepOfPlan ?plan .
+  ?crit rdf:type/rdfs:subClassOf* val:AcceptanceCriterion ;
+        p-plan:isVariableOfPlan ?plan ;
+        skos:prefLabel ?critLabel ;
+        schema:minValue ?lo ;
+        schema:maxValue ?hi ;
+        qudt:unit unit:PERCENT .
+
+  # the case and the two values
+  ?case a val:ValidationCase ;
+        skos:prefLabel ?caseLabel .
+  ?mObs a val:ExperimentalObservation ;
+        sosa:hasFeatureOfInterest ?foi ;
+        sosa:observedProperty ?q ;
+        sosa:hasResult ?mVal .
+  ?mVal a val:MeasuredValue ;
+        qudt:numericValue ?M ;
+        qudt:unit ?u .
+  ?cObs a val:ComputedObservation ;
+        sosa:hasFeatureOfInterest ?foi ;   # same feature of interest
+        sosa:observedProperty ?q ;         # same property
+        sosa:hasResult ?cVal .
+  ?cVal a val:ComputedValue ;
+        qudt:numericValue ?C ;
+        qudt:unit ?u .                     # same unit
+  FILTER (?M != 0)
+
+  BIND (100 * (?C - ?M) / ?M AS ?D)
+  BIND (IF(?D >= ?lo && ?D <= ?hi, "satisfactory", "unsatisfactory") AS ?outcome)
+
+  BIND (REPLACE(STR(?crit), "^.*[/#]", "") AS ?critId)
+  BIND (IRI(CONCAT(STR(?cmp), "-deviation")) AS ?dev)
+  BIND (IRI(CONCAT(STR(?cmp), "-", ?critId, "-judgment")) AS ?jdg)
+  BIND (IRI(CONCAT(STR(?cmp), "-", ?critId, "-outcome"))  AS ?out)
+  BIND (STRLANG(CONCAT("deviation, ", STR(?caseLabel)), "en") AS ?devLabel)
+  BIND (STRLANG(CONCAT("judgment, ", STR(?caseLabel), ", ", STR(?critLabel)), "en") AS ?jdgLabel)
+  BIND (STRLANG(CONCAT("outcome, ", STR(?caseLabel), ", ", STR(?critLabel)), "en")  AS ?outLabel)
+}

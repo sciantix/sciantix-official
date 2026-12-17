@@ -1,0 +1,20 @@
+digraph "view_stage8_verification" {
+  rankdir=LR; nodesep=0.25; ranksep=0.9; concentrate=false;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8, color="#555555"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-gold-output" [label="gold output, case 4000-1\n«GoldOutput»", fillcolor="#e0e0e0"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-output" [label="output, case 4000-1\n«Output»", fillcolor="#f4cccc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-regression-check" [label="regression check, case 4000-1\n«RegressionCheck»", fillcolor="#e0e0e0"];
+  "https://w3id.org/sciantix/validation/data/mms-verification" [label="MMS verification of the SCIANTIX solvers\n«Verification»", fillcolor="#e0e0e0"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" [label="SCIANTIX 2.2.1\n«ScientificComputingTool»", fillcolor="#fce5cd"];
+  "https://w3id.org/sciantix/validation/data/solver-sda-non-quasi-stationary" [label="SDA without quasi-stationary hypothesis\n«NumericalSolver»", fillcolor="#fce5cd"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-gold-output" -> "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" [label="prov:wasAttributedTo"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-regression-check" -> "https://w3id.org/sciantix/validation/data/case-4000-1-gold-output" [label="prov:used"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-regression-check" -> "https://w3id.org/sciantix/validation/data/case-4000-1-output" [label="prov:used"];
+  "https://w3id.org/sciantix/validation/data/mms-verification" -> "https://w3id.org/sciantix/validation/data/solver-sda-non-quasi-stationary" [label="prov:used"];
+  subgraph cluster_legend { label="legend"; fontname="Helvetica"; fontsize=10; color="#bbbbbb";
+    "legend2" [label="code under validation", fillcolor="#fce5cd", fontsize=9];
+    "legend4" [label="run and result", fillcolor="#f4cccc", fontsize=9];
+    "legend7" [label="verification", fillcolor="#e0e0e0", fontsize=9];
+  }
+}

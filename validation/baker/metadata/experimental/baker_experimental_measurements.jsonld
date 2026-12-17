@@ -1,0 +1,1289 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "ssn-system": "http://www.w3.org/ns/ssn/systems/",
+    "p-plan": "http://purl.org/net/p-plan#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "schema": "https://schema.org/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "nmunit": "https://w3id.org/nm-kos/unit#",
+    "nmkos": "https://w3id.org/nm-kos/terms#",
+    "model": "https://w3id.org/nm-kos/sciantix/model#",
+    "sciantix-variable": "https://w3id.org/nm-kos/sciantix/variable#",
+    "white-measurement": "https://w3id.org/nm-kos/sciantix/white-measurement#",
+    "val": "https://w3id.org/sciantix/validation#",
+    "d": "https://w3id.org/sciantix/validation/data/",
+    "baker-measurement": "https://w3id.org/nm-kos/sciantix/baker-measurement#"
+  },
+  "@graph": [
+    {
+      "@id": "d:baker-1977-dataset",
+      "@type": "dcat:Dataset",
+      "skos:prefLabel": {
+        "@value": "Baker intragranular bubble validation targets for SCIANTIX regression cases",
+        "@language": "en"
+      },
+      "dcterms:identifier": "baker-1977-intragranular-bubble-validation-targets",
+      "dcterms:title": "Baker intragranular bubble validation targets for SCIANTIX regression cases",
+      "dcterms:description": "Intragranular gas bubble swelling, bubble radius and bubble concentration at the end of irradiation, per irradiation temperature, used by the SCIANTIX Baker regression parity workflow.",
+      "dcterms:source": [
+        {
+          "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+        }
+      ],
+      "dcterms:relation": [
+        "data/ig_swelling.txt",
+        "data/ig_radius.txt",
+        "data/ig_density.txt"
+      ],
+      "dcterms:hasPart": [
+        {
+          "@id": "baker-measurement:test_Baker1977__1273K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1273K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1273K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1373K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1373K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1373K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1473K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1473K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1473K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1573K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1573K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1573K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1673K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1673K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1673K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1773K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1773K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1773K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1873K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1873K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1873K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1973K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1973K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__1973K-concentration"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__2073K-swelling"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__2073K-radius"
+        },
+        {
+          "@id": "baker-measurement:test_Baker1977__2073K-concentration"
+        }
+      ],
+      "prov:atLocation": {
+        "@id": "https://github.com/sciantix/sciantix-official/blob/eea39a7c78a942d8410b5425b8a579a7ea850c2f/regression/baker/metadata/experimental/baker_experimental_measurements.jsonld"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1273K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1273K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1273K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1273K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1273K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1273K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1273K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.06",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1273K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1273K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1273K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1273K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1273K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1273K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1273K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000055",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1273K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1273K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1273K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1273K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1273K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1273K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1273K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "8.7e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1273K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1273K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1373K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1373K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1373K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1373K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1373K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1373K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1373K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.07",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1373K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1373K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1373K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1373K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1373K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1373K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1373K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000060",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1373K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1373K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1373K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1373K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1373K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1373K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1373K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "7.8e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1373K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1373K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1473K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1473K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1473K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1473K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1473K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1473K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1473K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.08",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1473K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1473K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1473K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1473K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1473K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1473K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1473K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000065",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1473K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1473K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1473K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1473K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1473K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1473K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1473K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "7e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1473K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1473K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1573K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1573K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1573K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1573K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1573K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1573K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1573K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.09",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1573K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1573K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1573K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1573K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1573K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1573K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1573K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000070",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1573K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1573K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1573K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1573K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1573K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1573K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1573K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "6.4e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1573K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1573K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1673K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1673K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1673K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1673K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1673K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1673K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1673K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.12",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1673K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1673K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1673K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1673K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1673K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1673K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1673K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000080",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1673K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1673K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1673K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1673K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1673K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1673K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1673K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "5.7e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1673K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1673K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1773K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1773K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1773K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1773K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1773K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1773K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1773K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.15",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1773K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1773K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1773K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1773K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1773K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1773K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1773K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000088",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1773K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1773K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1773K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1773K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1773K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1773K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1773K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "5.3e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1773K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1773K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1873K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1873K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1873K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1873K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1873K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1873K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1873K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.18",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1873K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1873K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1873K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1873K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1873K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1873K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1873K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000098",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1873K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1873K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1873K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1873K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1873K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1873K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1873K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "4.8e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1873K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1873K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1973K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1973K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1973K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1973K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1973K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1973K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.24",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1973K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1973K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1973K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1973K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1973K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1973K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000110",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__1973K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 1973K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__1973K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-1973K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-1973K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-1973K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 1973K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "4.4e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-1973K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 1973K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__2073K-swelling",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 2073K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__2073K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-2073K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-2073K-measured-value-swelling"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-2073K-measured-value-swelling",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 2073K, intragranular gas bubble swelling",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.31",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__2073K-radius",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 2073K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__2073K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-2073K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-radius"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-2073K-measured-value-radius"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-2073K-measured-value-radius",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 2073K, intragranular bubble radius",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.00000000125",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:M"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "baker-measurement:test_Baker1977__2073K-concentration",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 2073K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_Baker1977__2073K",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:baker-1977-sample-2073K"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration"
+      },
+      "sosa:hasResult": {
+        "@id": "d:baker-1977-case-2073K-measured-value-concentration"
+      }
+    },
+    {
+      "@id": "d:baker-1977-case-2073K-measured-value-concentration",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 2073K, intragranular bubble concentration",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "3.8e+23",
+        "@type": "xsd:double"
+      },
+      "qudt:unit": {
+        "@id": "nmunit:BubblePerM3"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    },
+    {
+      "@id": "d:baker-1977-sample-2073K",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 2073K",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      }
+    }
+  ]
+}

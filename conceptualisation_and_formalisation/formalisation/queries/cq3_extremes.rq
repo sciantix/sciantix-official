@@ -1,0 +1,57 @@
+# CQ3: Does the deviation grow when the influential parameters are at the
+# extremes of their range? (ASN Guide No. 28, Sec. 2.2.3, Sec. 3.3, Sec. 3.4)
+# For each case and influential parameter: the peak of the parameter in
+# the input history of the case (value farthest from zero, as in
+# derive_validation_domain.rq), its position in the range of the
+# validation domain (0 = lower end, 1 = upper end; below 0 or above 1 =
+# outside the domain), the deviation and the outcome of the case.
+# DISTINCT: the peak value can occur at more than one time point.
+# The query gives the data; the answer (trend of the deviation with the
+# position) is read from the table or from a plot of it.
+PREFIX rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms:    <http://purl.org/dc/terms/>
+PREFIX skos:       <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:       <http://www.w3.org/ns/prov#>
+PREFIX qudt:       <http://qudt.org/schema/qudt/>
+PREFIX csvw:       <http://www.w3.org/ns/csvw#>
+PREFIX schema:     <https://schema.org/>
+PREFIX ssn-system: <http://www.w3.org/ns/ssn/systems/>
+PREFIX val:        <https://w3id.org/sciantix/validation#>
+
+SELECT DISTINCT ?parameter ?caseId ?deviationPct ?outcome ?peak ?rangeMin ?rangeMax ?position
+WHERE {
+  {
+    SELECT ?case ?ip (MAX(ABS(?v)) AS ?absPeak)
+    WHERE {
+      ?case a val:ValidationCase ;
+            dcterms:hasPart/dcterms:hasPart/csvw:column ?col .
+      ?ip a val:InfluentialParameter .
+      ?col dcterms:references ?ip ;
+           schema:value ?list .
+      ?list rdf:rest*/rdf:first ?v .
+    }
+    GROUP BY ?case ?ip
+  }
+  ?case dcterms:hasPart/dcterms:hasPart/csvw:column ?col2 .
+  ?col2 dcterms:references ?ip ; schema:value ?list2 .
+  ?list2 rdf:rest*/rdf:first ?peak .
+  FILTER (ABS(?peak) = ?absPeak)
+
+  ?ip skos:prefLabel ?parameter .
+  ?dom a val:ValidationDomain ;
+       ssn-system:inCondition ?range .
+  ?range schema:propertyID ?ip ;
+         schema:minValue ?rangeMin ;
+         schema:maxValue ?rangeMax .
+  ?case dcterms:identifier ?caseId .
+  ?cmp a val:Comparison ;
+       prov:used ?case ;
+       prov:generated ?dev .
+  ?dev a val:Deviation ;
+       qudt:numericValue ?deviationPct .
+  ?jdg prov:used ?dev ;
+       prov:generated ?out .
+  ?out rdf:value ?outcome .
+  BIND (IF(?rangeMax != ?rangeMin, (?peak - ?rangeMin) / (?rangeMax - ?rangeMin), "") AS ?position)
+}
+ORDER BY ?parameter ?caseId ?deviationPct

@@ -1,0 +1,35 @@
+digraph "view_sub_initial_conditions" {
+  rankdir=LR; nodesep=0.25; ranksep=0.9; concentrate=false;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8, color="#555555"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-0" [label="initial grain radius (m)\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-1" [label="initial Xe (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-10" [label="initial Xe133 (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-11" [label="initial Kr85m (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-12" [label="initial fuel stoichiometry deviation (\\)\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-2" [label="initial Kr (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-3" [label="initial He (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-4" [label="initial intragranular bubble concentration (at/m3), radius (m)\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-5" [label="initial fuel burn-up (MWd/kgUO2)\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-6" [label="initial fuel effective burn-up (MWd/kgUO2)\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-7" [label="initial irradiation time (h)\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-8" [label="initial fuel density (kg/m3)\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-ic-9" [label="initial U234 U235 U236 U237 U238 (% of heavy atoms) content\n«Entity»", fillcolor="#ffffff"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" [label="initial conditions, case 4000-1\n«InitialConditions»", fillcolor="#fff2cc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-0" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-1" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-10" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-11" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-12" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-2" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-3" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-4" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-5" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-6" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-7" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-8" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" -> "https://w3id.org/sciantix/validation/data/case-4000-1-ic-9" [label="dcterms:hasPart"];
+  subgraph cluster_legend { label="legend"; fontname="Helvetica"; fontsize=10; color="#bbbbbb";
+    "legend3" [label="input", fillcolor="#fff2cc", fontsize=9];
+  }
+}

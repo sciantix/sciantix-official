@@ -26,7 +26,7 @@ import os
 import argparse
 from collections import namedtuple
 
-from testing.core.generic_runner import run_group
+from testing.core.generic_runner import run_group, SEMANTIC_FAILURES
 from testing.core.report import generate_html_report
 from testing.core.oc_status import detect_oc_status
 from testing.core import mox_po2_runner
@@ -229,7 +229,23 @@ def main():
     oc_summary = "\n".join(oc_notes) if oc_notes else None
     generate_html_report(results, report_dir, oc_summary=oc_summary)
 
-    sys.exit(1 if failed else 0)
+    ### NEO4MAT - SCIANTIX-DIVA
+    # The semantic export runs outside the physics check, so a metadata problem
+    # never marks a physics case FAILED. It must still be visible and must still
+    # fail the run, or an export that breaks on every case looks like success.
+    if SEMANTIC_FAILURES:
+        print(f"\n=== SEMANTIC EXPORT: {len(SEMANTIC_FAILURES)} FAILED ===")
+        for name, error in SEMANTIC_FAILURES:
+            print(f"{name:<60} {error}")
+        print("Physics results above are unaffected: the metadata export runs "
+              "outside the physics check.")
+    ###
+
+    if failed:
+        sys.exit(1)
+    if SEMANTIC_FAILURES:
+        sys.exit(2)
+    sys.exit(0)
 
 if __name__ == "__main__":
     main()

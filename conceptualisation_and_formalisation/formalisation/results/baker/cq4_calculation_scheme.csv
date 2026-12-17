@@ -1,0 +1,235 @@
+caseId,code,setting,value,refersTo,kind
+test_Baker1977__1273K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1273K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1273K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1273K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1373K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1373K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1373K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1473K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1473K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1473K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1573K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1573K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1573K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1673K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1673K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1673K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1773K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1773K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1773K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1873K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1873K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1873K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__1973K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__1973K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__1973K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iGrainGrowth,1,Grain growth,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iFissionGasDiffusivity,1,Gas diffusion,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iDiffusionSolver,2,Gas diffusion,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iDiffusionSolver,2,SDA without quasi-stationary hypothesis,numerical solver
+test_Baker1977__2073K,SCIANTIX 2.2.1,iIntraGranularBubbleBehavior,1,Intragranular bubble behaviour,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iResolutionRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iTrappingRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iNucleationRate,1,Intragranular bubble behaviour,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iOutput,1,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iGrainBoundaryVacancyDiffusivity,1,Intergranular bubble behavior,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iGrainBoundaryBehaviour,1,Intergranular bubble behavior,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iGrainBoundaryMicroCracking,1,Grain-boundary micro-cracking,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iFuelMatrix,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iGrainBoundaryVenting,0,Grain-boundary venting,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iRadioactiveFissionGas,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iHelium,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iHeDiffusivity,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iGrainBoundarySweeping,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iHighBurnupStructureFormation,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iHighBurnupStructurePorosity,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iHeliumProductionRate,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iStoichiometryDeviation,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iBubbleDiffusivity,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iChromiumSolubility,0,,
+test_Baker1977__2073K,SCIANTIX 2.2.1,iDensification,0,Densification,physical model
+test_Baker1977__2073K,SCIANTIX 2.2.1,iReleaseMode,0,Intergranular bubble behavior,physical model

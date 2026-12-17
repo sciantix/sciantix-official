@@ -1,0 +1,72 @@
+# Rule for the validation domain (CQ2), run after derive_cq1_cq5.rq.
+# ASN Guide No. 28, Glossary, 'Validation range': the variation range of
+# the characteristic variables for which the SCT results are considered
+# satisfactory. So the ranges are computed only over the validation
+# cases whose outcome is 'satisfactory'.
+# For each satisfactory case and influential parameter, the
+# characteristic value is the peak of the input history: the value
+# farthest from zero (maximum temperature and fission rate, most negative
+# hydrostatic stress, duration for time).
+# One val:Range per influential parameter, linked to the domain with
+# ssn-system:inCondition.
+PREFIX rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms:    <http://purl.org/dc/terms/>
+PREFIX skos:       <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:       <http://www.w3.org/ns/prov#>
+PREFIX qudt:       <http://qudt.org/schema/qudt/>
+PREFIX csvw:       <http://www.w3.org/ns/csvw#>
+PREFIX schema:     <https://schema.org/>
+PREFIX ssn-system: <http://www.w3.org/ns/ssn/systems/>
+PREFIX val:        <https://w3id.org/sciantix/validation#>
+
+CONSTRUCT {
+  ?dom ssn-system:inCondition ?range .
+  ?range a val:Range ;
+         skos:prefLabel ?rangeLabel ;
+         schema:propertyID ?ip ;
+         schema:minValue ?min ;
+         schema:maxValue ?max ;
+         qudt:unit ?u ;
+         dcterms:description ?descr .
+}
+WHERE {
+  {
+    SELECT ?ip (MIN(?peak) AS ?min) (MAX(?peak) AS ?max) (COUNT(DISTINCT ?case) AS ?n)
+    WHERE {
+      {
+        # peak (largest absolute value) of each parameter in each satisfactory case
+        SELECT ?case ?ip (MAX(ABS(?v)) AS ?absPeak)
+        WHERE {
+          ?out a val:Outcome ; rdf:value "satisfactory" ; prov:wasGeneratedBy ?jdg .
+          ?jdg prov:used ?dev .
+          ?cmp a val:Comparison ; prov:generated ?dev ; prov:used ?case .
+          ?case a val:ValidationCase ; dcterms:hasPart ?input .
+          ?input a val:Input ; dcterms:hasPart ?ih .
+          ?ih a val:InputHistory ; csvw:column ?col .
+          ?ip a val:InfluentialParameter .
+          ?col dcterms:references ?ip ; schema:value ?list .
+          ?list rdf:rest*/rdf:first ?v .
+        }
+        GROUP BY ?case ?ip
+      }
+      # the signed value of the peak
+      ?case dcterms:hasPart/dcterms:hasPart/csvw:column ?col2 .
+      ?col2 dcterms:references ?ip ; schema:value ?list2 .
+      ?list2 rdf:rest*/rdf:first ?peak .
+      FILTER (ABS(?peak) = ?absPeak)
+    }
+    GROUP BY ?ip
+  }
+  # guard: with no satisfactory case (or no case file loaded) the
+  # aggregate gives one row with ?ip unbound, which must generate nothing
+  FILTER (BOUND(?ip) && ?n > 0)
+  ?dom a val:ValidationDomain ;
+       skos:prefLabel ?domLabel .
+  ?ip a val:InfluentialParameter ;
+      skos:prefLabel ?ipLabel .
+  OPTIONAL { ?ip qudt:unit ?u }
+  BIND (IRI(CONCAT(STR(?dom), "-", REPLACE(STR(?ip), "^.*[:/#]", ""))) AS ?range)
+  BIND (STRLANG(CONCAT(LCASE(STR(?ipLabel)), " range, ", STR(?domLabel)), "en") AS ?rangeLabel)
+  BIND (STRLANG(CONCAT("minimum and maximum, over the ", STR(?n),
+        " satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"), "en") AS ?descr)
+}

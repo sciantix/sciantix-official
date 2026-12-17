@@ -1,0 +1,5 @@
+parameter,min,max,unit,description
+Fission rate,1.000e+19,1.000e+19,fiss / m3 s,"minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"
+Hydrostatic stress,0,0,MPa,"minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"
+Temperature,1273,2073,K,"minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"
+Time,5500,5500,h,"minimum and maximum, over the 9 satisfactory cases in the graph, of the peak of the input history (value farthest from zero)"

@@ -1,0 +1,363 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "ssn-system": "http://www.w3.org/ns/ssn/systems/",
+    "p-plan": "http://purl.org/net/p-plan#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "schema": "https://schema.org/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "nmunit": "https://w3id.org/nm-kos/unit#",
+    "nmkos": "https://w3id.org/nm-kos/terms#",
+    "model": "https://w3id.org/nm-kos/sciantix/model#",
+    "sciantix-variable": "https://w3id.org/nm-kos/sciantix/variable#",
+    "white-measurement": "https://w3id.org/nm-kos/sciantix/white-measurement#",
+    "val": "https://w3id.org/sciantix/validation#",
+    "d": "https://w3id.org/sciantix/validation/data/",
+    "baker-measurement": "https://w3id.org/nm-kos/sciantix/baker-measurement#"
+  },
+  "@graph": [
+    {
+      "@id": "https://doi.org/10.1016/0022-3115(77)90195-7",
+      "skos:prefLabel": {
+        "@value": "Baker (1977)",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sciantix-variable:state_variable:intragranular-gas-bubble-swelling",
+      "@type": "val:VariableOfInterest",
+      "skos:scopeNote": {
+        "@value": "The code gives the swelling as a fraction, not as a percentage (column 'Intragranular gas bubble swelling (/)'); the computed value is multiplied by 100.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sciantix-variable:state_variable:intragranular-bubble-radius",
+      "@type": "val:VariableOfInterest"
+    },
+    {
+      "@id": "sciantix-variable:state_variable:intragranular-bubble-concentration",
+      "@type": "val:VariableOfInterest"
+    },
+    {
+      "@id": "sciantix-variable:history_variable:time",
+      "@type": "val:InfluentialParameter"
+    },
+    {
+      "@id": "sciantix-variable:history_variable:temperature",
+      "@type": "val:InfluentialParameter"
+    },
+    {
+      "@id": "sciantix-variable:history_variable:fission-rate",
+      "@type": "val:InfluentialParameter"
+    },
+    {
+      "@id": "sciantix-variable:history_variable:hydrostatic-stress",
+      "@type": "val:InfluentialParameter"
+    },
+    {
+      "@id": "d:baker-1977-validation-matrix",
+      "@type": "val:ValidationMatrix",
+      "skos:prefLabel": {
+        "@value": "Baker 1977 validation matrix",
+        "@language": "en"
+      },
+      "dcterms:extent": "9 cases",
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/0022-3115(77)90195-7"
+      },
+      "prov:hadMember": [
+        {
+          "@id": "d:baker-1977-case-1273K"
+        },
+        {
+          "@id": "d:baker-1977-case-1373K"
+        },
+        {
+          "@id": "d:baker-1977-case-1473K"
+        },
+        {
+          "@id": "d:baker-1977-case-1573K"
+        },
+        {
+          "@id": "d:baker-1977-case-1673K"
+        },
+        {
+          "@id": "d:baker-1977-case-1773K"
+        },
+        {
+          "@id": "d:baker-1977-case-1873K"
+        },
+        {
+          "@id": "d:baker-1977-case-1973K"
+        },
+        {
+          "@id": "d:baker-1977-case-2073K"
+        }
+      ],
+      "p-plan:isVariableOfPlan": {
+        "@id": "d:baker-1977-validation-procedure"
+      },
+      "prov:atLocation": {
+        "@id": "https://github.com/sciantix/sciantix-official/tree/eea39a7c78a942d8410b5425b8a579a7ea850c2f/regression/baker"
+      },
+      "rdfs:comment": {
+        "@value": "Members: the Baker cases of regression/baker with an output.txt.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "d:baker-1977-validation-domain",
+      "@type": "val:ValidationDomain",
+      "skos:prefLabel": {
+        "@value": "Baker 1977 validation domain",
+        "@language": "en"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:baker-1977-validation-matrix"
+      }
+    },
+    {
+      "@id": "d:sciantix-2.2.1",
+      "@type": "val:ScientificComputingTool",
+      "skos:prefLabel": {
+        "@value": "SCIANTIX 2.2.1",
+        "@language": "en"
+      },
+      "schema:name": "SCIANTIX",
+      "schema:softwareVersion": "2.2.1",
+      "dcterms:type": "simulation code",
+      "schema:softwareHelp": {
+        "@id": "https://sciantix.github.io/sciantix-official/models.html"
+      },
+      "nmkos:repositoryBranch": "project/NEO4MAT_DIVA",
+      "prov:atLocation": {
+        "@id": "https://github.com/sciantix/sciantix-official/tree/eea39a7c78a942d8410b5425b8a579a7ea850c2f"
+      },
+      "dcterms:hasPart": [
+        {
+          "@id": "model:densification"
+        },
+        {
+          "@id": "model:grain-growth"
+        },
+        {
+          "@id": "model:gas-production"
+        },
+        {
+          "@id": "model:gas-diffusion"
+        },
+        {
+          "@id": "model:intragranular-bubble-behaviour"
+        },
+        {
+          "@id": "model:intergranular-bubble-behavior"
+        },
+        {
+          "@id": "model:grain-boundary-micro-cracking"
+        },
+        {
+          "@id": "model:grain-boundary-venting"
+        },
+        {
+          "@id": "d:solver-sda-non-quasi-stationary"
+        }
+      ],
+      "ssn-system:hasOperatingRange": {
+        "@id": "d:baker-1977-validation-domain"
+      },
+      "rdfs:comment": {
+        "@value": "Name, version, role, documentation and branch from the key 'software' of case_metadata.jsonld. The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:densification",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Densification",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:grain-growth",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Grain growth",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:gas-production",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Gas production",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:gas-diffusion",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Gas diffusion",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:intragranular-bubble-behaviour",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Intragranular bubble behaviour",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:intergranular-bubble-behavior",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Intergranular bubble behavior",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:grain-boundary-micro-cracking",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Grain-boundary micro-cracking",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "model:grain-boundary-venting",
+      "@type": "val:PhysicalModel",
+      "skos:prefLabel": {
+        "@value": "Grain-boundary venting",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "d:solver-sda-non-quasi-stationary",
+      "@type": "val:NumericalSolver",
+      "skos:prefLabel": {
+        "@value": "SDA without quasi-stationary hypothesis",
+        "@language": "en"
+      },
+      "dcterms:identifier": "iDiffusionSolver=2",
+      "dcterms:source": "src/classes/Solver.C",
+      "rdfs:comment": {
+        "@value": "Name from the description of the setting iDiffusionSolver (value 2) in input.json.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "d:criterion-factor-2",
+      "@type": "val:DeviationAcceptanceCriterion",
+      "skos:prefLabel": {
+        "@value": "factor-2 band",
+        "@language": "en"
+      },
+      "schema:minValue": {
+        "@value": "-50.0",
+        "@type": "xsd:decimal"
+      },
+      "schema:maxValue": {
+        "@value": "100.0",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "p-plan:isVariableOfPlan": {
+        "@id": "d:baker-1977-validation-procedure"
+      },
+      "rdfs:comment": {
+        "@value": "-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (regression/core/plot.py, lines 68-71).",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "d:baker-1977-validation-procedure",
+      "@type": "val:ValidationProcedure",
+      "skos:prefLabel": {
+        "@value": "separate-effect validation of SCIANTIX on Baker (1977)",
+        "@language": "en"
+      },
+      "dcterms:source": "ASN Guide No. 28, Sec. 3.3, validation with separate effects"
+    },
+    {
+      "@id": "d:baker-1977-simulation-procedure",
+      "@type": "val:SimulationProcedure",
+      "skos:prefLabel": {
+        "@value": "simulation procedure",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Run of the code on the case.",
+        "@language": "en"
+      },
+      "dcterms:source": "runRegression.sh / regression.runner",
+      "p-plan:isStepOfPlan": {
+        "@id": "d:baker-1977-validation-procedure"
+      }
+    },
+    {
+      "@id": "d:baker-1977-comparison-procedure",
+      "@type": "val:ComparisonProcedure",
+      "skos:prefLabel": {
+        "@value": "comparison procedure",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x scale (100 for the swelling, 1 for bubble radius and concentration).",
+        "@language": "en"
+      },
+      "dcterms:source": "regression/baker/parity_plot.py",
+      "p-plan:isStepOfPlan": {
+        "@id": "d:baker-1977-validation-procedure"
+      },
+      "p-plan:isPrecededBy": {
+        "@id": "d:baker-1977-simulation-procedure"
+      }
+    },
+    {
+      "@id": "d:baker-1977-assessment-procedure",
+      "@type": "val:AssessmentProcedure",
+      "skos:prefLabel": {
+        "@value": "assessment procedure",
+        "@language": "en"
+      },
+      "dcterms:description": {
+        "@value": "Comparison of the deviation with the acceptance criterion of the validation procedure.",
+        "@language": "en"
+      },
+      "p-plan:isStepOfPlan": {
+        "@id": "d:baker-1977-validation-procedure"
+      },
+      "p-plan:isPrecededBy": {
+        "@id": "d:baker-1977-comparison-procedure"
+      }
+    },
+    {
+      "@id": "d:mms-verification",
+      "@type": "val:Verification",
+      "skos:prefLabel": {
+        "@value": "MMS verification of the SCIANTIX solvers",
+        "@language": "en"
+      },
+      "dcterms:source": "Pizzocri, Barani, Luzzi (2020), J. Nucl. Mater. 532, 152042, Sec. 2 and Table 1",
+      "prov:used": {
+        "@id": "d:solver-sda-non-quasi-stationary"
+      }
+    }
+  ]
+}

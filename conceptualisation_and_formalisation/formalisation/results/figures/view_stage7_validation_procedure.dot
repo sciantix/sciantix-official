@@ -1,0 +1,28 @@
+digraph "view_stage7_validation_procedure" {
+  rankdir=LR; nodesep=0.25; ranksep=0.9; concentrate=false;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8, color="#555555"];
+  "https://w3id.org/sciantix/validation/data/assessment-procedure" [label="assessment procedure\n«AssessmentProcedure»", fillcolor="#d9d2e9"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-comparison" [label="comparison, case 4000-1\n«Comparison»", fillcolor="#ead1dc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-comparison-criterion-factor-2-judgment" [label="judgment, case 4000-1, factor-2 band\n«Judgment»", fillcolor="#ead1dc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-simulation" [label="simulation, case 4000-1\n«Simulation»", fillcolor="#f4cccc"];
+  "https://w3id.org/sciantix/validation/data/comparison-procedure" [label="comparison procedure\n«ComparisonProcedure»", fillcolor="#d9d2e9"];
+  "https://w3id.org/sciantix/validation/data/simulation-procedure" [label="simulation procedure\n«SimulationProcedure»", fillcolor="#d9d2e9"];
+  "https://w3id.org/sciantix/validation/data/validation-procedure" [label="separate-effect validation of SCIANTIX on White (2004)\n«ValidationProcedure»", fillcolor="#d9d2e9"];
+  "https://w3id.org/sciantix/validation/data/white-2004-validation-matrix" [label="White 2004 validation matrix\n«ValidationMatrix»", fillcolor="#d9ead3"];
+  "https://w3id.org/sciantix/validation/data/assessment-procedure" -> "https://w3id.org/sciantix/validation/data/comparison-procedure" [label="p-plan:isPrecededBy"];
+  "https://w3id.org/sciantix/validation/data/assessment-procedure" -> "https://w3id.org/sciantix/validation/data/validation-procedure" [label="p-plan:isStepOfPlan"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-comparison" -> "https://w3id.org/sciantix/validation/data/comparison-procedure" [label="p-plan:correspondsToStep"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-comparison-criterion-factor-2-judgment" -> "https://w3id.org/sciantix/validation/data/assessment-procedure" [label="p-plan:correspondsToStep"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-simulation" -> "https://w3id.org/sciantix/validation/data/simulation-procedure" [label="p-plan:correspondsToStep"];
+  "https://w3id.org/sciantix/validation/data/comparison-procedure" -> "https://w3id.org/sciantix/validation/data/simulation-procedure" [label="p-plan:isPrecededBy"];
+  "https://w3id.org/sciantix/validation/data/comparison-procedure" -> "https://w3id.org/sciantix/validation/data/validation-procedure" [label="p-plan:isStepOfPlan"];
+  "https://w3id.org/sciantix/validation/data/simulation-procedure" -> "https://w3id.org/sciantix/validation/data/validation-procedure" [label="p-plan:isStepOfPlan"];
+  "https://w3id.org/sciantix/validation/data/white-2004-validation-matrix" -> "https://w3id.org/sciantix/validation/data/validation-procedure" [label="p-plan:isVariableOfPlan"];
+  subgraph cluster_legend { label="legend"; fontname="Helvetica"; fontsize=10; color="#bbbbbb";
+    "legend1" [label="validation case and domain", fillcolor="#d9ead3", fontsize=9];
+    "legend4" [label="run and result", fillcolor="#f4cccc", fontsize=9];
+    "legend5" [label="comparison and judgment", fillcolor="#ead1dc", fontsize=9];
+    "legend6" [label="validation procedure", fillcolor="#d9d2e9", fontsize=9];
+  }
+}

@@ -1,0 +1,41 @@
+# CQ4: With which physical models, settings and solver is each case
+# calculated? (ASN Guide No. 28, Glossary 'Calculation scheme', Sec. 3.3,
+# Sec. 2.2.2)
+# For each case: the code, each setting with its value, and the physical
+# model or numerical solver the setting refers to (related_models of
+# input.json). The value of the setting says which option is used; the
+# query does not decide which values mean "not used".
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX schema:  <https://schema.org/>
+PREFIX val:     <https://w3id.org/sciantix/validation#>
+
+SELECT ?caseId ?code ?setting ?value ?refersTo ?kind
+WHERE {
+  ?case a val:ValidationCase ;
+        dcterms:identifier ?caseId ;
+        dcterms:hasPart ?input .
+  ?input a val:Input ;
+         dcterms:hasPart ?is .
+  ?is a val:InputSettings ;
+      dcterms:hasPart ?s .
+  ?s schema:name ?setting ;
+     schema:value ?value ;
+     schema:position ?pos .
+  OPTIONAL {
+    ?sim a val:Simulation ;
+         prov:used ?input ;
+         prov:wasAssociatedWith ?sct .
+    ?sct skos:prefLabel ?code .
+  }
+  OPTIONAL {
+    ?s dcterms:references ?ref .
+    OPTIONAL { ?ref skos:prefLabel ?refLabel }
+    OPTIONAL { ?ref a val:PhysicalModel .   BIND ("physical model" AS ?k1) }
+    OPTIONAL { ?ref a val:NumericalSolver . BIND ("numerical solver" AS ?k2) }
+    BIND (COALESCE(STR(?refLabel), STR(?ref)) AS ?refersTo)
+    BIND (COALESCE(?k1, ?k2) AS ?kind)
+  }
+}
+ORDER BY ?caseId ?pos ?refersTo

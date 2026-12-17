@@ -1,0 +1,2333 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "ssn-system": "http://www.w3.org/ns/ssn/systems/",
+    "p-plan": "http://purl.org/net/p-plan#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "schema": "https://schema.org/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "nmunit": "https://w3id.org/nm-kos/unit#",
+    "nmkos": "https://w3id.org/nm-kos/terms#",
+    "model": "https://w3id.org/nm-kos/sciantix/model#",
+    "sciantix-variable": "https://w3id.org/nm-kos/sciantix/variable#",
+    "white-measurement": "https://w3id.org/nm-kos/sciantix/white-measurement#",
+    "val": "https://w3id.org/sciantix/validation#",
+    "d": "https://w3id.org/sciantix/validation/data/"
+  },
+  "@graph": [
+    {
+      "@id": "d:white-2004-dataset",
+      "@type": "dcat:Dataset",
+      "skos:prefLabel": {
+        "@value": "White intergranular swelling validation targets for SCIANTIX regression cases",
+        "@language": "en"
+      },
+      "dcterms:identifier": "white-2004-intergranular-swelling-validation-targets",
+      "dcterms:title": "White intergranular swelling validation targets for SCIANTIX regression cases",
+      "dcterms:description": "Case-level intergranular gas swelling values used by the SCIANTIX White regression parity workflow.",
+      "dcterms:source": [
+        {
+          "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+        },
+        {
+          "@id": "https://www.oecd-nea.org/tools/abstract/detail/nea-1705"
+        }
+      ],
+      "dcterms:relation": "data/ig_swelling.txt",
+      "dcterms:hasPart": [
+        {
+          "@id": "white-measurement:test_White2004_4000-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4000-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4000-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4000-4"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4000-5"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4004-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4004-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4004-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4004-4"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4004-5"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4004-6"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4005-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4005-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4005-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4005-4"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4005-5"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4064-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4064-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4064-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4064-4"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4064-5"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4065-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4065-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4065-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4065-4"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4065-5"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4135-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4135-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4135-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4136-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4136-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4136-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4136-4"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4140-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4140-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4162-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4162-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4162-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4162-4"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4163-1"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4163-2"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4163-3"
+        },
+        {
+          "@id": "white-measurement:test_White2004_4163-4"
+        }
+      ],
+      "prov:atLocation": {
+        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/metadata/experimental/white_experimental_measurements.jsonld"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4000-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4000-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4000-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4000-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4000-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4000-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4000-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.97",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4000-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4000-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4000-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4000-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4000-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4000-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4000-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4000-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4000-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.68",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4000-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4000-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4000-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4000-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4000-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4000-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4000-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4000-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4000-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.53",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4000-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4000-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4000-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4000-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4000-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4000-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4000-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4000-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4000-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.46",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4000-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4000-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4000-5",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4000-5",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4000-5",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4000-5"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4000-5-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4000-5-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4000-5",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.17",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4000-5",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4000-5",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4004-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4004-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4004-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4004-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4004-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4004-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4004-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.62",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4004-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4004-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4004-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4004-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4004-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4004-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4004-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4004-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4004-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.70",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4004-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4004-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4004-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4004-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4004-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4004-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4004-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4004-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4004-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.44",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4004-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4004-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4004-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4004-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4004-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4004-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4004-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4004-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4004-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.56",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4004-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4004-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4004-5",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4004-5",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4004-5",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4004-5"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4004-5-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4004-5-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4004-5",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.27",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4004-5",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4004-5",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4004-6",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4004-6",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4004-6",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4004-6"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4004-6-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4004-6-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4004-6",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.16",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4004-6",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4004-6",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4005-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4005-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4005-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4005-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4005-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4005-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4005-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.94",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4005-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4005-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4005-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4005-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4005-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4005-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4005-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4005-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4005-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.57",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4005-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4005-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4005-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4005-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4005-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4005-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4005-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4005-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4005-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.42",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4005-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4005-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4005-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4005-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4005-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4005-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4005-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4005-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4005-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.54",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4005-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4005-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4005-5",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4005-5",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4005-5",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4005-5"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4005-5-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4005-5-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4005-5",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.27",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4005-5",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4005-5",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4064-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4064-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4064-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4064-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4064-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4064-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4064-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "1.07",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4064-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4064-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4064-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4064-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4064-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4064-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4064-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4064-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4064-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.86",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4064-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4064-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4064-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4064-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4064-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4064-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4064-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4064-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4064-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.63",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4064-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4064-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4064-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4064-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4064-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4064-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4064-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4064-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4064-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.74",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4064-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4064-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4064-5",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4064-5",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4064-5",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4064-5"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4064-5-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4064-5-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4064-5",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.59",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4064-5",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4064-5",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4065-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4065-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4065-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4065-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4065-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4065-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4065-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "1.25",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4065-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4065-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4065-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4065-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4065-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4065-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4065-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4065-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4065-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "1.35",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4065-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4065-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4065-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4065-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4065-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4065-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4065-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4065-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4065-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.97",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4065-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4065-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4065-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4065-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4065-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4065-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4065-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4065-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4065-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.79",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4065-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4065-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4065-5",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4065-5",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4065-5",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4065-5"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4065-5-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4065-5-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4065-5",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.21",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4065-5",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4065-5",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4135-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4135-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4135-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4135-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4135-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4135-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4135-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.42",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4135-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4135-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4135-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4135-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4135-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4135-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4135-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4135-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4135-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.16",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4135-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4135-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4135-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4135-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4135-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4135-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4135-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4135-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4135-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.09",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4135-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4135-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4136-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4136-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4136-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4136-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4136-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4136-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4136-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.60",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4136-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4136-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4136-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4136-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4136-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4136-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4136-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4136-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4136-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.62",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4136-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4136-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4136-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4136-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4136-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4136-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4136-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4136-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4136-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.26",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4136-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4136-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4136-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4136-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4136-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4136-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4136-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4136-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4136-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.11",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4136-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4136-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4140-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4140-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4140-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4140-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4140-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4140-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4140-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.26",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4140-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4140-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4140-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4140-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4140-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4140-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4140-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4140-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4140-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.18",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4140-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4140-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4162-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4162-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4162-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4162-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4162-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4162-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4162-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.70",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4162-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4162-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4162-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4162-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4162-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4162-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4162-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4162-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4162-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.46",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4162-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4162-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4162-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4162-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4162-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4162-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4162-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4162-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4162-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.43",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4162-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4162-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4162-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4162-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4162-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4162-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4162-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4162-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4162-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.43",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4162-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4162-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4163-1",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4163-1",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4163-1",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4163-1"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4163-1-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4163-1-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4163-1",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.60",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4163-1",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4163-1",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4163-2",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4163-2",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4163-2",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4163-2"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4163-2-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4163-2-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4163-2",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.59",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4163-2",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4163-2",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4163-3",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4163-3",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4163-3",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4163-3"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4163-3-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4163-3-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4163-3",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.35",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4163-3",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4163-3",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "white-measurement:test_White2004_4163-4",
+      "@type": "val:ExperimentalObservation",
+      "skos:prefLabel": {
+        "@value": "measurement, case 4163-4",
+        "@language": "en"
+      },
+      "dcterms:identifier": "test_White2004_4163-4",
+      "sosa:hasFeatureOfInterest": {
+        "@id": "d:sample-4163-4"
+      },
+      "sosa:observedProperty": {
+        "@id": "sciantix-variable:state_variable:intergranular-gas-swelling"
+      },
+      "sosa:hasResult": {
+        "@id": "d:case-4163-4-measured-value"
+      }
+    },
+    {
+      "@id": "d:case-4163-4-measured-value",
+      "@type": "val:MeasuredValue",
+      "skos:prefLabel": {
+        "@value": "measured value, case 4163-4",
+        "@language": "en"
+      },
+      "qudt:numericValue": {
+        "@value": "0.40",
+        "@type": "xsd:decimal"
+      },
+      "qudt:unit": {
+        "@id": "unit:PERCENT"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "d:white-2004-dataset"
+      },
+      "prov:hasPrimarySource": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    },
+    {
+      "@id": "d:sample-4163-4",
+      "@type": "sosa:Sample",
+      "skos:prefLabel": {
+        "@value": "fuel sample, case 4163-4",
+        "@language": "en"
+      },
+      "dcterms:source": {
+        "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      }
+    }
+  ]
+}

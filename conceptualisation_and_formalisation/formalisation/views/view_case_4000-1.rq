@@ -1,0 +1,32 @@
+# View of the validation graph for case 4000-1 (GraphDB: SPARQL -> Run -> Visualize).
+# Returns the arrows between individuals (no literals) and the class of
+# each individual in the val: namespace, leaving out the other cases.
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX val: <https://w3id.org/sciantix/validation#>
+
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+  {
+    ?s ?p ?o .
+    FILTER (isIRI(?s) && isIRI(?o) && ?p != rdf:type)
+  }
+  UNION
+  {
+    ?s rdf:type ?o .
+    BIND (rdf:type AS ?p)
+    FILTER (STRSTARTS(STR(?o), STR(val:)))
+  }
+  FILTER (STRSTARTS(STR(?s), "https://w3id.org/sciantix/validation/data/")
+          || STRSTARTS(STR(?s), "https://w3id.org/nm-kos/sciantix/model#")
+          || STRSTARTS(STR(?s), "https://w3id.org/nm-kos/sciantix/white-measurement#")
+          || STRSTARTS(STR(?s), "https://w3id.org/nm-kos/sciantix/variable#"))
+  # only case 4000-1: the nodes of the other cases are left out
+  FILTER ((!REGEX(STR(?s), "(case|sample)-[0-9]{4}-[0-9]|White2004_[0-9]{4}-[0-9]") || CONTAINS(STR(?s), "4000-1"))
+          && (!REGEX(STR(?o), "(case|sample)-[0-9]{4}-[0-9]|White2004_[0-9]{4}-[0-9]") || CONTAINS(STR(?o), "4000-1")))
+  FILTER (!STRSTARTS(STR(?o), "https://github.com/"))
+  # catalog variables: only the arrows of the ones with a role in the
+  # validation (variable of interest, influential parameters), not the
+  # whole variable catalog
+  FILTER (!STRSTARTS(STR(?s), "https://w3id.org/nm-kos/sciantix/variable#")
+          || EXISTS { ?s a ?role . FILTER (STRSTARTS(STR(?role), STR(val:))) })
+}

@@ -1,0 +1,36 @@
+digraph "view_stage3_code_under_validation" {
+  rankdir=LR; nodesep=0.25; ranksep=0.9; concentrate=false;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8, color="#555555"];
+  "https://w3id.org/nm-kos/sciantix/model#densification" [label="Densification\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/nm-kos/sciantix/model#gas-diffusion" [label="Gas diffusion\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/nm-kos/sciantix/model#gas-production" [label="Gas production\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/nm-kos/sciantix/model#grain-boundary-micro-cracking" [label="Grain-boundary micro-cracking\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/nm-kos/sciantix/model#grain-boundary-venting" [label="Grain-boundary venting\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/nm-kos/sciantix/model#grain-growth" [label="Grain growth\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/nm-kos/sciantix/model#intergranular-bubble-behavior" [label="Intergranular bubble behavior\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/nm-kos/sciantix/model#intragranular-bubble-behaviour" [label="Intragranular bubble behaviour\n«PhysicalModel»", fillcolor="#fce5cd"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-simulation" [label="simulation, case 4000-1\n«Simulation»", fillcolor="#f4cccc"];
+  "https://w3id.org/sciantix/validation/data/mms-verification" [label="MMS verification of the SCIANTIX solvers\n«Verification»", fillcolor="#e0e0e0"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" [label="SCIANTIX 2.2.1\n«ScientificComputingTool»", fillcolor="#fce5cd"];
+  "https://w3id.org/sciantix/validation/data/solver-sda-non-quasi-stationary" [label="SDA without quasi-stationary hypothesis\n«NumericalSolver»", fillcolor="#fce5cd"];
+  "https://w3id.org/sciantix/validation/data/white-2004-validation-domain" [label="White 2004 validation domain\n«ValidationDomain»", fillcolor="#d9ead3"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-simulation" -> "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" [label="prov:wasAssociatedWith"];
+  "https://w3id.org/sciantix/validation/data/mms-verification" -> "https://w3id.org/sciantix/validation/data/solver-sda-non-quasi-stationary" [label="prov:used"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#densification" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#gas-diffusion" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#gas-production" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#grain-boundary-micro-cracking" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#grain-boundary-venting" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#grain-growth" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#intergranular-bubble-behavior" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/nm-kos/sciantix/model#intragranular-bubble-behaviour" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/sciantix/validation/data/solver-sda-non-quasi-stationary" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/sciantix-2.2.1" -> "https://w3id.org/sciantix/validation/data/white-2004-validation-domain" [label="ssn-system:hasOperatingRange"];
+  subgraph cluster_legend { label="legend"; fontname="Helvetica"; fontsize=10; color="#bbbbbb";
+    "legend1" [label="validation case and domain", fillcolor="#d9ead3", fontsize=9];
+    "legend2" [label="code under validation", fillcolor="#fce5cd", fontsize=9];
+    "legend4" [label="run and result", fillcolor="#f4cccc", fontsize=9];
+    "legend7" [label="verification", fillcolor="#e0e0e0", fontsize=9];
+  }
+}

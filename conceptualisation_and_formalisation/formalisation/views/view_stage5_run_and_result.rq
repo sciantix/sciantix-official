@@ -1,0 +1,28 @@
+# View of the validation graph, case 4000-1: Stage 5 - Run and result (report, Figure 7)
+# GraphDB: SPARQL -> paste -> Run -> Visualize.
+# Arrows only (no literals); the other cases are left out.
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX ssn:     <http://www.w3.org/ns/ssn/>
+PREFIX ssn-system: <http://www.w3.org/ns/ssn/systems/>
+PREFIX p-plan:  <http://purl.org/net/p-plan#>
+PREFIX csvw:    <http://www.w3.org/ns/csvw#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX schema:  <https://schema.org/>
+PREFIX emmo:    <https://w3id.org/emmo#>
+PREFIX val:     <https://w3id.org/sciantix/validation#>
+
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+  { ?s a val:Simulation . VALUES ?p { prov:used prov:generated prov:wasAssociatedWith p-plan:correspondsToStep } ?s ?p ?o . }
+  UNION
+  { ?s a val:ComputedObservation . VALUES ?p { sosa:observedProperty sosa:hasFeatureOfInterest sosa:madeBySensor sosa:hasResult } ?s ?p ?o . }
+  UNION
+  { ?s a val:ComputedValue . VALUES ?p { prov:wasDerivedFrom prov:wasGeneratedBy } ?s ?p ?o . }
+  FILTER (isIRI(?o))
+  # only case 4000-1: the nodes of the other cases are left out
+  FILTER ((!REGEX(STR(?s), "(case|sample)-[0-9]{4}-[0-9]|White2004_[0-9]{4}-[0-9]") || CONTAINS(STR(?s), "4000-1"))
+          && (!REGEX(STR(?o), "(case|sample)-[0-9]{4}-[0-9]|White2004_[0-9]{4}-[0-9]") || CONTAINS(STR(?o), "4000-1")))
+}

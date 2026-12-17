@@ -1,0 +1,21 @@
+digraph "view_stage4_sciantix_input" {
+  rankdir=LR; nodesep=0.25; ranksep=0.9; concentrate=false;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8, color="#555555"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1" [label="case 4000-1\n«ValidationCase»", fillcolor="#d9ead3"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" [label="initial conditions, case 4000-1\n«InitialConditions»", fillcolor="#fff2cc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-input" [label="input, case 4000-1\n«Input»", fillcolor="#fff2cc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-input-history" [label="input history, case 4000-1\n«InputHistory»", fillcolor="#fff2cc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" [label="input settings, case 4000-1\n«InputSettings»", fillcolor="#fff2cc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-simulation" [label="simulation, case 4000-1\n«Simulation»", fillcolor="#f4cccc"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1" -> "https://w3id.org/sciantix/validation/data/case-4000-1-input" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-input" -> "https://w3id.org/sciantix/validation/data/case-4000-1-initial-conditions" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-input" -> "https://w3id.org/sciantix/validation/data/case-4000-1-input-history" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-input" -> "https://w3id.org/sciantix/validation/data/case-4000-1-input-settings" [label="dcterms:hasPart"];
+  "https://w3id.org/sciantix/validation/data/case-4000-1-simulation" -> "https://w3id.org/sciantix/validation/data/case-4000-1-input" [label="prov:used"];
+  subgraph cluster_legend { label="legend"; fontname="Helvetica"; fontsize=10; color="#bbbbbb";
+    "legend1" [label="validation case and domain", fillcolor="#d9ead3", fontsize=9];
+    "legend3" [label="input", fillcolor="#fff2cc", fontsize=9];
+    "legend4" [label="run and result", fillcolor="#f4cccc", fontsize=9];
+  }
+}
