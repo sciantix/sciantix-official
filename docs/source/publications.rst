@@ -18,6 +18,7 @@ Integral-scale work and coupling with fuel performance codes
 Models and numerical methods
 ----------------------------
 
+- Zullo G., Cappellari E., Nicodemo G., Pizzocri D., Luzzi L. (2027). Porosity growth and saturation in the high burnup structure of UO\ :sub:`2`: A two-phase moment model of fission gas behaviour. *Journal of Nuclear Materials*, 636, 157322. `doi:10.1016/j.jnucmat.2026.157322 <https://doi.org/10.1016/j.jnucmat.2026.157322>`_
 - Nicodemo G., Guéneau C., Fossati P.C.M., Zullo G., Pizzocri D., Luzzi L. (2026). Accelerating thermochemistry in MOX fuel modelling via neural-network surrogates of CALPHAD calculations: Integration into SCIANTIX. *Computational Materials Science*, 269, 114607. `doi:10.1016/j.commatsci.2026.114607 <https://doi.org/10.1016/j.commatsci.2026.114607>`_
 - Pagani A., Pizzocri D., Zullo G., Van Uffelen P., Luzzi L. (2026). An AI-enhanced model of athermal fission gas release in SCIANTIX. *Journal of Nuclear Materials*, 630, 156748. `doi:10.1016/j.jnucmat.2026.156748 <https://doi.org/10.1016/j.jnucmat.2026.156748>`_
 - Nicodemo G., Zullo G., Cammi A., Luzzi L., Pizzocri D. (2025). Data assimilation for accelerated development of fuel performance codes: Towards automatic implementation of material properties correlations. *Journal of Nuclear Materials*, 615, 155954. `doi:10.1016/j.jnucmat.2025.155954 <https://doi.org/10.1016/j.jnucmat.2025.155954>`_
