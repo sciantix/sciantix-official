@@ -226,11 +226,24 @@ def _criterion(r: Report, d: ds.Dataset):
 
 
 def _provenance(r: Report, d: ds.Dataset):
-    ref = ex._Export(d).ref(d.root)
-    r.add(DECIDE if d.ref in ("", "HEAD") else OK, "commit of the GitHub links",
-          f"{d.repository}/tree/{ref}"
-          + ("\n            current HEAD: the links resolve only if this commit is on "
-             f"{d.repository}" if d.ref in ("", "HEAD") else ""))
+    e = ex._Export(d)
+    if e.fixed_ref():
+        r.add(OK, "commit of the GitHub links", f"fixed for every link: {e.fixed_ref()}")
+    else:
+        r.add(OK, "commit of the GitHub links",
+              "per link, the last commit that changed what it shows; code at "
+              f"{d.repository}/tree/{e.ref()}")
+    dirty = [p for p in e.group_sources()
+             if ex._uncommitted((p,))]
+    if dirty:
+        r.add(MISSING, "sources committed",
+              "uncommitted changes in " + ", ".join(dirty)
+              + "\n            commit them, then export: their links point to the last commit")
+    never = [os.path.relpath(c, ex.REPO_ROOT) for c in
+             (os.path.join(d.root, n) for n in [os.path.basename(d.config_path)] + [o.file for o in d.observables])
+             if ex._last_commit((os.path.relpath(c, ex.REPO_ROOT),)) is None]
+    if never:
+        r.add(MISSING, "sources committed", "never committed (no link): " + ", ".join(never))
 
 
 def run(group: str) -> int:

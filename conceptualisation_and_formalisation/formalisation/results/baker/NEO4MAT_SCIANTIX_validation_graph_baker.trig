@@ -5169,28 +5169,28 @@ d:baker-1977-case-1273K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1273K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1273K-out-intragranular-bubble-concentration , d:baker-1977-case-1273K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1273K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1273K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1273K-computed-value-radius dcterms:description "last row of column index 19 = 4.987011e-10, x 1"@en ;
 	qudt:numericValue 0.0000000004987011 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1273K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1273K-out-intragranular-bubble-radius , d:baker-1977-case-1273K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1273K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1273K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1273K-computed-value-swelling dcterms:description "last row of column index 20 = 0.0003073483, x 100"@en ;
 	qudt:numericValue 0.03073483 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1273K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1273K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1273K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1273K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1273K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1273K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1273K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1273K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "0537f012312f740c6ed59efe415e5dbbfb499c7ca4c2595e9956033fc410176a" .
@@ -5328,7 +5328,7 @@ d:baker-1977-case-1273K-initial-conditions dcterms:hasPart d:baker-1977-case-127
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1273K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1273K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "fe81c22e95c78f4609beb997be1a50c81d7f16192b9d0d7ec4af53f01230c706" .
@@ -5337,7 +5337,7 @@ d:baker-1977-case-1273K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1273K"@en ;
 	csvw:column d:baker-1977-case-1273K-ih-fission-rate , d:baker-1977-case-1273K-ih-hydrostatic-stress , d:baker-1977-case-1273K-ih-temperature , d:baker-1977-case-1273K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1273K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "2f3a037f6ac5fd6d615ef5c429cdf769756c987de069a081ccb40055f02fe9ee" .
@@ -5346,7 +5346,7 @@ d:baker-1977-case-1273K-input-settings dcterms:hasPart d:baker-1977-case-1273K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1273K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1273K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -5354,7 +5354,7 @@ d:baker-1977-case-1273K-input dcterms:hasPart d:baker-1977-case-1273K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1273K"@en ;
 	dcat:byteSize 12669 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "f3a92d5658186f9483f72a65054170e18e0d188a76961d97c1ae0839c0840308" .
 d:baker-1977-case-1273K-measured-value-concentration qudt:numericValue "870000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -5618,7 +5618,6 @@ d:baker-1977-case-1273K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1273K"@en ;
 	csvw:column d:baker-1977-case-1273K-out-burnup , d:baker-1977-case-1273K-out-fission-gas-release , d:baker-1977-case-1273K-out-fission-rate , d:baker-1977-case-1273K-out-grain-radius , d:baker-1977-case-1273K-out-hydrostatic-stress , d:baker-1977-case-1273K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1273K-out-intergranular-bubble-area , d:baker-1977-case-1273K-out-intergranular-bubble-concentration , d:baker-1977-case-1273K-out-intergranular-bubble-radius , d:baker-1977-case-1273K-out-intergranular-bubble-volume , d:baker-1977-case-1273K-out-intergranular-fractional-coverage , d:baker-1977-case-1273K-out-intergranular-fractional-intactness , d:baker-1977-case-1273K-out-intergranular-gas-swelling , d:baker-1977-case-1273K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1273K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1273K-out-intragranular-bubble-concentration , d:baker-1977-case-1273K-out-intragranular-bubble-radius , d:baker-1977-case-1273K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1273K-out-kr-at-grain-boundary , d:baker-1977-case-1273K-out-kr-in-grain , d:baker-1977-case-1273K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1273K-out-kr-in-intragranular-solution , d:baker-1977-case-1273K-out-kr-produced , d:baker-1977-case-1273K-out-kr-released , d:baker-1977-case-1273K-out-temperature , d:baker-1977-case-1273K-out-time , d:baker-1977-case-1273K-out-u235 , d:baker-1977-case-1273K-out-u238 , d:baker-1977-case-1273K-out-xe-at-grain-boundary , d:baker-1977-case-1273K-out-xe-in-grain , d:baker-1977-case-1273K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1273K-out-xe-in-intragranular-solution , d:baker-1977-case-1273K-out-xe-produced , d:baker-1977-case-1273K-out-xe-released ;
 	dcat:byteSize 34816 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "0537f012312f740c6ed59efe415e5dbbfb499c7ca4c2595e9956033fc410176a" .
@@ -5825,7 +5824,7 @@ d:baker-1977-case-1273K dcterms:hasPart d:baker-1977-case-1273K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1273K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1273K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1273K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1273K-concentration , baker-measurement:test_Baker1977__1273K-radius , baker-measurement:test_Baker1977__1273K-swelling .
 d:baker-1977-case-1373K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -5916,28 +5915,28 @@ d:baker-1977-case-1373K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1373K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1373K-out-intragranular-bubble-concentration , d:baker-1977-case-1373K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1373K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1373K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1373K-computed-value-radius dcterms:description "last row of column index 19 = 5.746226e-10, x 1"@en ;
 	qudt:numericValue 0.0000000005746226 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1373K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1373K-out-intragranular-bubble-radius , d:baker-1977-case-1373K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1373K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1373K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1373K-computed-value-swelling dcterms:description "last row of column index 20 = 0.0004259237, x 100"@en ;
 	qudt:numericValue 0.04259237 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1373K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1373K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1373K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1373K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1373K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1373K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1373K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1373K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "3d26cfdd6e1060b04ea8984af60e1b6c4986f0ae0ecb64f8ee4ab4ee1b193e4a" .
@@ -6075,7 +6074,7 @@ d:baker-1977-case-1373K-initial-conditions dcterms:hasPart d:baker-1977-case-137
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1373K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1373K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -6084,7 +6083,7 @@ d:baker-1977-case-1373K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1373K"@en ;
 	csvw:column d:baker-1977-case-1373K-ih-fission-rate , d:baker-1977-case-1373K-ih-hydrostatic-stress , d:baker-1977-case-1373K-ih-temperature , d:baker-1977-case-1373K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1373K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "72baa62c18a80d3a898f34945214ac649c4667fbf73db695347d539d5d0097b6" .
@@ -6093,7 +6092,7 @@ d:baker-1977-case-1373K-input-settings dcterms:hasPart d:baker-1977-case-1373K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1373K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1373K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -6101,7 +6100,7 @@ d:baker-1977-case-1373K-input dcterms:hasPart d:baker-1977-case-1373K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1373K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "3dc6037cced5570e806f17fcea6a44619153e0bffb2a2ccef2275fd5f1e0f27e" .
 d:baker-1977-case-1373K-measured-value-concentration qudt:numericValue "780000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -6365,7 +6364,6 @@ d:baker-1977-case-1373K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1373K"@en ;
 	csvw:column d:baker-1977-case-1373K-out-burnup , d:baker-1977-case-1373K-out-fission-gas-release , d:baker-1977-case-1373K-out-fission-rate , d:baker-1977-case-1373K-out-grain-radius , d:baker-1977-case-1373K-out-hydrostatic-stress , d:baker-1977-case-1373K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1373K-out-intergranular-bubble-area , d:baker-1977-case-1373K-out-intergranular-bubble-concentration , d:baker-1977-case-1373K-out-intergranular-bubble-radius , d:baker-1977-case-1373K-out-intergranular-bubble-volume , d:baker-1977-case-1373K-out-intergranular-fractional-coverage , d:baker-1977-case-1373K-out-intergranular-fractional-intactness , d:baker-1977-case-1373K-out-intergranular-gas-swelling , d:baker-1977-case-1373K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1373K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1373K-out-intragranular-bubble-concentration , d:baker-1977-case-1373K-out-intragranular-bubble-radius , d:baker-1977-case-1373K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1373K-out-kr-at-grain-boundary , d:baker-1977-case-1373K-out-kr-in-grain , d:baker-1977-case-1373K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1373K-out-kr-in-intragranular-solution , d:baker-1977-case-1373K-out-kr-produced , d:baker-1977-case-1373K-out-kr-released , d:baker-1977-case-1373K-out-temperature , d:baker-1977-case-1373K-out-time , d:baker-1977-case-1373K-out-u235 , d:baker-1977-case-1373K-out-u238 , d:baker-1977-case-1373K-out-xe-at-grain-boundary , d:baker-1977-case-1373K-out-xe-in-grain , d:baker-1977-case-1373K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1373K-out-xe-in-intragranular-solution , d:baker-1977-case-1373K-out-xe-produced , d:baker-1977-case-1373K-out-xe-released ;
 	dcat:byteSize 35902 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "3d26cfdd6e1060b04ea8984af60e1b6c4986f0ae0ecb64f8ee4ab4ee1b193e4a" .
@@ -6572,7 +6570,7 @@ d:baker-1977-case-1373K dcterms:hasPart d:baker-1977-case-1373K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1373K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1373K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1373K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1373K-concentration , baker-measurement:test_Baker1977__1373K-radius , baker-measurement:test_Baker1977__1373K-swelling .
 d:baker-1977-case-1473K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -6663,28 +6661,28 @@ d:baker-1977-case-1473K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1473K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1473K-out-intragranular-bubble-concentration , d:baker-1977-case-1473K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1473K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1473K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1473K-computed-value-radius dcterms:description "last row of column index 19 = 6.467691e-10, x 1"@en ;
 	qudt:numericValue 0.0000000006467691 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1473K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1473K-out-intragranular-bubble-radius , d:baker-1977-case-1473K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1473K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1473K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1473K-computed-value-swelling dcterms:description "last row of column index 20 = 0.0005552647, x 100"@en ;
 	qudt:numericValue 0.05552647 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1473K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1473K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1473K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1473K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1473K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1473K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1473K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1473K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a9d8046c432127fa5b5b64b5eff26dd60303cc9ce8f3f656fdc13f10a01995c8" .
@@ -6822,7 +6820,7 @@ d:baker-1977-case-1473K-initial-conditions dcterms:hasPart d:baker-1977-case-147
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1473K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1473K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -6831,7 +6829,7 @@ d:baker-1977-case-1473K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1473K"@en ;
 	csvw:column d:baker-1977-case-1473K-ih-fission-rate , d:baker-1977-case-1473K-ih-hydrostatic-stress , d:baker-1977-case-1473K-ih-temperature , d:baker-1977-case-1473K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1473K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "7408db4fcba292e05f00d84d7657bf2990121b511e5ebab96f308e6fd23cbeea" .
@@ -6840,7 +6838,7 @@ d:baker-1977-case-1473K-input-settings dcterms:hasPart d:baker-1977-case-1473K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1473K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1473K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -6848,7 +6846,7 @@ d:baker-1977-case-1473K-input dcterms:hasPart d:baker-1977-case-1473K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1473K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "014a8c97bcd7b51bba68dd555d61f0a111450527977473b8db030fc2def2c201" .
 d:baker-1977-case-1473K-measured-value-concentration qudt:numericValue "700000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -7112,7 +7110,6 @@ d:baker-1977-case-1473K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1473K"@en ;
 	csvw:column d:baker-1977-case-1473K-out-burnup , d:baker-1977-case-1473K-out-fission-gas-release , d:baker-1977-case-1473K-out-fission-rate , d:baker-1977-case-1473K-out-grain-radius , d:baker-1977-case-1473K-out-hydrostatic-stress , d:baker-1977-case-1473K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1473K-out-intergranular-bubble-area , d:baker-1977-case-1473K-out-intergranular-bubble-concentration , d:baker-1977-case-1473K-out-intergranular-bubble-radius , d:baker-1977-case-1473K-out-intergranular-bubble-volume , d:baker-1977-case-1473K-out-intergranular-fractional-coverage , d:baker-1977-case-1473K-out-intergranular-fractional-intactness , d:baker-1977-case-1473K-out-intergranular-gas-swelling , d:baker-1977-case-1473K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1473K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1473K-out-intragranular-bubble-concentration , d:baker-1977-case-1473K-out-intragranular-bubble-radius , d:baker-1977-case-1473K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1473K-out-kr-at-grain-boundary , d:baker-1977-case-1473K-out-kr-in-grain , d:baker-1977-case-1473K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1473K-out-kr-in-intragranular-solution , d:baker-1977-case-1473K-out-kr-produced , d:baker-1977-case-1473K-out-kr-released , d:baker-1977-case-1473K-out-temperature , d:baker-1977-case-1473K-out-time , d:baker-1977-case-1473K-out-u235 , d:baker-1977-case-1473K-out-u238 , d:baker-1977-case-1473K-out-xe-at-grain-boundary , d:baker-1977-case-1473K-out-xe-in-grain , d:baker-1977-case-1473K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1473K-out-xe-in-intragranular-solution , d:baker-1977-case-1473K-out-xe-produced , d:baker-1977-case-1473K-out-xe-released ;
 	dcat:byteSize 36115 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "a9d8046c432127fa5b5b64b5eff26dd60303cc9ce8f3f656fdc13f10a01995c8" .
@@ -7319,7 +7316,7 @@ d:baker-1977-case-1473K dcterms:hasPart d:baker-1977-case-1473K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1473K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1473K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1473K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1473K-concentration , baker-measurement:test_Baker1977__1473K-radius , baker-measurement:test_Baker1977__1473K-swelling .
 d:baker-1977-case-1573K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -7410,28 +7407,28 @@ d:baker-1977-case-1573K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1573K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1573K-out-intragranular-bubble-concentration , d:baker-1977-case-1573K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1573K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1573K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1573K-computed-value-radius dcterms:description "last row of column index 19 = 7.427829e-10, x 1"@en ;
 	qudt:numericValue 0.0000000007427829 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1573K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1573K-out-intragranular-bubble-radius , d:baker-1977-case-1573K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1573K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1573K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1573K-computed-value-swelling dcterms:description "last row of column index 20 = 0.0007511423, x 100"@en ;
 	qudt:numericValue 0.07511423 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1573K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1573K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1573K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1573K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1573K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1573K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1573K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1573K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "2e581f037b4b12070be12fa927f118bdd9640d6ab4db88fcf6254e5bd5cb16d2" .
@@ -7569,7 +7566,7 @@ d:baker-1977-case-1573K-initial-conditions dcterms:hasPart d:baker-1977-case-157
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1573K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1573K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -7578,7 +7575,7 @@ d:baker-1977-case-1573K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1573K"@en ;
 	csvw:column d:baker-1977-case-1573K-ih-fission-rate , d:baker-1977-case-1573K-ih-hydrostatic-stress , d:baker-1977-case-1573K-ih-temperature , d:baker-1977-case-1573K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1573K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "02c97df9069422a6c9c24548aeed77e9cd4ac0bd47226cab4c817fd17b02d81b" .
@@ -7587,7 +7584,7 @@ d:baker-1977-case-1573K-input-settings dcterms:hasPart d:baker-1977-case-1573K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1573K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1573K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -7595,7 +7592,7 @@ d:baker-1977-case-1573K-input dcterms:hasPart d:baker-1977-case-1573K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1573K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "1b9b2cec5eee5b31eedd657e611b6425842c3b866bdbd9cd7b8d15712952633d" .
 d:baker-1977-case-1573K-measured-value-concentration qudt:numericValue "640000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -7859,7 +7856,6 @@ d:baker-1977-case-1573K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1573K"@en ;
 	csvw:column d:baker-1977-case-1573K-out-burnup , d:baker-1977-case-1573K-out-fission-gas-release , d:baker-1977-case-1573K-out-fission-rate , d:baker-1977-case-1573K-out-grain-radius , d:baker-1977-case-1573K-out-hydrostatic-stress , d:baker-1977-case-1573K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1573K-out-intergranular-bubble-area , d:baker-1977-case-1573K-out-intergranular-bubble-concentration , d:baker-1977-case-1573K-out-intergranular-bubble-radius , d:baker-1977-case-1573K-out-intergranular-bubble-volume , d:baker-1977-case-1573K-out-intergranular-fractional-coverage , d:baker-1977-case-1573K-out-intergranular-fractional-intactness , d:baker-1977-case-1573K-out-intergranular-gas-swelling , d:baker-1977-case-1573K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1573K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1573K-out-intragranular-bubble-concentration , d:baker-1977-case-1573K-out-intragranular-bubble-radius , d:baker-1977-case-1573K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1573K-out-kr-at-grain-boundary , d:baker-1977-case-1573K-out-kr-in-grain , d:baker-1977-case-1573K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1573K-out-kr-in-intragranular-solution , d:baker-1977-case-1573K-out-kr-produced , d:baker-1977-case-1573K-out-kr-released , d:baker-1977-case-1573K-out-temperature , d:baker-1977-case-1573K-out-time , d:baker-1977-case-1573K-out-u235 , d:baker-1977-case-1573K-out-u238 , d:baker-1977-case-1573K-out-xe-at-grain-boundary , d:baker-1977-case-1573K-out-xe-in-grain , d:baker-1977-case-1573K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1573K-out-xe-in-intragranular-solution , d:baker-1977-case-1573K-out-xe-produced , d:baker-1977-case-1573K-out-xe-released ;
 	dcat:byteSize 36305 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "2e581f037b4b12070be12fa927f118bdd9640d6ab4db88fcf6254e5bd5cb16d2" .
@@ -8066,7 +8062,7 @@ d:baker-1977-case-1573K dcterms:hasPart d:baker-1977-case-1573K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1573K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1573K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1573K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1573K-concentration , baker-measurement:test_Baker1977__1573K-radius , baker-measurement:test_Baker1977__1573K-swelling .
 d:baker-1977-case-1673K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -8157,28 +8153,28 @@ d:baker-1977-case-1673K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1673K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1673K-out-intragranular-bubble-concentration , d:baker-1977-case-1673K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1673K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1673K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1673K-computed-value-radius dcterms:description "last row of column index 19 = 8.639712e-10, x 1"@en ;
 	qudt:numericValue 0.0000000008639712 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1673K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1673K-out-intragranular-bubble-radius , d:baker-1977-case-1673K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1673K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1673K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1673K-computed-value-swelling dcterms:description "last row of column index 20 = 0.001033979, x 100"@en ;
 	qudt:numericValue 0.1033979 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1673K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1673K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1673K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1673K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1673K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1673K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1673K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1673K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "0d9e3b7039760bb0f6fe32121003a7687852464aa1add704be6cec5b23ae6e64" .
@@ -8316,7 +8312,7 @@ d:baker-1977-case-1673K-initial-conditions dcterms:hasPart d:baker-1977-case-167
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1673K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1673K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -8325,7 +8321,7 @@ d:baker-1977-case-1673K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1673K"@en ;
 	csvw:column d:baker-1977-case-1673K-ih-fission-rate , d:baker-1977-case-1673K-ih-hydrostatic-stress , d:baker-1977-case-1673K-ih-temperature , d:baker-1977-case-1673K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1673K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "82ade4427e53598cadbad40ff0f3742d0e3133147376fb5e1972ff5506fb41de" .
@@ -8334,7 +8330,7 @@ d:baker-1977-case-1673K-input-settings dcterms:hasPart d:baker-1977-case-1673K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1673K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1673K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -8342,7 +8338,7 @@ d:baker-1977-case-1673K-input dcterms:hasPart d:baker-1977-case-1673K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1673K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "cd284afbac5f1ac745cd4e120058afa0e2958a1e132e5546f7b8ffd77595bf22" .
 d:baker-1977-case-1673K-measured-value-concentration qudt:numericValue "570000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -8606,7 +8602,6 @@ d:baker-1977-case-1673K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1673K"@en ;
 	csvw:column d:baker-1977-case-1673K-out-burnup , d:baker-1977-case-1673K-out-fission-gas-release , d:baker-1977-case-1673K-out-fission-rate , d:baker-1977-case-1673K-out-grain-radius , d:baker-1977-case-1673K-out-hydrostatic-stress , d:baker-1977-case-1673K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1673K-out-intergranular-bubble-area , d:baker-1977-case-1673K-out-intergranular-bubble-concentration , d:baker-1977-case-1673K-out-intergranular-bubble-radius , d:baker-1977-case-1673K-out-intergranular-bubble-volume , d:baker-1977-case-1673K-out-intergranular-fractional-coverage , d:baker-1977-case-1673K-out-intergranular-fractional-intactness , d:baker-1977-case-1673K-out-intergranular-gas-swelling , d:baker-1977-case-1673K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1673K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1673K-out-intragranular-bubble-concentration , d:baker-1977-case-1673K-out-intragranular-bubble-radius , d:baker-1977-case-1673K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1673K-out-kr-at-grain-boundary , d:baker-1977-case-1673K-out-kr-in-grain , d:baker-1977-case-1673K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1673K-out-kr-in-intragranular-solution , d:baker-1977-case-1673K-out-kr-produced , d:baker-1977-case-1673K-out-kr-released , d:baker-1977-case-1673K-out-temperature , d:baker-1977-case-1673K-out-time , d:baker-1977-case-1673K-out-u235 , d:baker-1977-case-1673K-out-u238 , d:baker-1977-case-1673K-out-xe-at-grain-boundary , d:baker-1977-case-1673K-out-xe-in-grain , d:baker-1977-case-1673K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1673K-out-xe-in-intragranular-solution , d:baker-1977-case-1673K-out-xe-produced , d:baker-1977-case-1673K-out-xe-released ;
 	dcat:byteSize 36460 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "0d9e3b7039760bb0f6fe32121003a7687852464aa1add704be6cec5b23ae6e64" .
@@ -8813,7 +8808,7 @@ d:baker-1977-case-1673K dcterms:hasPart d:baker-1977-case-1673K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1673K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1673K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1673K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1673K-concentration , baker-measurement:test_Baker1977__1673K-radius , baker-measurement:test_Baker1977__1673K-swelling .
 d:baker-1977-case-1773K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -8904,28 +8899,28 @@ d:baker-1977-case-1773K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1773K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1773K-out-intragranular-bubble-concentration , d:baker-1977-case-1773K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1773K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1773K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1773K-computed-value-radius dcterms:description "last row of column index 19 = 9.75691e-10, x 1"@en ;
 	qudt:numericValue 0.000000000975691 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1773K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1773K-out-intragranular-bubble-radius , d:baker-1977-case-1773K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1773K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1773K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1773K-computed-value-swelling dcterms:description "last row of column index 20 = 0.001326542, x 100"@en ;
 	qudt:numericValue 0.1326542 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1773K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1773K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1773K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1773K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1773K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1773K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1773K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1773K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "55f52b2d50ad9177530925b3ecdfa0d970553f821a15a45ec91343a9d12b3a87" .
@@ -9063,7 +9058,7 @@ d:baker-1977-case-1773K-initial-conditions dcterms:hasPart d:baker-1977-case-177
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1773K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1773K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -9072,7 +9067,7 @@ d:baker-1977-case-1773K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1773K"@en ;
 	csvw:column d:baker-1977-case-1773K-ih-fission-rate , d:baker-1977-case-1773K-ih-hydrostatic-stress , d:baker-1977-case-1773K-ih-temperature , d:baker-1977-case-1773K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1773K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "5f68098819f49a559e616c34f9367622c96286a804e705971e72455aaf1ecdda" .
@@ -9081,7 +9076,7 @@ d:baker-1977-case-1773K-input-settings dcterms:hasPart d:baker-1977-case-1773K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1773K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1773K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -9089,7 +9084,7 @@ d:baker-1977-case-1773K-input dcterms:hasPart d:baker-1977-case-1773K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1773K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "f17f07739ce20b7c833d6a768b8fe6be5714dca2a3f3df6ffa3ef4e812c3c379" .
 d:baker-1977-case-1773K-measured-value-concentration qudt:numericValue "530000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -9353,7 +9348,6 @@ d:baker-1977-case-1773K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1773K"@en ;
 	csvw:column d:baker-1977-case-1773K-out-burnup , d:baker-1977-case-1773K-out-fission-gas-release , d:baker-1977-case-1773K-out-fission-rate , d:baker-1977-case-1773K-out-grain-radius , d:baker-1977-case-1773K-out-hydrostatic-stress , d:baker-1977-case-1773K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1773K-out-intergranular-bubble-area , d:baker-1977-case-1773K-out-intergranular-bubble-concentration , d:baker-1977-case-1773K-out-intergranular-bubble-radius , d:baker-1977-case-1773K-out-intergranular-bubble-volume , d:baker-1977-case-1773K-out-intergranular-fractional-coverage , d:baker-1977-case-1773K-out-intergranular-fractional-intactness , d:baker-1977-case-1773K-out-intergranular-gas-swelling , d:baker-1977-case-1773K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1773K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1773K-out-intragranular-bubble-concentration , d:baker-1977-case-1773K-out-intragranular-bubble-radius , d:baker-1977-case-1773K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1773K-out-kr-at-grain-boundary , d:baker-1977-case-1773K-out-kr-in-grain , d:baker-1977-case-1773K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1773K-out-kr-in-intragranular-solution , d:baker-1977-case-1773K-out-kr-produced , d:baker-1977-case-1773K-out-kr-released , d:baker-1977-case-1773K-out-temperature , d:baker-1977-case-1773K-out-time , d:baker-1977-case-1773K-out-u235 , d:baker-1977-case-1773K-out-u238 , d:baker-1977-case-1773K-out-xe-at-grain-boundary , d:baker-1977-case-1773K-out-xe-in-grain , d:baker-1977-case-1773K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1773K-out-xe-in-intragranular-solution , d:baker-1977-case-1773K-out-xe-produced , d:baker-1977-case-1773K-out-xe-released ;
 	dcat:byteSize 36554 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "55f52b2d50ad9177530925b3ecdfa0d970553f821a15a45ec91343a9d12b3a87" .
@@ -9560,7 +9554,7 @@ d:baker-1977-case-1773K dcterms:hasPart d:baker-1977-case-1773K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1773K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1773K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1773K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1773K-concentration , baker-measurement:test_Baker1977__1773K-radius , baker-measurement:test_Baker1977__1773K-swelling .
 d:baker-1977-case-1873K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -9651,28 +9645,28 @@ d:baker-1977-case-1873K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1873K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1873K-out-intragranular-bubble-concentration , d:baker-1977-case-1873K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1873K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1873K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1873K-computed-value-radius dcterms:description "last row of column index 19 = 1.074569e-09, x 1"@en ;
 	qudt:numericValue 0.000000001074569 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1873K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1873K-out-intragranular-bubble-radius , d:baker-1977-case-1873K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1873K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1873K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1873K-computed-value-swelling dcterms:description "last row of column index 20 = 0.001608556, x 100"@en ;
 	qudt:numericValue 0.1608556 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1873K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1873K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1873K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1873K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1873K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1873K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1873K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1873K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a32b3c178bb5ace5feb3127ce8a939bdf1119721691f7459cc286c97d6e91859" .
@@ -9810,7 +9804,7 @@ d:baker-1977-case-1873K-initial-conditions dcterms:hasPart d:baker-1977-case-187
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1873K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1873K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -9819,7 +9813,7 @@ d:baker-1977-case-1873K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1873K"@en ;
 	csvw:column d:baker-1977-case-1873K-ih-fission-rate , d:baker-1977-case-1873K-ih-hydrostatic-stress , d:baker-1977-case-1873K-ih-temperature , d:baker-1977-case-1873K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1873K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "90eca84b6b6fe9a11bb9dafa8adbaa1f0e24d438e725969708446e52a8af207b" .
@@ -9828,7 +9822,7 @@ d:baker-1977-case-1873K-input-settings dcterms:hasPart d:baker-1977-case-1873K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1873K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1873K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -9836,7 +9830,7 @@ d:baker-1977-case-1873K-input dcterms:hasPart d:baker-1977-case-1873K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1873K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "d49d74dc6248dafbdf88dd3b1006934c780ad85a127ed2778d30a7f6d7faa96a" .
 d:baker-1977-case-1873K-measured-value-concentration qudt:numericValue "480000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -10100,7 +10094,6 @@ d:baker-1977-case-1873K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1873K"@en ;
 	csvw:column d:baker-1977-case-1873K-out-burnup , d:baker-1977-case-1873K-out-fission-gas-release , d:baker-1977-case-1873K-out-fission-rate , d:baker-1977-case-1873K-out-grain-radius , d:baker-1977-case-1873K-out-hydrostatic-stress , d:baker-1977-case-1873K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1873K-out-intergranular-bubble-area , d:baker-1977-case-1873K-out-intergranular-bubble-concentration , d:baker-1977-case-1873K-out-intergranular-bubble-radius , d:baker-1977-case-1873K-out-intergranular-bubble-volume , d:baker-1977-case-1873K-out-intergranular-fractional-coverage , d:baker-1977-case-1873K-out-intergranular-fractional-intactness , d:baker-1977-case-1873K-out-intergranular-gas-swelling , d:baker-1977-case-1873K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1873K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1873K-out-intragranular-bubble-concentration , d:baker-1977-case-1873K-out-intragranular-bubble-radius , d:baker-1977-case-1873K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1873K-out-kr-at-grain-boundary , d:baker-1977-case-1873K-out-kr-in-grain , d:baker-1977-case-1873K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1873K-out-kr-in-intragranular-solution , d:baker-1977-case-1873K-out-kr-produced , d:baker-1977-case-1873K-out-kr-released , d:baker-1977-case-1873K-out-temperature , d:baker-1977-case-1873K-out-time , d:baker-1977-case-1873K-out-u235 , d:baker-1977-case-1873K-out-u238 , d:baker-1977-case-1873K-out-xe-at-grain-boundary , d:baker-1977-case-1873K-out-xe-in-grain , d:baker-1977-case-1873K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1873K-out-xe-in-intragranular-solution , d:baker-1977-case-1873K-out-xe-produced , d:baker-1977-case-1873K-out-xe-released ;
 	dcat:byteSize 36662 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "a32b3c178bb5ace5feb3127ce8a939bdf1119721691f7459cc286c97d6e91859" .
@@ -10307,7 +10300,7 @@ d:baker-1977-case-1873K dcterms:hasPart d:baker-1977-case-1873K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1873K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1873K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1873K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1873K-concentration , baker-measurement:test_Baker1977__1873K-radius , baker-measurement:test_Baker1977__1873K-swelling .
 d:baker-1977-case-1973K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -10398,28 +10391,28 @@ d:baker-1977-case-1973K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1973K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1973K-out-intragranular-bubble-concentration , d:baker-1977-case-1973K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1973K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1973K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1973K-computed-value-radius dcterms:description "last row of column index 19 = 1.160524e-09, x 1"@en ;
 	qudt:numericValue 0.000000001160524 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1973K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1973K-out-intragranular-bubble-radius , d:baker-1977-case-1973K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1973K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1973K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1973K-computed-value-swelling dcterms:description "last row of column index 20 = 0.001869822, x 100"@en ;
 	qudt:numericValue 0.1869822 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 1973K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-1973K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1973K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-1973K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-1973K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-1973K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 1973K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1973K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "efd54daa91c2144411d4be2d387612ff32c1aece4b692f0b6b463774ea768666" .
@@ -10557,7 +10550,7 @@ d:baker-1977-case-1973K-initial-conditions dcterms:hasPart d:baker-1977-case-197
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 1973K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1973K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -10566,7 +10559,7 @@ d:baker-1977-case-1973K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 1973K"@en ;
 	csvw:column d:baker-1977-case-1973K-ih-fission-rate , d:baker-1977-case-1973K-ih-hydrostatic-stress , d:baker-1977-case-1973K-ih-temperature , d:baker-1977-case-1973K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__1973K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "e50863870494e6d8e210779a19942029a7ef690e100fffcd6a6221ffd15bc571" .
@@ -10575,7 +10568,7 @@ d:baker-1977-case-1973K-input-settings dcterms:hasPart d:baker-1977-case-1973K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 1973K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1973K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -10583,7 +10576,7 @@ d:baker-1977-case-1973K-input dcterms:hasPart d:baker-1977-case-1973K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 1973K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "12a5a96eb2c2705b601d6acdedd282235eaf0f2b546ca9f6198178353063ec1c" .
 d:baker-1977-case-1973K-measured-value-concentration qudt:numericValue "440000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -10847,7 +10840,6 @@ d:baker-1977-case-1973K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 1973K"@en ;
 	csvw:column d:baker-1977-case-1973K-out-burnup , d:baker-1977-case-1973K-out-fission-gas-release , d:baker-1977-case-1973K-out-fission-rate , d:baker-1977-case-1973K-out-grain-radius , d:baker-1977-case-1973K-out-hydrostatic-stress , d:baker-1977-case-1973K-out-intergranular-atoms-per-bubble , d:baker-1977-case-1973K-out-intergranular-bubble-area , d:baker-1977-case-1973K-out-intergranular-bubble-concentration , d:baker-1977-case-1973K-out-intergranular-bubble-radius , d:baker-1977-case-1973K-out-intergranular-bubble-volume , d:baker-1977-case-1973K-out-intergranular-fractional-coverage , d:baker-1977-case-1973K-out-intergranular-fractional-intactness , d:baker-1977-case-1973K-out-intergranular-gas-swelling , d:baker-1977-case-1973K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-1973K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-1973K-out-intragranular-bubble-concentration , d:baker-1977-case-1973K-out-intragranular-bubble-radius , d:baker-1977-case-1973K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-1973K-out-kr-at-grain-boundary , d:baker-1977-case-1973K-out-kr-in-grain , d:baker-1977-case-1973K-out-kr-in-intragranular-bubbles , d:baker-1977-case-1973K-out-kr-in-intragranular-solution , d:baker-1977-case-1973K-out-kr-produced , d:baker-1977-case-1973K-out-kr-released , d:baker-1977-case-1973K-out-temperature , d:baker-1977-case-1973K-out-time , d:baker-1977-case-1973K-out-u235 , d:baker-1977-case-1973K-out-u238 , d:baker-1977-case-1973K-out-xe-at-grain-boundary , d:baker-1977-case-1973K-out-xe-in-grain , d:baker-1977-case-1973K-out-xe-in-intragranular-bubbles , d:baker-1977-case-1973K-out-xe-in-intragranular-solution , d:baker-1977-case-1973K-out-xe-produced , d:baker-1977-case-1973K-out-xe-released ;
 	dcat:byteSize 37020 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "efd54daa91c2144411d4be2d387612ff32c1aece4b692f0b6b463774ea768666" .
@@ -11054,7 +11046,7 @@ d:baker-1977-case-1973K dcterms:hasPart d:baker-1977-case-1973K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 1973K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__1973K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__1973K-concentration , baker-measurement:test_Baker1977__1973K-radius , baker-measurement:test_Baker1977__1973K-swelling .
 d:baker-1977-case-2073K-comparison-concentration-criterion-factor-2-judgment p-plan:correspondsToStep d:baker-1977-assessment-procedure ;
 	a val:Judgment ;
@@ -11145,28 +11137,28 @@ d:baker-1977-case-2073K-computed-value-concentration dcterms:description "last r
 	qudt:unit nmunit:BubblePerM3 ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 2073K, intragranular bubble concentration"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-2073K-out-intragranular-bubble-concentration , d:baker-1977-case-2073K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-2073K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-2073K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-2073K-computed-value-radius dcterms:description "last row of column index 19 = 1.20447e-09, x 1"@en ;
 	qudt:numericValue 0.00000000120447 ;
 	qudt:unit unit:M ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 2073K, intragranular bubble radius"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-2073K-out-intragranular-bubble-radius , d:baker-1977-case-2073K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-2073K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-2073K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-2073K-computed-value-swelling dcterms:description "last row of column index 20 = 0.002008808, x 100"@en ;
 	qudt:numericValue 0.2008808 ;
 	qudt:unit unit:PERCENT ;
 	a val:ComputedValue ;
 	skos:prefLabel "computed value, case 2073K, intragranular gas bubble swelling"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output.jsonld> ;
 	prov:wasDerivedFrom d:baker-1977-case-2073K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-2073K-output ;
-	prov:wasGeneratedBy d:baker-1977-case-2073K-simulation .
+	prov:wasGeneratedBy d:baker-1977-case-2073K-simulation ;
+	schema:contentUrl "output.jsonld" .
 d:baker-1977-case-2073K-gold-output a val:GoldOutput ;
 	skos:prefLabel "gold output, case 2073K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output_gold.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__2073K/output_gold.txt> ;
 	prov:wasAttributedTo d:sciantix-2.2.1 ;
 	schema:contentUrl "output_gold.txt" ;
 	nmkos:sha256 "a405b49c7559bef15a699ad3bd50334f24a770210aeb93634ba9f415dab5ba49" .
@@ -11304,7 +11296,7 @@ d:baker-1977-case-2073K-initial-conditions dcterms:hasPart d:baker-1977-case-207
 	a val:InitialConditions ;
 	skos:prefLabel "initial conditions, case 2073K"@en ;
 	dcat:byteSize 1639 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input_initial_conditions.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__2073K/input_initial_conditions.txt> ;
 	schema:contentUrl "input_initial_conditions.txt" ;
 	schema:numberOfItems 14 ;
 	nmkos:sha256 "2b483bcf2069a156ffa61d2e7cc99495df8ba630acfabe28f068183ab353ba43" .
@@ -11313,7 +11305,7 @@ d:baker-1977-case-2073K-input-history a val:InputHistory ;
 	skos:prefLabel "input history, case 2073K"@en ;
 	csvw:column d:baker-1977-case-2073K-ih-fission-rate , d:baker-1977-case-2073K-ih-hydrostatic-stress , d:baker-1977-case-2073K-ih-temperature , d:baker-1977-case-2073K-ih-time ;
 	dcat:byteSize 30 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input_history.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__2073K/input_history.txt> ;
 	schema:contentUrl "input_history.txt" ;
 	schema:numberOfItems 2 ;
 	nmkos:sha256 "134f33ae628d82a22d6b535c9b2c7b8282d4bca39db2402d8a1845fe1d87f494" .
@@ -11322,7 +11314,7 @@ d:baker-1977-case-2073K-input-settings dcterms:hasPart d:baker-1977-case-2073K-s
 	rdfs:comment "References to models from related_models of input.json; the reference of iDiffusionSolver to the solver follows the description of the setting (value 2)."@en ;
 	skos:prefLabel "input settings, case 2073K"@en ;
 	dcat:byteSize 2482 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input_settings.txt> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__2073K/input_settings.txt> ;
 	schema:contentUrl "input_settings.txt" ;
 	schema:numberOfItems 25 ;
 	nmkos:sha256 "6da4a7142de098ef6fb58bf34b2d6c2ac4e0bff31e07cd2597949b3b4bf27ba3" .
@@ -11330,7 +11322,7 @@ d:baker-1977-case-2073K-input dcterms:hasPart d:baker-1977-case-2073K-initial-co
 	a val:Input ;
 	skos:prefLabel "input, case 2073K"@en ;
 	dcat:byteSize 12668 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input.json> ;
+	schema:contentUrl "input.json" ;
 	nmkos:sha256 "e53de8f4a82a1ff5ed66fd55c1f0b3b3f5eb47f9b174596a5d18303c18e21656" .
 d:baker-1977-case-2073K-measured-value-concentration qudt:numericValue "380000000000000000000000"^^xsd:double ;
 	qudt:unit nmunit:BubblePerM3 ;
@@ -11594,7 +11586,6 @@ d:baker-1977-case-2073K-output dcterms:format "text/tab-separated-values" ;
 	skos:prefLabel "output, case 2073K"@en ;
 	csvw:column d:baker-1977-case-2073K-out-burnup , d:baker-1977-case-2073K-out-fission-gas-release , d:baker-1977-case-2073K-out-fission-rate , d:baker-1977-case-2073K-out-grain-radius , d:baker-1977-case-2073K-out-hydrostatic-stress , d:baker-1977-case-2073K-out-intergranular-atoms-per-bubble , d:baker-1977-case-2073K-out-intergranular-bubble-area , d:baker-1977-case-2073K-out-intergranular-bubble-concentration , d:baker-1977-case-2073K-out-intergranular-bubble-radius , d:baker-1977-case-2073K-out-intergranular-bubble-volume , d:baker-1977-case-2073K-out-intergranular-fractional-coverage , d:baker-1977-case-2073K-out-intergranular-fractional-intactness , d:baker-1977-case-2073K-out-intergranular-gas-swelling , d:baker-1977-case-2073K-out-intergranular-saturation-fractional-coverage , d:baker-1977-case-2073K-out-intergranular-vacancies-per-bubble , d:baker-1977-case-2073K-out-intragranular-bubble-concentration , d:baker-1977-case-2073K-out-intragranular-bubble-radius , d:baker-1977-case-2073K-out-intragranular-gas-bubble-swelling , d:baker-1977-case-2073K-out-kr-at-grain-boundary , d:baker-1977-case-2073K-out-kr-in-grain , d:baker-1977-case-2073K-out-kr-in-intragranular-bubbles , d:baker-1977-case-2073K-out-kr-in-intragranular-solution , d:baker-1977-case-2073K-out-kr-produced , d:baker-1977-case-2073K-out-kr-released , d:baker-1977-case-2073K-out-temperature , d:baker-1977-case-2073K-out-time , d:baker-1977-case-2073K-out-u235 , d:baker-1977-case-2073K-out-u238 , d:baker-1977-case-2073K-out-xe-at-grain-boundary , d:baker-1977-case-2073K-out-xe-in-grain , d:baker-1977-case-2073K-out-xe-in-intragranular-bubbles , d:baker-1977-case-2073K-out-xe-in-intragranular-solution , d:baker-1977-case-2073K-out-xe-produced , d:baker-1977-case-2073K-out-xe-released ;
 	dcat:byteSize 37456 ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output.txt> ;
 	schema:contentUrl "output.txt" ;
 	schema:numberOfItems 34 ;
 	nmkos:sha256 "a405b49c7559bef15a699ad3bd50334f24a770210aeb93634ba9f415dab5ba49" .
@@ -11801,7 +11792,7 @@ d:baker-1977-case-2073K dcterms:hasPart d:baker-1977-case-2073K-input ;
 	dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a val:ValidationCase ;
 	skos:prefLabel "case 2073K"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__2073K> ;
 	sosa:hasMember baker-measurement:test_Baker1977__2073K-concentration , baker-measurement:test_Baker1977__2073K-radius , baker-measurement:test_Baker1977__2073K-swelling .
 d:baker-1977-comparison-procedure dcterms:description "Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x scale (100 for the swelling, 1 for bubble radius and concentration)."@en ;
 	dcterms:source "validation/baker/parity_plot.py" ;
@@ -11817,7 +11808,7 @@ d:baker-1977-dataset dcterms:description "Intragranular gas bubble swelling, bub
 	dcterms:title "Baker intragranular bubble validation targets for SCIANTIX regression cases" ;
 	a dcat:Dataset ;
 	skos:prefLabel "Baker intragranular bubble validation targets for SCIANTIX regression cases"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/metadata/experimental/baker_experimental_measurements.jsonld> .
+	prov:atLocation <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/data/ig_density.txt> , <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/data/ig_radius.txt> , <https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/data/ig_swelling.txt> .
 d:baker-1977-sample-1273K dcterms:source <https://doi.org/10.1016/0022-3115(77)90195-7> ;
 	a sosa:Sample ;
 	skos:prefLabel "fuel sample, case 1273K"@en .
@@ -11888,7 +11879,7 @@ d:baker-1977-validation-matrix dcterms:extent "9 cases" ;
 	a val:ValidationMatrix ;
 	rdfs:comment "Members: the Baker cases of validation/baker with an output.txt."@en ;
 	skos:prefLabel "Baker 1977 validation matrix"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/a9f2853294ffd38d5e6d9e886ace07a1f6bb3144/validation/baker> ;
 	prov:hadMember d:baker-1977-case-1273K , d:baker-1977-case-1373K , d:baker-1977-case-1473K , d:baker-1977-case-1573K , d:baker-1977-case-1673K , d:baker-1977-case-1773K , d:baker-1977-case-1873K , d:baker-1977-case-1973K , d:baker-1977-case-2073K .
 d:baker-1977-validation-procedure dcterms:source "ASN Guide No. 28, Sec. 3.3, validation with separate effects" ;
 	a val:ValidationProcedure ;
@@ -11909,7 +11900,7 @@ d:sciantix-2.2.1 dcterms:hasPart model:densification , model:gas-diffusion , mod
 	a val:ScientificComputingTool ;
 	rdfs:comment "Name, version, role, documentation and branch from the key 'software' of case_metadata.jsonld. The parts are all the entries of the model catalog (sciantix_physical_models.jsonld), whatever the value of the settings, and the solver used by the cases."@en ;
 	skos:prefLabel "SCIANTIX 2.2.1"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/d011176a0e0c7e44e05d0cd3103646c2b5a589f6> ;
 	ssn-system:hasOperatingRange d:baker-1977-validation-domain ;
 	schema:name "SCIANTIX" ;
 	schema:softwareHelp <https://sciantix.github.io/sciantix-official/models.html> ;

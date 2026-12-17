@@ -36,7 +36,7 @@ output = "baker_validation.jsonld"
 
 [provenance]
 repository = "https://github.com/sciantix/sciantix-official"
-ref = "HEAD"
+ref = "HEAD"                         # per link: the last commit that changed what it shows; a commit here fixes every link (also --ref, SCIANTIX_EXPORT_REF)
 
 [criterion]                          # same as White (E. Cappellari, 4/12/2026)
 iri = "d:criterion-factor-2"

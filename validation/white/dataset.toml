@@ -32,7 +32,7 @@ output = "white_validation.jsonld"
 
 [provenance]
 repository = "https://github.com/sciantix/sciantix-official"
-ref = "HEAD"                         # or a commit; env SCIANTIX_EXPORT_REF or --ref override it
+ref = "HEAD"                         # per link: the last commit that changed what it shows; a commit here fixes every link (also --ref, SCIANTIX_EXPORT_REF)
 
 [criterion]
 iri = "d:criterion-factor-2"

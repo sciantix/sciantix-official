@@ -202,7 +202,7 @@
         "@id": "d:validation-procedure"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/ed370547ccaa0090d98529edf9b23de913f83440/validation/white"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/524ea7cf3b7d211394d98643e3e52f32d93c7741/validation/white"
       },
       "rdfs:comment": {
         "@value": "Members: the White cases of validation/white with an output.txt.",
@@ -235,7 +235,7 @@
       },
       "nmkos:repositoryBranch": "project/NEO4MAT_DIVA",
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/ed370547ccaa0090d98529edf9b23de913f83440"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/d011176a0e0c7e44e05d0cd3103646c2b5a589f6"
       },
       "dcterms:hasPart": [
         {

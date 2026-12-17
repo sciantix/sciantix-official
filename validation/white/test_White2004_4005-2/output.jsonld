@@ -141,10 +141,7 @@
         {
           "@id": "d:case-4005-2-out-u238"
         }
-      ],
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4005-2/output.txt"
-      }
+      ]
     },
     {
       "@id": "d:case-4005-2-out-time",

@@ -76,7 +76,7 @@ New files: `testing/core/semantic/` (tool), `validation/metadata/` (code metadat
 
 Generated files (rewritten by the runner, not to port by hand): `metadata/experimental/*.jsonld`, `metadata/validation/*_validation.jsonld`, `metadata/variables/sciantix_variable_catalog.jsonld`, and the four JSON / JSON-LD files of each case. On a new SCIANTIX version: run the regression, then `run_cq_all_cases.py`.
 
-GitHub links inside the JSON-LD (`prov:atLocation`): the committed White files point to commit `796a4095`, the Baker files to `eea39a7c`, both on `github.com/sciantix/sciantix-official`. The commit is set by `ref` in `dataset.toml`, `--ref` or `SCIANTIX_EXPORT_REF` (see `testing/core/semantic/README.md`).
+GitHub links inside the JSON-LD (`prov:atLocation`): every link points to the commit that last changed what it shows: an input or gold file (`git log -1 -- <file>`), the sources of a case or of the dataset (folder links), the measurement files, the code (`src/`, `include/`) for SCIANTIX. Generated files (`input.json`, `output.jsonld`) and `output.txt` (not in git) get no commit link, only their relative path (`schema:contentUrl`) and `nmkos:sha256`. So a regeneration with unchanged sources rewrites every file byte for byte, and a link changes only when what it shows changes. A source with uncommitted changes is reported (export warning, pre-flight MISSING): commit it, then export. The links resolve once those commits are on `github.com/sciantix/sciantix-official`. Details: `testing/core/semantic/README.md`.
 
 ## History of the branch
 

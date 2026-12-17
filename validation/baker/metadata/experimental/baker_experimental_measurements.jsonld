@@ -129,9 +129,17 @@
           "@id": "baker-measurement:test_Baker1977__2073K-concentration"
         }
       ],
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/metadata/experimental/baker_experimental_measurements.jsonld"
-      }
+      "prov:atLocation": [
+        {
+          "@id": "https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/data/ig_swelling.txt"
+        },
+        {
+          "@id": "https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/data/ig_radius.txt"
+        },
+        {
+          "@id": "https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/data/ig_density.txt"
+        }
+      ]
     },
     {
       "@id": "baker-measurement:test_Baker1977__1273K-swelling",

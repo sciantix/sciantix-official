@@ -142,10 +142,7 @@
         {
           "@id": "d:baker-1977-case-1973K-out-u238"
         }
-      ],
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__1973K/output.txt"
-      }
+      ]
     },
     {
       "@id": "d:baker-1977-case-1973K-out-time",

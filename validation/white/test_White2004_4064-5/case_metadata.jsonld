@@ -48,7 +48,7 @@
         "@id": "white-measurement:test_White2004_4064-5"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4064-5"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-5"
       }
     },
     {
@@ -125,9 +125,7 @@
         "@value": "last row of column index 29 = 0.01692793, x 100",
         "@language": "en"
       },
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4064-5/output.jsonld"
-      }
+      "schema:contentUrl": "output.jsonld"
     },
     {
       "@id": "d:case-4064-5-comparison",
@@ -164,7 +162,7 @@
         "@id": "d:sciantix-2.2.1"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4064-5/output_gold.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-5/output_gold.txt"
       }
     },
     {
@@ -207,9 +205,7 @@
       ],
       "nmkos:sha256": "466039eeb02e9f049c32dd5ec8648053f9eca289e2b0c6df32b4d3aea0801eca",
       "dcat:byteSize": 13482,
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4064-5/input.json"
-      }
+      "schema:contentUrl": "input.json"
     },
     {
       "@id": "d:case-4064-5-ih-time",
@@ -421,7 +417,7 @@
         "@language": "en"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4064-5/input_history.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/d0de1dd5c4feb59f7fe2f2e0538d3d0338a0eb3d/validation/white/test_White2004_4064-5/input_history.txt"
       }
     },
     {
@@ -835,7 +831,7 @@
         "@language": "en"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4064-5/input_settings.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-5/input_settings.txt"
       }
     },
     {
@@ -1300,7 +1296,7 @@
         }
       ],
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/test_White2004_4064-5/input_initial_conditions.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/f78568d82f651268537cda9f859154793b65a2fb/validation/white/test_White2004_4064-5/input_initial_conditions.txt"
       }
     }
   ]

@@ -26,7 +26,7 @@ python3 -m testing.runner --baker                     # run + compare + export, 
 bash testing/core/semantic/acceptance_test.sh
 ```
 
-Commit of the GitHub links: `ref` in `dataset.toml` (default `HEAD`, as before), or `--ref <commit>`, or the environment variable `SCIANTIX_EXPORT_REF`.
+GitHub links (`prov:atLocation`): every link points to the commit that last changed what it shows: an input or gold file (`git log -1 -- <file>`), the sources of a case or of the dataset (folder links), the measurement files, the code (`src/`, `include/`) for SCIANTIX. Generated files (`input.json`, `output.jsonld`) and `output.txt` (not in git) get no commit link, only their relative path (`schema:contentUrl`) and `nmkos:sha256`. So a regeneration with unchanged sources rewrites every file byte for byte, and a link changes only when what it shows changes. A source with uncommitted changes is reported (export warning, pre-flight MISSING): commit it, then export. The links resolve once those commits are on `github.com/sciantix/sciantix-official`. One fixed commit for every link instead: `ref` in `dataset.toml` (default `HEAD` = per link), `--ref <commit>`, or the environment variable `SCIANTIX_EXPORT_REF`.
 
 ## A new dataset
 

@@ -3,10 +3,10 @@
 #
 #   bash testing/core/semantic/acceptance_test.sh            (from the repository root)
 #
-# White (non-regression): with the GitHub links pinned to the commit of the
-# committed files (read from them, so the test follows every regeneration),
-# the generic export must rewrite the White JSON-LD exactly (git diff empty),
-# and CQ1-CQ5 must give the same CSV.
+# White (non-regression): the export must rewrite the committed White JSON-LD
+# exactly (git diff empty): every GitHub link points to the last commit that
+# changed what it shows, so an export with unchanged sources is byte-identical.
+# CQ1-CQ5 must give the same CSV.
 #
 # WARNING: step 3 runs git restore on the generated White files and on the
 # results: commit (or stash) a regeneration before running this test.
@@ -19,10 +19,7 @@
 # untracked, to be reviewed.
 
 set -u
-# commit in the links of the committed White files
-REF=$(git show HEAD:validation/white/test_White2004_4000-1/case_metadata.jsonld \
-      | grep -o 'blob/[0-9a-f]\{40\}' | head -1 | cut -d/ -f2)
-[ -n "$REF" ] || { echo "no pinned commit found in the committed White files"; exit 2; }
+unset SCIANTIX_EXPORT_REF   # per-link commits, as in a normal run
 FORM=conceptualisation_and_formalisation/formalisation
 COMPARE=${COMPARE:-testing/core/semantic/compare_trig_ox.py}
 fail=0
@@ -32,8 +29,8 @@ check() { if [ "$1" -eq 0 ]; then echo "PASS  $2"; else echo "FAIL  $2"; fail=1;
 [ -d testing/core/semantic ] || { echo "run from the repository root"; exit 2; }
 echo "branch: $(git branch --show-current)  commit: $(git log --oneline -1)"
 
-step "1. White: generic export with links pinned to ${REF:0:8}"
-SCIANTIX_EXPORT_REF=$REF python3 -m testing.core.semantic.export white
+step "1. White: generic export"
+python3 -m testing.core.semantic.export white
 check $? "export of White runs"
 # only the generated files of White (the code metadata in validation/metadata
 # is not written by this export)

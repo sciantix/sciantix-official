@@ -54,7 +54,7 @@
         }
       ],
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__2073K"
       }
     },
     {
@@ -137,9 +137,7 @@
         "@value": "last row of column index 20 = 0.002008808, x 100",
         "@language": "en"
       },
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output.jsonld"
-      }
+      "schema:contentUrl": "output.jsonld"
     },
     {
       "@id": "d:baker-1977-case-2073K-comparison-swelling",
@@ -212,9 +210,7 @@
         "@value": "last row of column index 19 = 1.20447e-09, x 1",
         "@language": "en"
       },
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output.jsonld"
-      }
+      "schema:contentUrl": "output.jsonld"
     },
     {
       "@id": "d:baker-1977-case-2073K-comparison-radius",
@@ -287,9 +283,7 @@
         "@value": "last row of column index 18 = 2.74449e+23, x 1",
         "@language": "en"
       },
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output.jsonld"
-      }
+      "schema:contentUrl": "output.jsonld"
     },
     {
       "@id": "d:baker-1977-case-2073K-comparison-concentration",
@@ -326,7 +320,7 @@
         "@id": "d:sciantix-2.2.1"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/output_gold.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__2073K/output_gold.txt"
       }
     },
     {
@@ -369,9 +363,7 @@
       ],
       "nmkos:sha256": "e53de8f4a82a1ff5ed66fd55c1f0b3b3f5eb47f9b174596a5d18303c18e21656",
       "dcat:byteSize": 12668,
-      "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input.json"
-      }
+      "schema:contentUrl": "input.json"
     },
     {
       "@id": "d:baker-1977-case-2073K-ih-time",
@@ -501,7 +493,7 @@
         "@language": "en"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input_history.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/4384958326905fa0e6c0b953f701bdbbcadb448a/validation/baker/test_Baker1977__2073K/input_history.txt"
       }
     },
     {
@@ -915,7 +907,7 @@
         "@language": "en"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input_settings.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__2073K/input_settings.txt"
       }
     },
     {
@@ -1340,7 +1332,7 @@
         }
       ],
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/2cfc315f1787c8c7433a9f7c633cfcf8575259d2/validation/baker/test_Baker1977__2073K/input_initial_conditions.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/2254f7b2127dcc306955f1d83623e1e4f6cf80d9/validation/baker/test_Baker1977__2073K/input_initial_conditions.txt"
       }
     }
   ]

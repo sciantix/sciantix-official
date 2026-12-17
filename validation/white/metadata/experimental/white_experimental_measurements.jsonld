@@ -176,7 +176,7 @@
         }
       ],
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/ed370547ccaa0090d98529edf9b23de913f83440/validation/white/metadata/experimental/white_experimental_measurements.jsonld"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/d0de1dd5c4feb59f7fe2f2e0538d3d0338a0eb3d/validation/white/data/ig_swelling.txt"
       }
     },
     {
