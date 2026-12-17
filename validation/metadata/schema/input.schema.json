@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "./input.schema.json",
-  "title": "SCIANTIX White Input Export",
-  "description": "Minimum schema for machine-readable White input exports.",
+  "title": "SCIANTIX Input Export",
+  "description": "Minimum schema for machine-readable SCIANTIX input exports.",
   "type": "object",
   "required": [
     "format_version",

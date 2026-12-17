@@ -34,17 +34,22 @@ def _export_case(cli_name, case):
         return f"{type(error).__name__}: {error}"
 
 
+_CATALOG_WRITTEN = []
+
+
 def _export_group(cli_name, base_dir):
     """Shared files of the dataset: measurements and validation layer. The
-    variable catalog describes the code, not a dataset: it is written once,
-    under validation/white/metadata, when the White group runs."""
+    variable catalog describes the code, not a dataset: it is written once per
+    run, in validation/metadata, by the first group that exports (so that a
+    run of Baker alone also reads a catalog of the current code)."""
     try:
         dataset, export = _semantic_modules()
+        if not _CATALOG_WRITTEN:
+            from testing.core.semantic.variable_metadata_export import export_variable_catalog
+            export_variable_catalog()
+            _CATALOG_WRITTEN.append(True)
         d = dataset.load(cli_name)
         export.export_measurements(d)
-        if cli_name == "white":
-            from validation.white.variable_metadata_export import export_variable_catalog
-            export_variable_catalog(base_dir)
         export.export_validation_layer(d)
     except Exception as error:
         print(f"WARNING: semantic catalog export failed for {cli_name} -> {error}")

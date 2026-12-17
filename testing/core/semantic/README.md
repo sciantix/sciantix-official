@@ -1,6 +1,6 @@
 # Semantic export of validation datasets
 
-Turns a SCIANTIX regression group (`validation/<group>`) into the JSON-LD of the validation graph (mapping v0.6), the same files that `validation/white/semantic_export.py` writes for White. What changes from one dataset to another is in `validation/<group>/dataset.toml`; the structure of the graph is in `export.py` and is the same for all datasets.
+Turns a SCIANTIX regression group (`validation/<group>`) into the JSON-LD of the validation graph (mapping v0.6), the same files that the White `semantic_export.py` of mapping v0.6 wrote. What changes from one dataset to another is in `validation/<group>/dataset.toml`; the structure of the graph is in `export.py` and is the same for all datasets.
 
 ## Files
 
@@ -9,11 +9,12 @@ Turns a SCIANTIX regression group (`validation/<group>`) into the JSON-LD of the
 | `dataset.py` | reads `dataset.toml` (Python `tomllib` on 3.11+; on 3.10, used by the CI, a built-in reader of the same TOML subset; no extra package) |
 | `export.py` | writes, per case, `input.json`, `output.json`, `output.jsonld`, `case_metadata.jsonld`; per dataset, `metadata/experimental/<measurements>.jsonld` and `metadata/validation/<validation>.jsonld` |
 | `preflight.py` | checks that a group has what the graph needs; writes nothing |
+| `variable_metadata_export.py` | the variable catalog, parsed from the C++ source (standard build), written to `validation/metadata/variables/`; `python3 -m testing.core.semantic.variable_metadata_export` |
 | `acceptance_test.sh` | White unchanged, Baker exported and queried |
 | `compare_trig_ox.py` | compares two TriG files as datasets (blank nodes canonicalised), used by `acceptance_test.sh` |
 | `../../white/dataset.toml`, `../../baker/dataset.toml` | the two configured datasets |
 
-`validation/white/semantic_export.py` keeps its functions (same names, same output) and calls `export.py`. `testing/core/generic_runner.py` exports every group that has a `dataset.toml` (before: White only). `run_cq_all_cases.py` takes `--group <name>`; without it, it works on White as before.
+`testing/core/generic_runner.py` exports every group that has a `dataset.toml` (before: White only), and writes the variable catalog once per run. `run_cq_all_cases.py` takes `--group <name>`; without it, it works on White as before.
 
 ## Commands (from the repository root)
 
@@ -29,7 +30,7 @@ Commit of the GitHub links: `ref` in `dataset.toml` (default `HEAD`, as before),
 
 ## A new dataset
 
-1. Write `validation/<group>/dataset.toml` (copy the Baker one): case prefix, node prefix, sources, labels, criterion, and one `[[observable]]` per measured quantity (catalog variable, output column, scale, unit, measurements file).
+1. Write `validation/<group>/dataset.toml` (copy the Baker one): case prefix, node prefix, sources, labels, criterion, and one `[[observable]]` per measured quantity (catalog variable, output column, scale, unit, measurements file; `measured_scale` and `measured_note` if the published values must be rescaled for the comparison, as for White).
 2. Measurements file: two columns, key and value. The key is the case folder name (`key = "case_id"`) or a part of it taken with a regular expression (Baker: `key = '__(\d+)K$'`, the temperature).
 3. `python3 -m testing.core.semantic.preflight <group>` until no item is MISSING; DECIDE items are for the supervisors.
 4. `python3 -m testing.core.semantic.export <group>`.
@@ -39,7 +40,7 @@ Commit of the GitHub links: `ref` in `dataset.toml` (default `HEAD`, as before),
 - It writes no derived node (deviation, judgment, outcome, ranges): the rules of the formalisation generate them.
 - It writes no block absent from the input files (e.g. the Cr content, present only in `test_Baker1977__1273K`; when absent SCIANTIX uses 0); the pre-flight reports it.
 - It writes no uncertainty of the measured values (not yet in `dataset.toml`).
-- The variable catalog, the model catalog and the authoritative sources describe the code, not a dataset: they stay in `validation/white/metadata` and are read from there.
+- The variable catalog, the model catalog and the authoritative sources describe the code, not a dataset: they are in `validation/metadata`, one copy for every dataset.
 
 ## IRIs
 

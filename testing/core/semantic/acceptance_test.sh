@@ -4,8 +4,12 @@
 #   bash testing/core/semantic/acceptance_test.sh            (from the repository root)
 #
 # White (non-regression): with the GitHub links pinned to the commit of the
-# committed files, the generic export must rewrite the White JSON-LD exactly
-# (git diff empty), and CQ1-CQ5 must give the same CSV.
+# committed files (read from them, so the test follows every regeneration),
+# the generic export must rewrite the White JSON-LD exactly (git diff empty),
+# and CQ1-CQ5 must give the same CSV.
+#
+# WARNING: step 3 runs git restore on the generated White files and on the
+# results: commit (or stash) a regeneration before running this test.
 # Baker (new dataset): pre-flight report, export of the 9 cases, rules and
 # CQ1-CQ5 on the Baker graph (27 + 27 observations expected).
 #
@@ -15,7 +19,10 @@
 # untracked, to be reviewed.
 
 set -u
-REF=796a40951b293164ac7edd3d535d95b067e42265   # commit in the links of the committed White files
+# commit in the links of the committed White files
+REF=$(git show HEAD:validation/white/test_White2004_4000-1/case_metadata.jsonld \
+      | grep -o 'blob/[0-9a-f]\{40\}' | head -1 | cut -d/ -f2)
+[ -n "$REF" ] || { echo "no pinned commit found in the committed White files"; exit 2; }
 FORM=conceptualisation_and_formalisation/formalisation
 COMPARE=${COMPARE:-testing/core/semantic/compare_trig_ox.py}
 fail=0
@@ -28,7 +35,8 @@ echo "branch: $(git branch --show-current)  commit: $(git log --oneline -1)"
 step "1. White: generic export with links pinned to ${REF:0:8}"
 SCIANTIX_EXPORT_REF=$REF python3 -m testing.core.semantic.export white
 check $? "export of White runs"
-# only the generated files (the tool itself changes semantic_export.py and adds dataset.toml)
+# only the generated files of White (the code metadata in validation/metadata
+# is not written by this export)
 GEN=('validation/white/*.json' 'validation/white/*.jsonld')
 git diff --stat -- "${GEN[@]}"
 git diff --quiet -- "${GEN[@]}"

@@ -10,8 +10,7 @@ The individuals (ABox) of the validation graph are not written by hand. The regr
 | `testing/core/semantic/export.py` | the export: same graph structure for every dataset |
 | `testing/core/semantic/dataset.py` | reads `validation/<group>/dataset.toml` (what changes between datasets) |
 | `testing/core/semantic/preflight.py` | checks that a group has what the graph needs; writes nothing |
-| `validation/white/semantic_export.py` | White functions, kept with the same names; calls `export.py` |
-| `validation/white/variable_metadata_export.py` | variable catalog, parsed from the C++ source |
+| `testing/core/semantic/variable_metadata_export.py` | variable catalog, parsed from the C++ source; written once per run, in `validation/metadata/variables/` |
 
 Details of the tool, its commands and how to add a dataset: `testing/core/semantic/README.md`.
 
@@ -28,7 +27,7 @@ Per dataset (`validation/<group>/metadata/`):
 - `experimental/<dataset>_experimental_measurements.jsonld`: for each case and measured quantity, the observation (act), the measured value (result node, with its primary source) and the sample (feature of interest).
 - `validation/<dataset>_validation.jsonld`: the shared part. Publication, roles of the catalog variables (variable of interest, influential parameters), validation matrix, validation domain, scientific computing tool with its models and solver, acceptance criterion, validation procedure and steps, MMS verification.
 
-Code metadata, written under `validation/white/metadata` and read by every dataset: variable catalog, model catalog, authoritative sources (CONNECT-NM ID4.6.2.1), JSON schemas.
+Code metadata, in `validation/metadata` and read by every dataset: variable catalog, model catalog, authoritative sources (CONNECT-NM ID4.6.2.1), JSON schemas.
 
 Deviation, judgment, outcome and the ranges of the validation domain are not exported: the rules in `formalisation/rules/` derive them.
 

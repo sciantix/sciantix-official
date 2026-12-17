@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """### NEO4MAT - SCIANTIX-DIVA: semantic export of a validation dataset.
 
-Generic version of ``validation/white/semantic_export.py`` (mapping v0.6):
+Generic version of the White ``semantic_export.py`` of mapping v0.6:
 the same nodes and keys, with what changes between datasets read from
 ``validation/<group>/dataset.toml`` (see ``dataset.py``).
 
@@ -37,7 +37,7 @@ from typing import Dict, List, Optional, Tuple
 
 from testing.core.semantic import dataset as ds
 from testing.core.semantic.dataset import CODE_METADATA, Dataset, Observable
-from validation.white.variable_metadata_export import unit_uri, _SETTING_MODEL_MAP
+from testing.core.semantic.variable_metadata_export import unit_uri, _SETTING_MODEL_MAP
 
 _SCIANTIX_VERSION = "2.2.1"
 _PROJECT_BRANCH = "project/NEO4MAT_DIVA"

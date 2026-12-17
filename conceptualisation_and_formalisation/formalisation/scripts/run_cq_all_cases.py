@@ -2,13 +2,14 @@
 # python3 scripts/run_cq_all_cases.py cq1 cq5    (only some competency questions)
 # python3 scripts/run_cq_all_cases.py --group baker   (another dataset with a
 #     validation/<group>/dataset.toml: its JSON-LD plus the code metadata of
-#     validation/white/metadata (variables, models, sources); results in
+#     validation/metadata (variables, models, sources); results in
 #     results/<group>/ and data/derived/<group>/, White files untouched)
 #
 # Builds the validation graph of all the White cases, with the same content
 # as the GraphDB repository:
 #   - TBox:  ontology/sciantix_validation_tbox.ttl
-#   - ABox:  the JSON-LD of validation/white (metadata/*/*.jsonld, and
+#   - ABox:  the code metadata (validation/metadata: variables, models,
+#            sources) and the JSON-LD of validation/white (metadata/*/*.jsonld, and
 #            case_metadata.jsonld + output.jsonld of every case)
 #   - rules: rules/derive_cq1_cq5.rq (deviation, judgment, outcome), then
 #            rules/derive_validation_domain.rq (domain from the satisfactory cases)
@@ -30,7 +31,7 @@ import pyoxigraph as ox
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # formalisation/
 P = lambda *a: os.path.join(ROOT, *a)
 VALIDATION = os.path.normpath(P("..", "..", "validation"))
-WHITE = os.path.join(VALIDATION, "white")
+CODE_METADATA = os.path.join(VALIDATION, "metadata")   # read by every dataset
 
 TBOX = P("ontology", "sciantix_validation_tbox.ttl")
 RULES = [P("rules", "derive_cq1_cq5.rq"), P("rules", "derive_validation_domain.rq")]
@@ -99,12 +100,12 @@ if GROUP != "white":   # prefix of the measurements of the dataset (TriG and Tur
 
 
 def abox_files():
-    """The JSON-LD of the dataset: shared files, then every case. For a group
-    other than White, also the code metadata kept under validation/white
-    (variable catalog, model catalog, authoritative sources)."""
-    code = [] if GROUP == "white" else sorted(
+    """The JSON-LD of the dataset: the code metadata (variable catalog, model
+    catalog, authoritative sources), the shared files of the dataset, then
+    every case."""
+    code = sorted(
         f for sub in ("variables", "models", "sources")
-        for f in glob.glob(os.path.join(WHITE, "metadata", sub, "*.jsonld")))
+        for f in glob.glob(os.path.join(CODE_METADATA, sub, "*.jsonld")))
     return (code
             + sorted(glob.glob(os.path.join(GROUP_DIR, "metadata", "*", "*.jsonld")))
             + sorted(glob.glob(os.path.join(GROUP_DIR, CASE_GLOB, "case_metadata.jsonld")))

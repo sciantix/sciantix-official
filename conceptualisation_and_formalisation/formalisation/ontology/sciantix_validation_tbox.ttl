@@ -323,7 +323,7 @@ val:PhysicalModel a rdfs:Class ;
     skos:prefLabel  "physical model"@en ;
     skos:altLabel   "mathematical model"@en ;
     skos:definition "A set of mathematical equations designed to represent a conceptual model."@en ;
-    skos:scopeNote  "For SCIANTIX: the models of the model catalog validation/white/metadata/models/sciantix_physical_models.jsonld (skos:Concept), selected by the input settings."@en ;
+    skos:scopeNote  "For SCIANTIX: the models of the model catalog validation/metadata/models/sciantix_physical_models.jsonld (skos:Concept), selected by the input settings."@en ;
     skos:example    "Intergranular bubble behavior (Pastore et al., 2013)."@en ;
     rdfs:comment    "IAEA term: 'mathematical model'. ASN Guide No. 28 speaks of the physical models of the SCT (Sec. 2.2.3, Sec. 3.3)."@en ;
     dcterms:source  "IAEA Safety Glossary, 2018 Edition, 'model', 'mathematical model'" .

@@ -29,14 +29,14 @@ conceptualisation_and_formalisation/
 
 testing/
   core/generic_runner.py   calls the export for every group with a dataset.toml
-  core/semantic/           dataset-export tool (generic export, pre-flight, acceptance test)
+  core/semantic/           dataset-export tool (generic export, variable catalog from the
+                           C++ source, pre-flight, acceptance test)
 
 validation/
+  metadata/                code metadata, read by every dataset: variable and model
+                           catalogs, authoritative sources (ID4.6.2.1), JSON schemas
   white/dataset.toml       White configuration
-  white/semantic_export.py White export functions (now a wrapper of testing/core/semantic/export.py)
-  white/variable_metadata_export.py   variable catalog from the C++ source
-  white/metadata/          shared JSON-LD: measurements, validation layer, variable and
-                           model catalogs, authoritative sources (ID4.6.2.1), JSON schemas
+  white/metadata/          White JSON-LD: measurements, validation layer
   white/test_White2004_*/  per case: input.json, output.json, output.jsonld, case_metadata.jsonld
   baker/dataset.toml, baker/metadata/, baker/test_Baker1977__*/   same for Baker
 ```
@@ -70,10 +70,9 @@ Compared with `796a4095` (`project/NEO4MAT_DIVA`). Nothing under `src/` or `incl
 | File | Change |
 |---|---|
 | `testing/core/generic_runner.py` | export for every group with `validation/<group>/dataset.toml` (before: White only); the export stays outside the physics try/except |
-| `validation/white/semantic_export.py` | wrapper of `testing/core/semantic/export.py`, same function names and outputs |
-| `validation/white/variable_metadata_export.py` | `sciantix-variable:` prefix declared in the `@context`; QUDT namespace `http`; labels with `@en`; unit text as `schema:unitText`; values per material or gas as `schema:PropertyValue` |
+| `testing/core/semantic/variable_metadata_export.py` (was `validation/white/`; the White wrapper `semantic_export.py` was removed) | `sciantix-variable:` prefix declared in the `@context`; QUDT namespace `http`; labels with `@en`; unit text as `schema:unitText`; values per material or gas as `schema:PropertyValue` |
 
-New files: `testing/core/semantic/` (tool), `validation/white/dataset.toml`, `validation/baker/dataset.toml`, `validation/white/metadata/validation/white_validation.jsonld`, `validation/baker/metadata/`, the whole `conceptualisation_and_formalisation/`.
+New files: `testing/core/semantic/` (tool), `validation/metadata/` (code metadata, was `validation/white/metadata/`), `validation/white/dataset.toml`, `validation/baker/dataset.toml`, `validation/white/metadata/validation/white_validation.jsonld`, `validation/baker/metadata/`, the whole `conceptualisation_and_formalisation/`.
 
 Generated files (rewritten by the runner, not to port by hand): `metadata/experimental/*.jsonld`, `metadata/validation/*_validation.jsonld`, `metadata/variables/sciantix_variable_catalog.jsonld`, and the four JSON / JSON-LD files of each case. On a new SCIANTIX version: run the regression, then `run_cq_all_cases.py`.
 

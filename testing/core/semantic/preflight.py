@@ -116,7 +116,7 @@ def _catalogs(r: Report):
     path = os.path.join(ds.CODE_METADATA, "variables", "sciantix_variable_catalog.jsonld")
     r.add(OK if os.path.isfile(path) else MISSING, "variable catalog",
           os.path.relpath(path, ds.VALIDATION_ROOT)
-          + ("" if os.path.isfile(path) else " (written by the White run: python3 -m testing.runner --white)"))
+          + ("" if os.path.isfile(path) else " (python3 -m testing.core.semantic.variable_metadata_export, or any run of a group with a dataset.toml)"))
     path = os.path.join(ds.CODE_METADATA, "models", "sciantix_physical_models.jsonld")
     r.add(OK if os.path.isfile(path) else MISSING, "model catalog", os.path.relpath(path, ds.VALIDATION_ROOT))
 
@@ -203,7 +203,7 @@ def _sources(r: Report, d: ds.Dataset):
         r.add(OK, "publication in the authoritative sources (ID4.6.2.1)")
     else:
         r.add(MISSING, "publication in the authoritative sources (ID4.6.2.1)",
-              f"{pub} is not in validation/white/metadata/sources/*.jsonld")
+              f"{pub} is not in validation/metadata/sources/*.jsonld")
     with open(d.config_path, "r", encoding="utf-8") as handle:
         if "to verify" in handle.read().lower():
             r.add(DECIDE, f"{ds.CONFIG_NAME} marks a source 'to verify'",

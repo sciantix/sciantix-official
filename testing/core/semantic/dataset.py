@@ -25,9 +25,10 @@ from typing import Dict, List, Optional
 # validation/ (this file is testing/core/semantic/dataset.py)
 VALIDATION_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "validation"))
 # Metadata that describe the code, not a dataset (variable catalog, model
-# catalog, JSON schemas, authoritative sources): one copy, under the White
-# group where it was first written.
-CODE_METADATA = os.path.join(VALIDATION_ROOT, "white", "metadata")
+# catalog, JSON schemas, authoritative sources): one copy for every group,
+# in validation/metadata. A group keeps only its own metadata (measurements,
+# validation layer) in validation/<group>/metadata.
+CODE_METADATA = os.path.join(VALIDATION_ROOT, "metadata")
 CONFIG_NAME = "dataset.toml"
 # Overrides the commit of the GitHub links (e.g. to reproduce committed files).
 REF_ENV = "SCIANTIX_EXPORT_REF"

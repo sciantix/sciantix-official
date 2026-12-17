@@ -2,9 +2,12 @@
 """### NEO4MAT - SCIANTIX-DIVA: SCIANTIX variable catalog export.
 
 This module generates a global JSON-LD catalog of SCIANTIX variables and
-material/system properties used by the White case-study metadata. The catalog
+material/system properties, read by the export of every dataset. The catalog
 is derived from source-code declarations so it can stay aligned with SCIANTIX
-without manual intervention.
+without manual intervention. It is written to
+validation/metadata/variables/sciantix_variable_catalog.jsonld.
+
+    python3 -m testing.core.semantic.variable_metadata_export
 """
 
 import json
@@ -404,9 +407,8 @@ def _parse_all_class_constants(repo_root: str) -> Dict[str, Dict]:
     return result
 
 
-def _repo_root_from_white_root(white_root: str) -> str:
-    """Return the SCIANTIX repository root from ``validation/white``."""
-    return os.path.abspath(os.path.join(white_root, "..", ".."))
+# SCIANTIX repository root (this file is testing/core/semantic/variable_metadata_export.py)
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
 def _read_repo_file(repo_root: str, relative_path: str) -> str:
@@ -892,9 +894,8 @@ def _standard_build(source: str) -> str:
     return "".join(kept)
 
 
-def build_variable_catalog(white_root: str) -> dict:
+def build_variable_catalog(repo_root: str = REPO_ROOT) -> dict:
     """Build the complete SCIANTIX variable catalog JSON-LD payload."""
-    repo_root = _repo_root_from_white_root(white_root)
     source = _standard_build(_read_repo_file(repo_root, _SET_VARIABLES_SOURCE))
     variables = []
 
@@ -940,15 +941,19 @@ def build_variable_catalog(white_root: str) -> dict:
     }
 
 
-def export_variable_catalog(white_root: str) -> str:
-    """Write the SCIANTIX variable catalog under ``metadata/variables``."""
-    output_dir = os.path.join(white_root, "metadata", "variables")
+def export_variable_catalog(metadata_dir: str = None) -> str:
+    """Write the SCIANTIX variable catalog under ``<metadata_dir>/variables``
+    (default: the code metadata, validation/metadata)."""
+    if metadata_dir is None:
+        from testing.core.semantic.dataset import CODE_METADATA
+        metadata_dir = CODE_METADATA
+    output_dir = os.path.join(metadata_dir, "variables")
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "sciantix_variable_catalog.jsonld")
 
     # Build first, then replace the file: a failure while parsing the C++
     # source must not leave an empty catalog behind (every case export reads it).
-    catalog = build_variable_catalog(white_root)
+    catalog = build_variable_catalog()
     tmp_path = output_path + ".tmp"
     with open(tmp_path, "w", encoding="utf-8") as handle:
         json.dump(catalog, handle, indent=2)
@@ -960,8 +965,7 @@ def export_variable_catalog(white_root: str) -> str:
 
 def main() -> int:
     """CLI entry point for regenerating only the variable catalog."""
-    white_root = os.path.dirname(__file__)
-    output_path = export_variable_catalog(white_root)
+    output_path = export_variable_catalog()
     print(f"Exported SCIANTIX variable catalog: {output_path}")
     return 0
 
