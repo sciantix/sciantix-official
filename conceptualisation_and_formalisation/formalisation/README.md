@@ -20,9 +20,10 @@ The ABox is the JSON-LD written by the regression runner under `validation/<grou
 
 ```bash
 python3 -m pip install rdflib pyoxigraph      # once
-python3 scripts/run_cq_all_cases.py           # White: rules -> data/derived/, CQ1-CQ5 -> results/
+python3 scripts/run_cq_all_cases.py           # every dataset with validation/<group>/dataset.toml:
+                                              #   White -> data/derived/, results/; Baker -> data/derived/baker/, results/baker/
 python3 scripts/run_cq_all_cases.py cq1 cq5   # only some CQ
-python3 scripts/run_cq_all_cases.py --group baker   # Baker -> data/derived/baker/, results/baker/
+python3 scripts/run_cq_all_cases.py --group baker   # one dataset only
 python3 scripts/draw_view.py                  # figures -> results/figures/ (needs Graphviz)
 ```
 

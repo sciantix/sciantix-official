@@ -43,7 +43,7 @@ validation/
 
 ## How to run
 
-Requirements: Python 3.10 or later (3.11 or later for `run_cq_all_cases.py --group`, which uses `tomllib`), `python3 -m pip install rdflib pyoxigraph`; Graphviz for the figures. The CI of the repository (`.github/workflows/ci.yml`) runs the regression with Python 3.10 and `--all`: the export runs there too.
+Requirements: Python 3.10 or later (`tomllib` on 3.11+, otherwise the TOML reader of `testing/core/semantic`), `python3 -m pip install rdflib pyoxigraph`; Graphviz for the figures. The CI of the repository (`.github/workflows/ci.yml`) runs `python3 -m testing.runner --mode-gold 0` (every group) with Python 3.10: the export of White and Baker runs there too; it needs only the standard library.
 
 ```bash
 # from the repository root
@@ -54,8 +54,8 @@ python3 -m testing.core.semantic.export white    # JSON-LD only, from the commit
 bash testing/core/semantic/acceptance_test.sh    # White unchanged, Baker exported and queried
 
 cd conceptualisation_and_formalisation/formalisation
-python3 scripts/run_cq_all_cases.py                 # White: rules + CQ1-CQ5 -> results/
-python3 scripts/run_cq_all_cases.py --group baker   # Baker -> results/baker/
+python3 scripts/run_cq_all_cases.py                 # every dataset: White -> results/, Baker -> results/baker/
+python3 scripts/run_cq_all_cases.py --group baker   # one dataset only
 python3 scripts/draw_view.py                        # figures -> results/figures/
 ```
 

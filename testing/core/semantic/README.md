@@ -22,7 +22,7 @@ Turns a SCIANTIX regression group (`validation/<group>`) into the JSON-LD of the
 python3 -m testing.core.semantic.preflight baker      # report: OK / MISSING / DECIDE
 python3 -m testing.core.semantic.export baker         # JSON-LD from the txt files, no SCIANTIX run
 python3 -m testing.runner --baker                     # run + compare + export, as for White
-(cd conceptualisation_and_formalisation/formalisation && python3 scripts/run_cq_all_cases.py --group baker)
+(cd conceptualisation_and_formalisation/formalisation && python3 scripts/run_cq_all_cases.py)   # every dataset; --group baker for one
 bash testing/core/semantic/acceptance_test.sh
 ```
 
