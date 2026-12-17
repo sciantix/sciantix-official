@@ -181,9 +181,27 @@ def fmt(term):
     return term.value
 
 
+def _key(t):
+    """Sort key of a triple or quad: graph (default graph first), subject,
+    predicate, object."""
+    graph = getattr(t, "graph_name", None)
+    return ("" if graph is None or isinstance(graph, ox.DefaultGraph) else str(graph),
+            str(t.subject), str(t.predicate), str(t.object))
+
+
+def _stable(quads):
+    """The quads in a fixed order, so that a file changes only when its
+    content changes. Store and query results have no order, and the blank
+    nodes get new labels at every read: they are relabelled first with the
+    W3C canonicalisation (RDFC-1.0), then everything is sorted."""
+    ds = ox.Dataset(quads)
+    ds.canonicalize(ox.CanonicalizationAlgorithm.RDFC_1_0)
+    return sorted(ds, key=_key)
+
+
 def write_outputs(g, store, derived):
     os.makedirs(os.path.dirname(g.derived), exist_ok=True)
-    ox.serialize(derived, g.derived, format=ox.RdfFormat.TURTLE, prefixes=g.prefixes)
+    ox.serialize(sorted(derived, key=_key), g.derived, format=ox.RdfFormat.TURTLE, prefixes=g.prefixes)
     print(f"written: {os.path.relpath(g.derived, ROOT)}")
     # whole graph + vocabularies as named graphs, like the GraphDB repository
     ds = ox.Store()
@@ -196,7 +214,7 @@ def write_outputs(g, store, derived):
         else:
             print(f"vocabulary missing (skipped): vocab/{name}  (python3 scripts/get_vocab.py)")
     os.makedirs(os.path.dirname(g.trig), exist_ok=True)
-    ds.dump(g.trig, format=ox.RdfFormat.TRIG, prefixes=g.prefixes)
+    ox.serialize(_stable(ds), g.trig, format=ox.RdfFormat.TRIG, prefixes=g.prefixes)
     print(f"written: {os.path.relpath(g.trig, ROOT)}  ({len(ds)} quads)\n")
 
 

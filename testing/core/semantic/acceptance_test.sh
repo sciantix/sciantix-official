@@ -45,8 +45,8 @@ git status --short -- "${GEN[@]}" | grep '^??' && { echo "FAIL  new untracked JS
 
 step "2. White: rules and CQ1-CQ5"
 cp $FORM/results/NEO4MAT_SCIANTIX_validation_graph_v0.6.trig /tmp/trig_before.trig
-(cd $FORM && python3 scripts/run_cq_all_cases.py > /tmp/cq_white.txt 2>&1)
-check $? "run_cq_all_cases.py (White)"
+(cd $FORM && python3 scripts/run_cq_all_cases.py --group white > /tmp/cq_white.txt 2>&1)
+check $? "run_cq_all_cases.py --group white"
 grep -E 'triples loaded|triples generated|cq5_outcome' /tmp/cq_white.txt
 git diff --quiet -- "$FORM/results/*.csv"
 check $? "CSV of CQ1-CQ5 identical"
