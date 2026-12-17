@@ -111,10 +111,10 @@ The file contains one integer flag per model. Each flag selects a model option: 
      - 0 = UO\ :sub:`2`; 1 = UO\ :sub:`2` with HBS; 2 = MOX
      - :doc:`models/microstructure`
    * - ``iHighBurnupStructureFormation``
-     - 0 = no model; 1 = fraction of HBS-restructured volume, :ref:`Barani et al. (2020) <ref-barani2020>`
+     - 0 = no model; 1 = fraction of HBS-restructured volume, :ref:`Barani et al. (2020) <ref-barani2020>`; 2 = as 1, with an incubation burnup of 15 MWd/kgHM, Zullo et al. (2027)
      - :doc:`models/high_burnup_structure_formation`
    * - ``iHighBurnupStructurePorosity``
-     - 0 = no HBS porosity evolution; 1 = HBS porosity evolution based on :ref:`Spino et al. (2006) <ref-spino2006>`
+     - 0 = no HBS porosity evolution; 1 = HBS porosity evolution based on :ref:`Spino et al. (2006) <ref-spino2006>`; 2 = two-phase moment model of the HBS pores, Zullo et al. (2027)
      - :doc:`models/high_burnup_structure_porosity`
    * - ``iRadioactiveFissionGas``
      - 0 = no output; 1 = Xe-133 and Kr-85m written to the output. The radioactive gases are always computed; the flag only selects the output
