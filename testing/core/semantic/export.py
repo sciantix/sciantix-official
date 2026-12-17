@@ -207,25 +207,48 @@ def parse_history(history_path: str) -> List[List[object]]:
 
 
 def parse_initial_conditions(path: str) -> List[dict]:
-    """Value line followed by its comment line, one block each."""
+    """One block per entry of ``input_initial_conditions.txt``.
+
+    SCIANTIX 2.5 (``ParseNamedEntries``, src/file_manager/InputReading.C):
+    one line per entry, ``<values>  # <Key> (<description>)``; the code reads
+    the entries by key. The format before 2.5 (a value line followed by its
+    comment line, read by position) is still accepted; its blocks have no key.
+    """
     entries, pending_values, pending_line = [], None, None
+
+    def add(values, description, line, key=None):
+        entry = {"index": len(entries), "values": values,
+                 "description": description, "source_line": line}
+        if key:
+            entry["key"] = key
+        entries.append(entry)
+
     with open(path, "r", encoding="utf-8") as handle:
         for idx, line in enumerate(handle):
-            raw = line.strip()
-            if not raw:
-                continue
-            if raw.startswith("#"):
-                description = raw.lstrip("#").strip()
+            value_part, hash_, comment = line.partition("#")
+            tokens = value_part.split()
+            comment = comment.strip()
+            if tokens and hash_ and comment:
+                # 2.5: values and key on the same line
                 if pending_values is not None:
-                    entries.append({"index": len(entries), "values": pending_values,
-                                    "description": description, "source_line": pending_line})
+                    add(pending_values, "", pending_line)
                     pending_values, pending_line = None, None
-                continue
-            pending_values = [_to_number_or_text(token) for token in raw.split()]
-            pending_line = idx + 1
+                key, _, rest = comment.partition(" ")
+                rest = rest.strip()
+                if rest.startswith("(") and rest.endswith(")"):
+                    rest = rest[1:-1].strip()
+                add([_to_number_or_text(t) for t in tokens], rest or key, idx + 1, key)
+            elif tokens:
+                # before 2.5: value line, its comment follows
+                if pending_values is not None:
+                    add(pending_values, "", pending_line)
+                pending_values = [_to_number_or_text(t) for t in tokens]
+                pending_line = idx + 1
+            elif comment and pending_values is not None:
+                add(pending_values, comment, pending_line)
+                pending_values, pending_line = None, None
     if pending_values is not None:
-        entries.append({"index": len(entries), "values": pending_values,
-                        "description": "", "source_line": pending_line})
+        add(pending_values, "", pending_line)
     return entries
 
 
@@ -632,6 +655,8 @@ def _input_nodes(e: _Export, case_id: str, ref: str, payload: dict,
             "schema:value": {"@list": [_num(v) for v in b["values"]]},
             "dcterms:description": b["description"],
             "nmkos:sourceLine": b["source_line"],
+            # key read by SCIANTIX (2.5), e.g. Grain_radius[0]
+            **({"schema:name": b["key"]} if b.get("key") else {}),
         })
     f = files["initial_conditions"]
     nodes.append({

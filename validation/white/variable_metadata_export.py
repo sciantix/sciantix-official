@@ -124,14 +124,16 @@ _SET_VARIABLES_SOURCE = "src/operations/SetVariablesFunctions.C"
 _CLASS_SOURCES = {
     "Material": ("include/classes/Material.h", "material_property"),
     "Matrix": ("include/classes/Matrix.h", "matrix_property"),
-    "Gas": ("include/classes/Gas.h", "gas_property"),
+    "Gas": ("include/classes/FissionProducts.h", "gas_property"),
     "System": ("include/classes/System.h", "system_property"),
 }
+# C++ class of each _CLASS_SOURCES key, when the two differ.
+_CPP_CLASS = {"Gas": "FissionProducts"}
 _MODEL_CATALOG = "../models/sciantix_physical_models.jsonld"
 _SETTING_MODEL_MAP = {
     "iDensification": ["model:densification"],
     "iGrainGrowth": ["model:grain-growth"],
-    "iFissionGasDiffusivity": ["model:gas-diffusion"],
+    "iFissionProductDiffusivity": ["model:gas-diffusion"],
     "iDiffusionSolver": ["model:gas-diffusion"],
     "iIntraGranularBubbleBehavior": ["model:intragranular-bubble-behaviour"],
     "iResolutionRate": ["model:intragranular-bubble-behaviour"],
@@ -146,7 +148,7 @@ _SETTING_MODEL_MAP = {
 
 _SET_SOURCES = {
     "Matrix": "src/operations/SetMatrix.C",
-    "Gas":    "src/operations/SetGas.C",
+    "Gas":    "src/operations/SetGasFPs.C",
     "System": "src/operations/SetSystem.C",
 }
 
@@ -155,7 +157,8 @@ _UNIT_FALLBACK: Dict[str, str] = {
     "Matrix.lattice_parameter":            "m",
     "Matrix.lenticular_shape_factor":      "/",
     "Matrix.grain_boundary_mobility":      "unspecified",
-    "Matrix.grain_boundary_diffusivity":   "m2/s",
+    "Matrix.grain_boundary_vacancy_diffusivity":      "m2/s",
+    "Matrix.grain_boundary_single_atom_diffusivity":  "m2/s",
     "Matrix.grain_radius":                 "m",
     "Matrix.nucleation_rate":              "1/s",
     "Matrix.pore_nucleation_rate":         "1/s",
@@ -175,11 +178,15 @@ _UNIT_FALLBACK: Dict[str, str] = {
     "Gas.van_der_waals_volume":            "m3",
     "Gas.decay_rate":                      "1/s",
     "Gas.precursor_factor":                "/",
+    "Gas.chemically_active":               "/",
     "System.yield":                        "at/fission",
     "System.radius_in_lattice":            "m",
     "System.volume_in_lattice":            "m3",
     "System.henry_constant":               "unspecified",
     "System.diffusivity":                  "m2/s",
+    "System.diffusivity_NUS":              "m2/s",
+    "System.resolution_rate_NUS":          "1/s",
+    "System.nucleation_rate_NUS":          "1/s",
     "System.bubble_diffusivity":           "m2/s",
     "System.resolution_rate":              "1/s",
     "System.trapping_rate":                "1/s",
@@ -310,13 +317,14 @@ def _parse_gas_constants(
     setter_map: Dict[str, str],
     source_path: str,
 ) -> Dict[str, Dict]:
-    """Parse gas species constant values from SetGas.C.
+    """Parse gas species constant values from SetGasFPs.C.
 
-    The source is split at every ``gas.push(gas_)`` call; each preceding
-    segment corresponds to one named gas species.
+    The source is split at every ``<array>.push(gas_)`` call (``gas_fp`` in
+    SCIANTIX 2.5, ``gas`` before); each preceding segment corresponds to one
+    named gas species.
     """
     constants: Dict[str, Dict] = {}
-    segments = re.split(r'gas\.push\s*\(\s*gas_\s*\)', source)
+    segments = re.split(r'\b\w+\.push\s*\(\s*gas_\s*\)', source)
     for seg in segments[:-1]:
         name_m   = re.search(r'gas_\.setName\s*\(\s*"([^"]+)"', seg)
         instance = name_m.group(1) if name_m else "unknown"
@@ -811,7 +819,7 @@ def _class_member_variables(
     source = _read_repo_file(repo_root, relative_path)
     members = []
     for match in re.finditer(
-        r"^\s*(?P<type>std::string|std::vector<double>|double|int|bool|Gas|Matrix)\s+"
+        r"^\s*(?P<type>std::string|std::vector<double>|double|int|bool|Gas|FissionProducts|Matrix)\s+"
         r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*;",
         source,
         flags=re.MULTILINE,
@@ -837,7 +845,7 @@ def _class_member_variables(
             "cppType":     cpp_type,
             "source":      relative_path,
             "sourceFile":  relative_path,
-            "sourceClass": class_name,
+            "sourceClass": _CPP_CLASS.get(class_name, class_name),
         }
         _uri = unit_uri(unit)
         if _uri:
@@ -860,10 +868,34 @@ def _class_member_variables(
     return members
 
 
+def _standard_build(source: str) -> str:
+    """The source as the standard build compiles it, with no optional macro
+    defined (e.g. COUPLING_TU): ``#if``/``#ifdef`` branches are dropped,
+    ``#ifndef`` and ``#else`` branches kept. Without this, both branches of
+    ``#if defined(COUPLING_TU) ... #else ... #endif`` are parsed, a variable
+    is listed twice and every later sourceArrayIndex is shifted."""
+    kept, stack = [], []          # stack: (branch active, enclosing active)
+    for line in source.splitlines(keepends=True):
+        directive = line.strip()
+        active = all(a for a, _ in stack)
+        if re.match(r"#\s*ifndef\b", directive):
+            stack.append((True, active))
+        elif re.match(r"#\s*if(def)?\b", directive):
+            stack.append((False, active))
+        elif re.match(r"#\s*else\b", directive) and stack:
+            branch, outer = stack.pop()
+            stack.append((not branch, outer))
+        elif re.match(r"#\s*endif\b", directive) and stack:
+            stack.pop()
+        elif active:
+            kept.append(line)
+    return "".join(kept)
+
+
 def build_variable_catalog(white_root: str) -> dict:
     """Build the complete SCIANTIX variable catalog JSON-LD payload."""
     repo_root = _repo_root_from_white_root(white_root)
-    source = _read_repo_file(repo_root, _SET_VARIABLES_SOURCE)
+    source = _standard_build(_read_repo_file(repo_root, _SET_VARIABLES_SOURCE))
     variables = []
 
     variables.extend(_input_setting_variables(_find_function_body(source, "getInputVariableNames")))
@@ -914,9 +946,14 @@ def export_variable_catalog(white_root: str) -> str:
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "sciantix_variable_catalog.jsonld")
 
-    with open(output_path, "w", encoding="utf-8") as handle:
-        json.dump(build_variable_catalog(white_root), handle, indent=2)
+    # Build first, then replace the file: a failure while parsing the C++
+    # source must not leave an empty catalog behind (every case export reads it).
+    catalog = build_variable_catalog(white_root)
+    tmp_path = output_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as handle:
+        json.dump(catalog, handle, indent=2)
         handle.write("\n")
+    os.replace(tmp_path, output_path)
 
     return output_path
 
