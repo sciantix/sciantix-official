@@ -11879,7 +11879,7 @@ d:baker-1977-validation-matrix dcterms:extent "9 cases" ;
 	a val:ValidationMatrix ;
 	rdfs:comment "Members: the Baker cases of validation/baker with an output.txt."@en ;
 	skos:prefLabel "Baker 1977 validation matrix"@en ;
-	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/a9f2853294ffd38d5e6d9e886ace07a1f6bb3144/validation/baker> ;
+	prov:atLocation <https://github.com/sciantix/sciantix-official/tree/80d9b750448a40502be1ddf43f1ba202a9006bca/validation/baker> ;
 	prov:hadMember d:baker-1977-case-1273K , d:baker-1977-case-1373K , d:baker-1977-case-1473K , d:baker-1977-case-1573K , d:baker-1977-case-1673K , d:baker-1977-case-1773K , d:baker-1977-case-1873K , d:baker-1977-case-1973K , d:baker-1977-case-2073K .
 d:baker-1977-validation-procedure dcterms:source "ASN Guide No. 28, Sec. 3.3, validation with separate effects" ;
 	a val:ValidationProcedure ;
