@@ -73,14 +73,14 @@
       ]
     },
     {
-      "@id": "sciantix-variable:input_setting:ifissiongasdiffusivity",
+      "@id": "sciantix-variable:input_setting:ifissionproductdiffusivity",
       "@type": "prov:Entity",
-      "identifier": "iFissionGasDiffusivity",
-      "title": "iFissionGasDiffusivity",
-      "description": "SCIANTIX input setting 'iFissionGasDiffusivity', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "identifier": "iFissionProductDiffusivity",
+      "title": "iFissionProductDiffusivity",
+      "description": "SCIANTIX input setting 'iFissionProductDiffusivity', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
       "category": "input_setting",
-      "name": "iFissionGasDiffusivity",
-      "label": "iFissionGasDiffusivity",
+      "name": "iFissionProductDiffusivity",
+      "label": "iFissionProductDiffusivity",
       "unit": "dimensionless",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
@@ -493,6 +493,102 @@
       ]
     },
     {
+      "@id": "sciantix-variable:input_setting:ithermochimica",
+      "@type": "prov:Entity",
+      "identifier": "iThermochimica",
+      "title": "iThermochimica",
+      "description": "SCIANTIX input setting 'iThermochimica', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "input_setting",
+      "name": "iThermochimica",
+      "label": "iThermochimica",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getInputVariableNames",
+      "sourceArrayIndex": 25
+    },
+    {
+      "@id": "sciantix-variable:input_setting:ithermochimicaouternode",
+      "@type": "prov:Entity",
+      "identifier": "iThermochimicaOuterNode",
+      "title": "iThermochimicaOuterNode",
+      "description": "SCIANTIX input setting 'iThermochimicaOuterNode', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "input_setting",
+      "name": "iThermochimicaOuterNode",
+      "label": "iThermochimicaOuterNode",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getInputVariableNames",
+      "sourceArrayIndex": 26
+    },
+    {
+      "@id": "sciantix-variable:input_setting:inusoutput",
+      "@type": "prov:Entity",
+      "identifier": "iNUSOutput",
+      "title": "iNUSOutput",
+      "description": "SCIANTIX input setting 'iNUSOutput', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "input_setting",
+      "name": "iNUSOutput",
+      "label": "iNUSOutput",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getInputVariableNames",
+      "sourceArrayIndex": 27
+    },
+    {
+      "@id": "sciantix-variable:input_setting:inusanimation",
+      "@type": "prov:Entity",
+      "identifier": "iNUSAnimation",
+      "title": "iNUSAnimation",
+      "description": "SCIANTIX input setting 'iNUSAnimation', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "input_setting",
+      "name": "iNUSAnimation",
+      "label": "iNUSAnimation",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getInputVariableNames",
+      "sourceArrayIndex": 28
+    },
+    {
+      "@id": "sciantix-variable:input_setting:inonsym",
+      "@type": "prov:Entity",
+      "identifier": "iNonSym",
+      "title": "iNonSym",
+      "description": "SCIANTIX input setting 'iNonSym', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "input_setting",
+      "name": "iNonSym",
+      "label": "iNonSym",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getInputVariableNames",
+      "sourceArrayIndex": 29
+    },
+    {
+      "@id": "sciantix-variable:input_setting:igrainboundaryresolution",
+      "@type": "prov:Entity",
+      "identifier": "iGrainBoundaryResolution",
+      "title": "iGrainBoundaryResolution",
+      "description": "SCIANTIX input setting 'iGrainBoundaryResolution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "input_setting",
+      "name": "iGrainBoundaryResolution",
+      "label": "iGrainBoundaryResolution",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getInputVariableNames",
+      "sourceArrayIndex": 30
+    },
+    {
       "@id": "sciantix-variable:history_variable:time",
       "@type": [
         "ssn:Property",
@@ -651,7 +747,7 @@
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeHistoryVariable",
       "sourceArrayIndex": 5,
-      "outputFlagExpression": "toOutput",
+      "outputFlagExpression": "toOutputStoichiometryDeviation",
       "unitURI": "http://qudt.org/vocab/unit/ATM",
       "sourceArrayReferences": [
         {
@@ -661,6 +757,65 @@
         {
           "sourceArray": "Sciantix_history",
           "sourceArrayIndex": 10
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:history_variable:system-pressure",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "System pressure",
+      "title": "System pressure",
+      "description": "SCIANTIX history variable 'System pressure', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "history_variable",
+      "name": "System pressure",
+      "label": "System pressure",
+      "unit": "Pa",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeHistoryVariable",
+      "sourceArrayIndex": 6,
+      "outputFlagExpression": "toOutputThermochimica",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_history",
+          "sourceArrayIndex": 11
+        },
+        {
+          "sourceArray": "Sciantix_history",
+          "sourceArrayIndex": 12
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:history_variable:o-m-ratio",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "O/M ratio",
+      "title": "O/M ratio",
+      "description": "SCIANTIX history variable 'O/M ratio', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "history_variable",
+      "name": "O/M ratio",
+      "label": "O/M ratio",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeHistoryVariable",
+      "sourceArrayIndex": 7,
+      "outputFlagExpression": "toOutputPrescribedOMRatio",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_history",
+          "sourceArrayIndex": 13
+        },
+        {
+          "sourceArray": "Sciantix_history",
+          "sourceArrayIndex": 14
         }
       ]
     },
@@ -717,9 +872,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 1
         }
-      ],
-      "references": [
-        "model:gas-production"
       ]
     },
     {
@@ -746,9 +898,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 100
         }
-      ],
-      "references": [
-        "model:gas-production"
       ]
     },
     {
@@ -775,9 +924,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 2
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -804,9 +950,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 92
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -833,9 +976,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 3
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -862,9 +1002,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 4
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -893,10 +1030,35 @@
         }
       ],
       "references": [
-        "model:gas-diffusion",
         "model:grain-boundary-micro-cracking",
         "model:grain-boundary-venting",
         "model:intergranular-bubble-behavior"
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:xe-at-grain-boundary-hbs",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Xe at grain boundary HBS",
+      "title": "Xe at grain boundary HBS",
+      "description": "SCIANTIX state variable 'Xe at grain boundary HBS', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Xe at grain boundary HBS",
+      "label": "Xe at grain boundary HBS",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 8,
+      "outputFlagExpression": "toOutputHighBurnupStructure",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 123
+        }
       ]
     },
     {
@@ -915,7 +1077,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 8,
+      "sourceArrayIndex": 9,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -923,10 +1085,32 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 6
         }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:xe-in-hbs-pores",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
       ],
-      "references": [
-        "model:gas-diffusion",
-        "model:intergranular-bubble-behavior"
+      "identifier": "Xe in HBS pores",
+      "title": "Xe in HBS pores",
+      "description": "SCIANTIX state variable 'Xe in HBS pores', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Xe in HBS pores",
+      "label": "Xe in HBS pores",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 10,
+      "outputFlagExpression": "toOutputHighBurnupStructure",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 83
+        }
       ]
     },
     {
@@ -945,7 +1129,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 9,
+      "sourceArrayIndex": 11,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3"
     },
@@ -965,7 +1149,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 10,
+      "sourceArrayIndex": 12,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -973,9 +1157,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 7
         }
-      ],
-      "references": [
-        "model:gas-production"
       ]
     },
     {
@@ -994,7 +1175,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 11,
+      "sourceArrayIndex": 13,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1002,9 +1183,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 8
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1023,7 +1201,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 12,
+      "sourceArrayIndex": 14,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1031,9 +1209,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 9
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1052,7 +1227,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 13,
+      "sourceArrayIndex": 15,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1060,9 +1235,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 10
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1081,7 +1253,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 14,
+      "sourceArrayIndex": 16,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1091,7 +1263,6 @@
         }
       ],
       "references": [
-        "model:gas-diffusion",
         "model:grain-boundary-micro-cracking",
         "model:grain-boundary-venting",
         "model:intergranular-bubble-behavior"
@@ -1113,7 +1284,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 15,
+      "sourceArrayIndex": 17,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1121,10 +1292,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 12
         }
-      ],
-      "references": [
-        "model:gas-diffusion",
-        "model:intergranular-bubble-behavior"
       ]
     },
     {
@@ -1143,7 +1310,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 16,
+      "sourceArrayIndex": 18,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3"
     },
@@ -1163,12 +1330,9 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 17,
+      "sourceArrayIndex": 19,
       "outputFlagExpression": "1",
-      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
-      "references": [
-        "model:intergranular-bubble-behavior"
-      ]
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS"
     },
     {
       "@id": "sciantix-variable:state_variable:he-produced",
@@ -1186,7 +1350,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 18,
+      "sourceArrayIndex": 20,
       "outputFlagExpression": "toOutputHelium",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1194,9 +1358,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 13
         }
-      ],
-      "references": [
-        "model:gas-production"
       ]
     },
     {
@@ -1215,7 +1376,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 19,
+      "sourceArrayIndex": 21,
       "outputFlagExpression": "toOutputHelium",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1223,9 +1384,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 14
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1244,7 +1402,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 20,
+      "sourceArrayIndex": 22,
       "outputFlagExpression": "toOutputHelium",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1252,9 +1410,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 15
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1273,7 +1428,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 21,
+      "sourceArrayIndex": 23,
       "outputFlagExpression": "toOutputHelium",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1281,9 +1436,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 16
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1302,21 +1454,16 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 22,
+      "sourceArrayIndex": 24,
       "outputFlagExpression": "toOutputHelium",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 17
-        },
-        {
-          "sourceArray": "Sciantix_variables",
-          "sourceArrayIndex": 71
         }
       ],
       "references": [
-        "model:gas-diffusion",
         "model:grain-boundary-micro-cracking",
         "model:grain-boundary-venting",
         "model:intergranular-bubble-behavior"
@@ -1338,7 +1485,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 23,
+      "sourceArrayIndex": 25,
       "outputFlagExpression": "toOutputHelium",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1346,10 +1493,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 18
         }
-      ],
-      "references": [
-        "model:gas-diffusion",
-        "model:intergranular-bubble-behavior"
       ]
     },
     {
@@ -1368,7 +1511,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 24,
+      "sourceArrayIndex": 26,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3"
     },
@@ -1388,12 +1531,9 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 25,
+      "sourceArrayIndex": 27,
       "outputFlagExpression": "toOutputHelium",
-      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
-      "references": [
-        "model:intergranular-bubble-behavior"
-      ]
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS"
     },
     {
       "@id": "sciantix-variable:state_variable:he-release-rate",
@@ -1411,12 +1551,9 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 26,
+      "sourceArrayIndex": 28,
       "outputFlagExpression": "toOutputHelium",
-      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3PerSec",
-      "references": [
-        "model:intergranular-bubble-behavior"
-      ]
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3PerSec"
     },
     {
       "@id": "sciantix-variable:state_variable:xe133-produced",
@@ -1434,7 +1571,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 27,
+      "sourceArrayIndex": 29,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1442,9 +1579,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 48
         }
-      ],
-      "references": [
-        "model:gas-production"
       ]
     },
     {
@@ -1463,7 +1597,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 28,
+      "sourceArrayIndex": 30,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1471,9 +1605,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 49
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1492,7 +1623,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 29,
+      "sourceArrayIndex": 31,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1500,9 +1631,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 50
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1521,7 +1649,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 30,
+      "sourceArrayIndex": 32,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1529,9 +1657,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 51
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1550,7 +1675,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 31,
+      "sourceArrayIndex": 33,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1576,7 +1701,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 32,
+      "sourceArrayIndex": 34,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1586,7 +1711,6 @@
         }
       ],
       "references": [
-        "model:gas-diffusion",
         "model:grain-boundary-micro-cracking",
         "model:grain-boundary-venting",
         "model:intergranular-bubble-behavior"
@@ -1608,7 +1732,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 33,
+      "sourceArrayIndex": 35,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1616,10 +1740,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 54
         }
-      ],
-      "references": [
-        "model:gas-diffusion",
-        "model:intergranular-bubble-behavior"
       ]
     },
     {
@@ -1638,12 +1758,9 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 34,
+      "sourceArrayIndex": 36,
       "outputFlagExpression": "toOutputRadioactiveFG",
-      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
-      "references": [
-        "model:intergranular-bubble-behavior"
-      ]
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS"
     },
     {
       "@id": "sciantix-variable:state_variable:kr85m-produced",
@@ -1661,7 +1778,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 35,
+      "sourceArrayIndex": 37,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1669,9 +1786,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 57
         }
-      ],
-      "references": [
-        "model:gas-production"
       ]
     },
     {
@@ -1690,7 +1804,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 36,
+      "sourceArrayIndex": 38,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1698,9 +1812,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 58
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1719,7 +1830,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 37,
+      "sourceArrayIndex": 39,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1727,9 +1838,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 59
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1748,7 +1856,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 38,
+      "sourceArrayIndex": 40,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1756,9 +1864,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 60
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -1777,7 +1882,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 39,
+      "sourceArrayIndex": 41,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1803,7 +1908,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 40,
+      "sourceArrayIndex": 42,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1813,7 +1918,6 @@
         }
       ],
       "references": [
-        "model:gas-diffusion",
         "model:grain-boundary-micro-cracking",
         "model:grain-boundary-venting",
         "model:intergranular-bubble-behavior"
@@ -1835,7 +1939,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 41,
+      "sourceArrayIndex": 43,
       "outputFlagExpression": "toOutputRadioactiveFG",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -1843,10 +1947,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 63
         }
-      ],
-      "references": [
-        "model:gas-diffusion",
-        "model:intergranular-bubble-behavior"
       ]
     },
     {
@@ -1865,11 +1965,735 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 42,
+      "sourceArrayIndex": 44,
       "outputFlagExpression": "toOutputRadioactiveFG",
-      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS"
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-produced",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs produced",
+      "title": "Cs produced",
+      "description": "SCIANTIX state variable 'Cs produced', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs produced",
+      "label": "Cs produced",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 45,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 101
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-in-grain",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs in grain",
+      "title": "Cs in grain",
+      "description": "SCIANTIX state variable 'Cs in grain', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs in grain",
+      "label": "Cs in grain",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 46,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 102
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-in-intragranular-solution",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs in intragranular solution",
+      "title": "Cs in intragranular solution",
+      "description": "SCIANTIX state variable 'Cs in intragranular solution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs in intragranular solution",
+      "label": "Cs in intragranular solution",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 47,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 103
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-in-intragranular-bubbles",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs in intragranular bubbles",
+      "title": "Cs in intragranular bubbles",
+      "description": "SCIANTIX state variable 'Cs in intragranular bubbles', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs in intragranular bubbles",
+      "label": "Cs in intragranular bubbles",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 48,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 104
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-at-grain-boundary",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs at grain boundary",
+      "title": "Cs at grain boundary",
+      "description": "SCIANTIX state variable 'Cs at grain boundary', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs at grain boundary",
+      "label": "Cs at grain boundary",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 49,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 105
+        }
+      ],
       "references": [
+        "model:grain-boundary-micro-cracking",
+        "model:grain-boundary-venting",
         "model:intergranular-bubble-behavior"
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-released",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs released",
+      "title": "Cs released",
+      "description": "SCIANTIX state variable 'Cs released', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs released",
+      "label": "Cs released",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 50,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 106
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-decayed",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs decayed",
+      "title": "Cs decayed",
+      "description": "SCIANTIX state variable 'Cs decayed', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs decayed",
+      "label": "Cs decayed",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 51,
+      "outputFlagExpression": "0",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3"
+    },
+    {
+      "@id": "sciantix-variable:state_variable:cs-reacted",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Cs reacted",
+      "title": "Cs reacted",
+      "description": "SCIANTIX state variable 'Cs reacted', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Cs reacted",
+      "label": "Cs reacted",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 52,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 107
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:intragranular-cs-atoms-per-bubble",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Intragranular Cs atoms per bubble",
+      "title": "Intragranular Cs atoms per bubble",
+      "description": "SCIANTIX state variable 'Intragranular Cs atoms per bubble', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Intragranular Cs atoms per bubble",
+      "label": "Intragranular Cs atoms per bubble",
+      "unit": "at/bub",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 53,
+      "outputFlagExpression": "0",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 108
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:intergranular-cs-atoms-per-bubble",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Intergranular Cs atoms per bubble",
+      "title": "Intergranular Cs atoms per bubble",
+      "description": "SCIANTIX state variable 'Intergranular Cs atoms per bubble', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Intergranular Cs atoms per bubble",
+      "label": "Intergranular Cs atoms per bubble",
+      "unit": "at/bub",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 54,
+      "outputFlagExpression": "0",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 109
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:mo-produced",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Mo produced",
+      "title": "Mo produced",
+      "description": "SCIANTIX state variable 'Mo produced', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Mo produced",
+      "label": "Mo produced",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 55,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 130
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:mo-in-solution",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Mo in solution",
+      "title": "Mo in solution",
+      "description": "SCIANTIX state variable 'Mo in solution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Mo in solution",
+      "label": "Mo in solution",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 56,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 131
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:mo-reacted",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Mo reacted",
+      "title": "Mo reacted",
+      "description": "SCIANTIX state variable 'Mo reacted', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Mo reacted",
+      "label": "Mo reacted",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 57,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 132
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ba-produced",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ba produced",
+      "title": "Ba produced",
+      "description": "SCIANTIX state variable 'Ba produced', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ba produced",
+      "label": "Ba produced",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 58,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 133
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ba-in-solution",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ba in solution",
+      "title": "Ba in solution",
+      "description": "SCIANTIX state variable 'Ba in solution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ba in solution",
+      "label": "Ba in solution",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 59,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 134
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ba-reacted",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ba reacted",
+      "title": "Ba reacted",
+      "description": "SCIANTIX state variable 'Ba reacted', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ba reacted",
+      "label": "Ba reacted",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 60,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 135
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:tc-produced",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Tc produced",
+      "title": "Tc produced",
+      "description": "SCIANTIX state variable 'Tc produced', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Tc produced",
+      "label": "Tc produced",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 61,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 136
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:tc-in-solution",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Tc in solution",
+      "title": "Tc in solution",
+      "description": "SCIANTIX state variable 'Tc in solution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Tc in solution",
+      "label": "Tc in solution",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 62,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 137
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:tc-reacted",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Tc reacted",
+      "title": "Tc reacted",
+      "description": "SCIANTIX state variable 'Tc reacted', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Tc reacted",
+      "label": "Tc reacted",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 63,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 138
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ru-produced",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ru produced",
+      "title": "Ru produced",
+      "description": "SCIANTIX state variable 'Ru produced', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ru produced",
+      "label": "Ru produced",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 64,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 139
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ru-in-solution",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ru in solution",
+      "title": "Ru in solution",
+      "description": "SCIANTIX state variable 'Ru in solution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ru in solution",
+      "label": "Ru in solution",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 65,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 140
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ru-reacted",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ru reacted",
+      "title": "Ru reacted",
+      "description": "SCIANTIX state variable 'Ru reacted', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ru reacted",
+      "label": "Ru reacted",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 66,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 141
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:rh-produced",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Rh produced",
+      "title": "Rh produced",
+      "description": "SCIANTIX state variable 'Rh produced', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Rh produced",
+      "label": "Rh produced",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 67,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 142
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:rh-in-solution",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Rh in solution",
+      "title": "Rh in solution",
+      "description": "SCIANTIX state variable 'Rh in solution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Rh in solution",
+      "label": "Rh in solution",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 68,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 143
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:rh-reacted",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Rh reacted",
+      "title": "Rh reacted",
+      "description": "SCIANTIX state variable 'Rh reacted', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Rh reacted",
+      "label": "Rh reacted",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 69,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 144
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pd-produced",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pd produced",
+      "title": "Pd produced",
+      "description": "SCIANTIX state variable 'Pd produced', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pd produced",
+      "label": "Pd produced",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 70,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 145
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pd-in-solution",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pd in solution",
+      "title": "Pd in solution",
+      "description": "SCIANTIX state variable 'Pd in solution', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pd in solution",
+      "label": "Pd in solution",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 71,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 146
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pd-reacted",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pd reacted",
+      "title": "Pd reacted",
+      "description": "SCIANTIX state variable 'Pd reacted', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pd reacted",
+      "label": "Pd reacted",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 72,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 147
+        }
       ]
     },
     {
@@ -1888,7 +2712,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 43,
+      "sourceArrayIndex": 73,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#BubblePerM3",
       "sourceArrayReferences": [
@@ -1917,7 +2741,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 44,
+      "sourceArrayIndex": 74,
       "outputFlagExpression": "1",
       "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
@@ -1946,7 +2770,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 45,
+      "sourceArrayIndex": 75,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/M3",
       "references": [
@@ -1969,7 +2793,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 46,
+      "sourceArrayIndex": 76,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -1995,7 +2819,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 47,
+      "sourceArrayIndex": 77,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -2021,7 +2845,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 48,
+      "sourceArrayIndex": 78,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -2047,7 +2871,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 49,
+      "sourceArrayIndex": 79,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -2084,7 +2908,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 50,
+      "sourceArrayIndex": 80,
       "outputFlagExpression": "1",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2113,7 +2937,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 51,
+      "sourceArrayIndex": 81,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2121,9 +2945,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 68
         }
-      ],
-      "references": [
-        "model:gas-diffusion"
       ]
     },
     {
@@ -2142,7 +2963,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 52,
+      "sourceArrayIndex": 82,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "https://w3id.org/nm-kos/unit#BubblePerM2",
       "sourceArrayReferences": [
@@ -2172,7 +2993,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 53,
+      "sourceArrayIndex": 83,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -2198,7 +3019,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 54,
+      "sourceArrayIndex": 84,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -2224,7 +3045,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 55,
+      "sourceArrayIndex": 85,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -2250,7 +3071,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 56,
+      "sourceArrayIndex": 86,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerBubble",
       "sourceArrayReferences": [
@@ -2280,7 +3101,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 57,
+      "sourceArrayIndex": 87,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "https://w3id.org/nm-kos/unit#VacancyPerBubble",
       "sourceArrayReferences": [
@@ -2310,7 +3131,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 58,
+      "sourceArrayIndex": 88,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/MegaPA",
       "references": [
@@ -2333,7 +3154,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 59,
+      "sourceArrayIndex": 89,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
@@ -2353,7 +3174,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 60,
+      "sourceArrayIndex": 90,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
@@ -2383,7 +3204,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 61,
+      "sourceArrayIndex": 91,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "http://qudt.org/vocab/unit/M2",
       "sourceArrayReferences": [
@@ -2413,7 +3234,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 62,
+      "sourceArrayIndex": 92,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "http://qudt.org/vocab/unit/M3",
       "sourceArrayReferences": [
@@ -2443,7 +3264,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 63,
+      "sourceArrayIndex": 93,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2473,7 +3294,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 64,
+      "sourceArrayIndex": 94,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2502,7 +3323,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 65,
+      "sourceArrayIndex": 95,
       "outputFlagExpression": "toOutputGrainBoundary",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2510,9 +3331,6 @@
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 36
         }
-      ],
-      "references": [
-        "model:intergranular-bubble-behavior"
       ]
     },
     {
@@ -2531,7 +3349,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 66,
+      "sourceArrayIndex": 96,
       "outputFlagExpression": "toOutputCracking",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2560,7 +3378,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 67,
+      "sourceArrayIndex": 97,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#MWdPerKgUO2",
       "sourceArrayReferences": [
@@ -2586,8 +3404,8 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 68,
-      "outputFlagExpression": "toOutputHighBurnupStructure || toOutputChromiumContent",
+      "sourceArrayIndex": 98,
+      "outputFlagExpression": "toOutputHighBurnupStructure || toOutputChromiumContent || toOutputThermochimica",
       "unitURI": "http://qudt.org/vocab/unit/PERCENT",
       "sourceArrayReferences": [
         {
@@ -2612,7 +3430,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 69,
+      "sourceArrayIndex": 99,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "https://w3id.org/nm-kos/unit#MWdPerKgUO2",
       "sourceArrayReferences": [
@@ -2638,7 +3456,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 70,
+      "sourceArrayIndex": 100,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/HR",
       "sourceArrayReferences": [
@@ -2664,8 +3482,8 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 71,
-      "outputFlagExpression": "0",
+      "sourceArrayIndex": 101,
+      "outputFlagExpression": "toOutputThermochimica",
       "unitURI": "http://qudt.org/vocab/unit/KiloGM-PER-M3",
       "sourceArrayReferences": [
         {
@@ -2690,7 +3508,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 72,
+      "sourceArrayIndex": 102,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -2732,7 +3550,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 73,
+      "sourceArrayIndex": 103,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -2758,7 +3576,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 74,
+      "sourceArrayIndex": 104,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -2784,7 +3602,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 75,
+      "sourceArrayIndex": 105,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -2810,7 +3628,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 76,
+      "sourceArrayIndex": 106,
       "outputFlagExpression": "0",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -2836,13 +3654,210 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 77,
+      "sourceArrayIndex": 107,
       "outputFlagExpression": "1",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 45
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pu",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pu",
+      "title": "Pu",
+      "description": "SCIANTIX state variable 'Pu', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pu",
+      "label": "Pu",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 108,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 171
+        },
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 172
+        },
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 173
+        },
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 174
+        },
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 175
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pu238",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pu238",
+      "title": "Pu238",
+      "description": "SCIANTIX state variable 'Pu238', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pu238",
+      "label": "Pu238",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 109,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 171
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pu239",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pu239",
+      "title": "Pu239",
+      "description": "SCIANTIX state variable 'Pu239', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pu239",
+      "label": "Pu239",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 110,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 172
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pu240",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pu240",
+      "title": "Pu240",
+      "description": "SCIANTIX state variable 'Pu240', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pu240",
+      "label": "Pu240",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 111,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 173
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pu241",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pu241",
+      "title": "Pu241",
+      "description": "SCIANTIX state variable 'Pu241', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pu241",
+      "label": "Pu241",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 112,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 174
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pu242",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pu242",
+      "title": "Pu242",
+      "description": "SCIANTIX state variable 'Pu242', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pu242",
+      "label": "Pu242",
+      "unit": "at/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 113,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 175
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:q",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "q",
+      "title": "q",
+      "description": "SCIANTIX state variable 'q', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "q",
+      "label": "q",
+      "unit": "-",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 114,
+      "outputFlagExpression": "toOutputMOX",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 177
         }
       ]
     },
@@ -2862,7 +3877,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 78,
+      "sourceArrayIndex": 115,
       "outputFlagExpression": "toOutputVenting",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2891,7 +3906,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 79,
+      "sourceArrayIndex": 116,
       "outputFlagExpression": "toOutputVenting",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2920,7 +3935,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 80,
+      "sourceArrayIndex": 117,
       "outputFlagExpression": "toOutputVenting",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2949,7 +3964,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 81,
+      "sourceArrayIndex": 118,
       "outputFlagExpression": "toOutputVenting",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -2978,7 +3993,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 82,
+      "sourceArrayIndex": 119,
       "outputFlagExpression": "toOutputVenting",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -3007,7 +4022,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 83,
+      "sourceArrayIndex": 120,
       "outputFlagExpression": "toOutputVenting",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -3033,7 +4048,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 84,
+      "sourceArrayIndex": 121,
       "outputFlagExpression": "toOutputVenting",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -3062,13 +4077,38 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 85,
+      "sourceArrayIndex": 122,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 55
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:dislocation-density",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Dislocation density",
+      "title": "Dislocation density",
+      "description": "SCIANTIX state variable 'Dislocation density', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Dislocation density",
+      "label": "Dislocation density",
+      "unit": "1/m2",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 123,
+      "outputFlagExpression": "toOutputHighBurnupStructure",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 205
         }
       ]
     },
@@ -3088,7 +4128,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 86,
+      "sourceArrayIndex": 124,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -3117,7 +4157,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 87,
+      "sourceArrayIndex": 125,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
       "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
@@ -3137,7 +4177,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 88,
+      "sourceArrayIndex": 126,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -3163,7 +4203,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 89,
+      "sourceArrayIndex": 127,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS"
     },
@@ -3183,8 +4223,8 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 90,
-      "outputFlagExpression": "toOutputStoichiometryDeviation",
+      "sourceArrayIndex": 128,
+      "outputFlagExpression": "toOutputStoichiometryDeviation || toOutputThermochimica",
       "unitURI": "http://qudt.org/vocab/unit/MegaPA",
       "sourceArrayReferences": [
         {
@@ -3192,6 +4232,66 @@
           "sourceArrayIndex": 67
         }
       ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:fuel-oxygen-partial-pressure-blackburn",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Fuel oxygen partial pressure - Blackburn",
+      "title": "Fuel oxygen partial pressure - Blackburn",
+      "description": "SCIANTIX state variable 'Fuel oxygen partial pressure - Blackburn', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Fuel oxygen partial pressure - Blackburn",
+      "label": "Fuel oxygen partial pressure - Blackburn",
+      "unit": "MPa",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 129,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA"
+    },
+    {
+      "@id": "sciantix-variable:state_variable:fuel-oxygen-partial-pressure-kato",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Fuel oxygen partial pressure - Kato",
+      "title": "Fuel oxygen partial pressure - Kato",
+      "description": "SCIANTIX state variable 'Fuel oxygen partial pressure - Kato', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Fuel oxygen partial pressure - Kato",
+      "label": "Fuel oxygen partial pressure - Kato",
+      "unit": "MPa",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 130,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA"
+    },
+    {
+      "@id": "sciantix-variable:state_variable:fuel-oxygen-partial-pressure-calphad",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Fuel oxygen partial pressure - CALPHAD",
+      "title": "Fuel oxygen partial pressure - CALPHAD",
+      "description": "SCIANTIX state variable 'Fuel oxygen partial pressure - CALPHAD', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Fuel oxygen partial pressure - CALPHAD",
+      "label": "Fuel oxygen partial pressure - CALPHAD",
+      "unit": "MPa",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 131,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
     {
       "@id": "sciantix-variable:state_variable:fuel-oxygen-potential",
@@ -3209,8 +4309,74 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 91,
+      "sourceArrayIndex": 132,
       "outputFlagExpression": "toOutputStoichiometryDeviation",
+      "unitURI": "http://qudt.org/vocab/unit/KiloJ-PER-MOL",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 164
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:fuel-oxygen-potential-blackburn",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Fuel oxygen potential - Blackburn",
+      "title": "Fuel oxygen potential - Blackburn",
+      "description": "SCIANTIX state variable 'Fuel oxygen potential - Blackburn', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Fuel oxygen potential - Blackburn",
+      "label": "Fuel oxygen potential - Blackburn",
+      "unit": "KJ/mol",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 133,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/KiloJ-PER-MOL"
+    },
+    {
+      "@id": "sciantix-variable:state_variable:fuel-oxygen-potential-kato",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Fuel oxygen potential - Kato",
+      "title": "Fuel oxygen potential - Kato",
+      "description": "SCIANTIX state variable 'Fuel oxygen potential - Kato', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Fuel oxygen potential - Kato",
+      "label": "Fuel oxygen potential - Kato",
+      "unit": "KJ/mol",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 134,
+      "outputFlagExpression": "toOutputMOX",
+      "unitURI": "http://qudt.org/vocab/unit/KiloJ-PER-MOL"
+    },
+    {
+      "@id": "sciantix-variable:state_variable:fuel-oxygen-potential-calphad",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Fuel oxygen potential - CALPHAD",
+      "title": "Fuel oxygen potential - CALPHAD",
+      "description": "SCIANTIX state variable 'Fuel oxygen potential - CALPHAD', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Fuel oxygen potential - CALPHAD",
+      "label": "Fuel oxygen potential - CALPHAD",
+      "unit": "KJ/mol",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 135,
+      "outputFlagExpression": "toOutputThermochimica",
       "unitURI": "http://qudt.org/vocab/unit/KiloJ-PER-MOL"
     },
     {
@@ -3229,7 +4395,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 92,
+      "sourceArrayIndex": 136,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/MegaW-PER-KiloGM"
     },
@@ -3249,7 +4415,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 93,
+      "sourceArrayIndex": 137,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "sourceArrayReferences": [
@@ -3275,7 +4441,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 94,
+      "sourceArrayIndex": 138,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "https://w3id.org/nm-kos/unit#PorePerM3",
       "sourceArrayReferences": [
@@ -3301,7 +4467,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 95,
+      "sourceArrayIndex": 139,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "http://qudt.org/vocab/unit/M3",
       "sourceArrayReferences": [
@@ -3327,39 +4493,13 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 96,
+      "sourceArrayIndex": 140,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 82
-        }
-      ]
-    },
-    {
-      "@id": "sciantix-variable:state_variable:xe-in-hbs-pores",
-      "@type": [
-        "ssn:Property",
-        "prov:Entity"
-      ],
-      "identifier": "Xe in HBS pores",
-      "title": "Xe in HBS pores",
-      "description": "SCIANTIX state variable 'Xe in HBS pores', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
-      "category": "state_variable",
-      "name": "Xe in HBS pores",
-      "label": "Xe in HBS pores",
-      "unit": "at/m3",
-      "source": "src/operations/SetVariablesFunctions.C",
-      "sourceFile": "src/operations/SetVariablesFunctions.C",
-      "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 97,
-      "outputFlagExpression": "toOutputHighBurnupStructure",
-      "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
-      "sourceArrayReferences": [
-        {
-          "sourceArray": "Sciantix_variables",
-          "sourceArrayIndex": 83
         }
       ]
     },
@@ -3379,7 +4519,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 98,
+      "sourceArrayIndex": 141,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "https://w3id.org/nm-kos/unit#Atom2PerM3",
       "sourceArrayReferences": [
@@ -3405,7 +4545,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 99,
+      "sourceArrayIndex": 142,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerPore",
       "sourceArrayReferences": [
@@ -3431,13 +4571,116 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 100,
+      "sourceArrayIndex": 143,
       "outputFlagExpression": "toOutputHighBurnupStructure",
       "unitURI": "https://w3id.org/nm-kos/unit#Atom2PerPore",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 88
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:vacancies-per-hbs-pore",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Vacancies per HBS pore",
+      "title": "Vacancies per HBS pore",
+      "description": "SCIANTIX state variable 'Vacancies per HBS pore', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Vacancies per HBS pore",
+      "label": "Vacancies per HBS pore",
+      "unit": "vac/pore",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 144,
+      "outputFlagExpression": "toOutputHighBurnupStructure",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 204
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:trapping-rate-hbs",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "trapping rate hbs",
+      "title": "trapping rate hbs",
+      "description": "SCIANTIX state variable 'trapping rate hbs', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "trapping rate hbs",
+      "label": "trapping rate hbs",
+      "unit": "1/s",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 145,
+      "outputFlagExpression": "toOutputHighBurnupStructure",
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 120
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:nucleation-rate-hbs",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "nucleation rate hbs",
+      "title": "nucleation rate hbs",
+      "description": "SCIANTIX state variable 'nucleation rate hbs', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "nucleation rate hbs",
+      "label": "nucleation rate hbs",
+      "unit": "1/s",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 146,
+      "outputFlagExpression": "toOutputHighBurnupStructure",
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 121
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:re-solution-rate-hbs",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "re-solution rate hbs",
+      "title": "re-solution rate hbs",
+      "description": "SCIANTIX state variable 're-solution rate hbs', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "re-solution rate hbs",
+      "label": "re-solution rate hbs",
+      "unit": "1/s",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 147,
+      "outputFlagExpression": "toOutputHighBurnupStructure",
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 122
         }
       ]
     },
@@ -3457,7 +4700,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 101,
+      "sourceArrayIndex": 148,
       "outputFlagExpression": "toOutputChromiumContent",
       "unitURI": "http://qudt.org/vocab/unit/MicroGM-PER-GM",
       "sourceArrayReferences": [
@@ -3483,7 +4726,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 102,
+      "sourceArrayIndex": 149,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/M",
       "sourceArrayReferences": [
@@ -3509,7 +4752,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 103,
+      "sourceArrayIndex": 150,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/KiloGM-PER-M3",
       "sourceArrayReferences": [
@@ -3535,7 +4778,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 104,
+      "sourceArrayIndex": 151,
       "outputFlagExpression": "toOutputChromiumContent",
       "unitURI": "https://w3id.org/nm-kos/unit#WeightPercentPerUO2",
       "sourceArrayReferences": [
@@ -3561,7 +4804,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 105,
+      "sourceArrayIndex": 152,
       "outputFlagExpression": "toOutputChromiumContent",
       "unitURI": "https://w3id.org/nm-kos/unit#WeightPercentPerUO2",
       "sourceArrayReferences": [
@@ -3587,7 +4830,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 106,
+      "sourceArrayIndex": 153,
       "outputFlagExpression": "toOutputChromiumContent",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -3613,7 +4856,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 107,
+      "sourceArrayIndex": 154,
       "outputFlagExpression": "toOutputChromiumContent",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -3639,7 +4882,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 108,
+      "sourceArrayIndex": 155,
       "outputFlagExpression": "toOutputChromiumContent",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -3665,7 +4908,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 109,
+      "sourceArrayIndex": 156,
       "outputFlagExpression": "toOutputChromiumContent",
       "unitURI": "https://w3id.org/nm-kos/unit#AtomPerM3",
       "sourceArrayReferences": [
@@ -3691,13 +4934,633 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "initializeSciantixVariable",
-      "sourceArrayIndex": 110,
+      "sourceArrayIndex": 157,
       "outputFlagExpression": "0",
       "unitURI": "http://qudt.org/vocab/unit/M2-PER-SEC",
       "sourceArrayReferences": [
         {
           "sourceArray": "Sciantix_variables",
           "sourceArrayIndex": 160
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:u-content",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "U content",
+      "title": "U content",
+      "description": "SCIANTIX state variable 'U content', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "U content",
+      "label": "U content",
+      "unit": "mol/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 158,
+      "outputFlagExpression": "toOutputThermochimica",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 161
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:o-content",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "O content",
+      "title": "O content",
+      "description": "SCIANTIX state variable 'O content', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "O content",
+      "label": "O content",
+      "unit": "mol/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 159,
+      "outputFlagExpression": "toOutputThermochimica",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 162
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:o-available-content",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "O available content",
+      "title": "O available content",
+      "description": "SCIANTIX state variable 'O available content', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "O available content",
+      "label": "O available content",
+      "unit": "mol/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 160,
+      "outputFlagExpression": "toOutputThermochimica",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 166
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:pu-content",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Pu content",
+      "title": "Pu content",
+      "description": "SCIANTIX state variable 'Pu content', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Pu content",
+      "label": "Pu content",
+      "unit": "mol/m3",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 161,
+      "outputFlagExpression": "toOutputThermochimica && toOutputMOX",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 163
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:mo-ru-in-hcp-a3",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Mo/Ru in HCP_A3",
+      "title": "Mo/Ru in HCP_A3",
+      "description": "SCIANTIX state variable 'Mo/Ru in HCP_A3', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Mo/Ru in HCP_A3",
+      "label": "Mo/Ru in HCP_A3",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 162,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 180
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:mo-in-oxide-fraction",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Mo in oxide fraction",
+      "title": "Mo in oxide fraction",
+      "description": "SCIANTIX state variable 'Mo in oxide fraction', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Mo in oxide fraction",
+      "label": "Mo in oxide fraction",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 163,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 181
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:mo-oxide-valence",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Mo oxide valence",
+      "title": "Mo oxide valence",
+      "description": "SCIANTIX state variable 'Mo oxide valence', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Mo oxide valence",
+      "label": "Mo oxide valence",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 164,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 182
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ba-mo-in-oxide-compounds",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ba/Mo in oxide compounds",
+      "title": "Ba/Mo in oxide compounds",
+      "description": "SCIANTIX state variable 'Ba/Mo in oxide compounds', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ba/Mo in oxide compounds",
+      "label": "Ba/Mo in oxide compounds",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 165,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 183
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ba-in-oxide-fraction",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ba in oxide fraction",
+      "title": "Ba in oxide fraction",
+      "description": "SCIANTIX state variable 'Ba in oxide fraction', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ba in oxide fraction",
+      "label": "Ba in oxide fraction",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 166,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 184
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:ba-oxide-valence",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Ba oxide valence",
+      "title": "Ba oxide valence",
+      "description": "SCIANTIX state variable 'Ba oxide valence', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Ba oxide valence",
+      "label": "Ba oxide valence",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 167,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 185
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-cs2moo4",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (Cs2MoO4)",
+      "title": "JOG (Cs2MoO4)",
+      "description": "SCIANTIX state variable 'JOG (Cs2MoO4)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (Cs2MoO4)",
+      "label": "JOG (Cs2MoO4)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 168,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 190
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-bamoo4",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (BaMoO4)",
+      "title": "JOG (BaMoO4)",
+      "description": "SCIANTIX state variable 'JOG (BaMoO4)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (BaMoO4)",
+      "label": "JOG (BaMoO4)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 169,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 191
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-liquid-oxide",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (liquid oxide)",
+      "title": "JOG (liquid oxide)",
+      "description": "SCIANTIX state variable 'JOG (liquid oxide)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (liquid oxide)",
+      "label": "JOG (liquid oxide)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 170,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 192
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-perovskite",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (Perovskite)",
+      "title": "JOG (Perovskite)",
+      "description": "SCIANTIX state variable 'JOG (Perovskite)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (Perovskite)",
+      "label": "JOG (Perovskite)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 171,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 193
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-ba3moo6",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (Ba3MoO6)",
+      "title": "JOG (Ba3MoO6)",
+      "description": "SCIANTIX state variable 'JOG (Ba3MoO6)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (Ba3MoO6)",
+      "label": "JOG (Ba3MoO6)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 172,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 194
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-bao",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (BaO)",
+      "title": "JOG (BaO)",
+      "description": "SCIANTIX state variable 'JOG (BaO)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (BaO)",
+      "label": "JOG (BaO)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 173,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 195
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-other-phases",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (other phases)",
+      "title": "JOG (other phases)",
+      "description": "SCIANTIX state variable 'JOG (other phases)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (other phases)",
+      "label": "JOG (other phases)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 174,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 196
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-hcp",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (HCP)",
+      "title": "JOG (HCP)",
+      "description": "SCIANTIX state variable 'JOG (HCP)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (HCP)",
+      "label": "JOG (HCP)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 175,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 197
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-mopd2",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (MoPd2)",
+      "title": "JOG (MoPd2)",
+      "description": "SCIANTIX state variable 'JOG (MoPd2)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (MoPd2)",
+      "label": "JOG (MoPd2)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 176,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 198
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-fcc",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (FCC)",
+      "title": "JOG (FCC)",
+      "description": "SCIANTIX state variable 'JOG (FCC)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (FCC)",
+      "label": "JOG (FCC)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 177,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 199
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-liquid-metallic",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (liquid metallic)",
+      "title": "JOG (liquid metallic)",
+      "description": "SCIANTIX state variable 'JOG (liquid metallic)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (liquid metallic)",
+      "label": "JOG (liquid metallic)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 178,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 200
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-moo2",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (MoO2)",
+      "title": "JOG (MoO2)",
+      "description": "SCIANTIX state variable 'JOG (MoO2)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (MoO2)",
+      "label": "JOG (MoO2)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 179,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 201
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:jog-sigma",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "JOG (Sigma)",
+      "title": "JOG (Sigma)",
+      "description": "SCIANTIX state variable 'JOG (Sigma)', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "JOG (Sigma)",
+      "label": "JOG (Sigma)",
+      "unit": "/",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 180,
+      "outputFlagExpression": "toOutputThermochimica",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 202
+        }
+      ]
+    },
+    {
+      "@id": "sciantix-variable:state_variable:surface-tension",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Surface tension",
+      "title": "Surface tension",
+      "description": "SCIANTIX state variable 'Surface tension', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "state_variable",
+      "name": "Surface tension",
+      "label": "Surface tension",
+      "unit": "N/m",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "initializeSciantixVariable",
+      "sourceArrayIndex": 181,
+      "outputFlagExpression": "0",
+      "unitURI": "http://qudt.org/vocab/unit/N-PER-M",
+      "sourceArrayReferences": [
+        {
+          "sourceArray": "Sciantix_variables",
+          "sourceArrayIndex": 203
         }
       ]
     },
@@ -3766,22 +5629,6 @@
       "sourceArrayIndex": 3
     },
     {
-      "@id": "sciantix-variable:scaling_factor:diffusivity2",
-      "@type": "prov:Entity",
-      "identifier": "Diffusivity2",
-      "title": "Diffusivity2",
-      "description": "SCIANTIX scaling factor 'Diffusivity2', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
-      "category": "scaling_factor",
-      "name": "Diffusivity2",
-      "label": "Diffusivity2",
-      "unit": "dimensionless",
-      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
-      "source": "src/operations/SetVariablesFunctions.C",
-      "sourceFile": "src/operations/SetVariablesFunctions.C",
-      "sourceFunction": "getScalingFactorsNames",
-      "sourceArrayIndex": 4
-    },
-    {
       "@id": "sciantix-variable:scaling_factor:temperature",
       "@type": "prov:Entity",
       "identifier": "Temperature",
@@ -3795,7 +5642,7 @@
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
-      "sourceArrayIndex": 5
+      "sourceArrayIndex": 4
     },
     {
       "@id": "sciantix-variable:scaling_factor:fission-rate",
@@ -3806,6 +5653,22 @@
       "category": "scaling_factor",
       "name": "Fission rate",
       "label": "Fission rate",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getScalingFactorsNames",
+      "sourceArrayIndex": 5
+    },
+    {
+      "@id": "sciantix-variable:scaling_factor:diffusion-based-release",
+      "@type": "prov:Entity",
+      "identifier": "Diffusion-based release",
+      "title": "Diffusion-based release",
+      "description": "SCIANTIX scaling factor 'Diffusion-based release', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "scaling_factor",
+      "name": "Diffusion-based release",
+      "label": "Diffusion-based release",
       "unit": "dimensionless",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
@@ -3830,20 +5693,84 @@
       "sourceArrayIndex": 7
     },
     {
-      "@id": "sciantix-variable:scaling_factor:dummy",
+      "@id": "sciantix-variable:scaling_factor:grain-boundary-energy",
       "@type": "prov:Entity",
-      "identifier": "Dummy",
-      "title": "Dummy",
-      "description": "SCIANTIX scaling factor 'Dummy', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "identifier": "Grain-boundary energy",
+      "title": "Grain-boundary energy",
+      "description": "SCIANTIX scaling factor 'Grain-boundary energy', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
       "category": "scaling_factor",
-      "name": "Dummy",
-      "label": "Dummy",
+      "name": "Grain-boundary energy",
+      "label": "Grain-boundary energy",
       "unit": "dimensionless",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "source": "src/operations/SetVariablesFunctions.C",
       "sourceFile": "src/operations/SetVariablesFunctions.C",
       "sourceFunction": "getScalingFactorsNames",
       "sourceArrayIndex": 8
+    },
+    {
+      "@id": "sciantix-variable:scaling_factor:fabricated-porosity",
+      "@type": "prov:Entity",
+      "identifier": "Fabricated porosity",
+      "title": "Fabricated porosity",
+      "description": "SCIANTIX scaling factor 'Fabricated porosity', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "scaling_factor",
+      "name": "Fabricated porosity",
+      "label": "Fabricated porosity",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getScalingFactorsNames",
+      "sourceArrayIndex": 9
+    },
+    {
+      "@id": "sciantix-variable:scaling_factor:cs-production",
+      "@type": "prov:Entity",
+      "identifier": "Cs production",
+      "title": "Cs production",
+      "description": "SCIANTIX scaling factor 'Cs production', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "scaling_factor",
+      "name": "Cs production",
+      "label": "Cs production",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getScalingFactorsNames",
+      "sourceArrayIndex": 10
+    },
+    {
+      "@id": "sciantix-variable:scaling_factor:hbs-pore-re-solution-rate",
+      "@type": "prov:Entity",
+      "identifier": "HBS pore re-solution rate",
+      "title": "HBS pore re-solution rate",
+      "description": "SCIANTIX scaling factor 'HBS pore re-solution rate', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "scaling_factor",
+      "name": "HBS pore re-solution rate",
+      "label": "HBS pore re-solution rate",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getScalingFactorsNames",
+      "sourceArrayIndex": 11
+    },
+    {
+      "@id": "sciantix-variable:scaling_factor:hbs-pore-trapping-rate",
+      "@type": "prov:Entity",
+      "identifier": "HBS pore trapping rate",
+      "title": "HBS pore trapping rate",
+      "description": "SCIANTIX scaling factor 'HBS pore trapping rate', generated from the source-code definition in src/operations/SetVariablesFunctions.C.",
+      "category": "scaling_factor",
+      "name": "HBS pore trapping rate",
+      "label": "HBS pore trapping rate",
+      "unit": "dimensionless",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "source": "src/operations/SetVariablesFunctions.C",
+      "sourceFile": "src/operations/SetVariablesFunctions.C",
+      "sourceFunction": "getScalingFactorsNames",
+      "sourceArrayIndex": 12
     },
     {
       "@id": "sciantix-variable:material_property:material-name",
@@ -3888,19 +5815,16 @@
         "prov:Entity"
       ],
       "identifier": "Matrix.matrix_density",
-      "title": "Theoretical density",
+      "title": "matrix density",
       "description": "SCIANTIX matrix property 'matrix_density', generated from the source-code definition in include/classes/Matrix.h.",
       "category": "matrix_property",
       "name": "matrix_density",
-      "label": "Theoretical density",
-      "unit": "kg/m3",
+      "label": "matrix density",
+      "unit": "unspecified",
       "cppType": "double",
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
-      "sourceClass": "Matrix",
-      "unitURI": "http://qudt.org/vocab/unit/KiloGM-PER-M3",
-      "value": 10960.0,
-      "valueSource": "src/operations/SetMatrix.C"
+      "sourceClass": "Matrix"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-lattice-parameter",
@@ -3909,19 +5833,17 @@
         "prov:Entity"
       ],
       "identifier": "Matrix.lattice_parameter",
-      "title": "Lattice parameter",
+      "title": "lattice parameter",
       "description": "SCIANTIX matrix property 'lattice_parameter', generated from the source-code definition in include/classes/Matrix.h.",
       "category": "matrix_property",
       "name": "lattice_parameter",
-      "label": "Lattice parameter",
+      "label": "lattice parameter",
       "unit": "m",
       "cppType": "double",
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "http://qudt.org/vocab/unit/M",
-      "value": 5.47e-10,
-      "valueSource": "src/operations/SetMatrix.C"
+      "unitURI": "http://qudt.org/vocab/unit/M"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-grain-boundary-mobility",
@@ -3990,19 +5912,16 @@
         "prov:Entity"
       ],
       "identifier": "Matrix.surface_tension",
-      "title": "Surface tension",
+      "title": "surface tension",
       "description": "SCIANTIX matrix property 'surface_tension', generated from the source-code definition in include/classes/Matrix.h.",
       "category": "matrix_property",
       "name": "surface_tension",
-      "label": "Surface tension",
-      "unit": "N/m",
+      "label": "surface tension",
+      "unit": "unspecified",
       "cppType": "double",
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
-      "sourceClass": "Matrix",
-      "unitURI": "http://qudt.org/vocab/unit/N-PER-M",
-      "value": 0.7,
-      "valueSource": "src/operations/SetMatrix.C"
+      "sourceClass": "Matrix"
     },
     {
       "@id": "sciantix-variable:matrix_property:matrix-schottky-defect-volume",
@@ -4073,23 +5992,47 @@
         {
           "@type": "schema:PropertyValue",
           "name": "UO2HBS",
-          "value": 0.0
+          "value": 1e-09
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "MOX",
+          "value": 5e-10
         }
       ],
       "valueSource": "src/operations/SetMatrix.C"
     },
     {
-      "@id": "sciantix-variable:matrix_property:matrix-grain-boundary-diffusivity",
+      "@id": "sciantix-variable:matrix_property:matrix-grain-boundary-vacancy-diffusivity",
       "@type": [
         "ssn:Property",
         "prov:Entity"
       ],
-      "identifier": "Matrix.grain_boundary_diffusivity",
-      "title": "grain boundary diffusivity",
-      "description": "SCIANTIX matrix property 'grain_boundary_diffusivity', generated from the source-code definition in include/classes/Matrix.h.",
+      "identifier": "Matrix.grain_boundary_vacancy_diffusivity",
+      "title": "grain boundary vacancy diffusivity",
+      "description": "SCIANTIX matrix property 'grain_boundary_vacancy_diffusivity', generated from the source-code definition in include/classes/Matrix.h.",
       "category": "matrix_property",
-      "name": "grain_boundary_diffusivity",
-      "label": "grain boundary diffusivity",
+      "name": "grain_boundary_vacancy_diffusivity",
+      "label": "grain boundary vacancy diffusivity",
+      "unit": "m2/s",
+      "cppType": "double",
+      "source": "include/classes/Matrix.h",
+      "sourceFile": "include/classes/Matrix.h",
+      "sourceClass": "Matrix",
+      "unitURI": "http://qudt.org/vocab/unit/M2-PER-SEC"
+    },
+    {
+      "@id": "sciantix-variable:matrix_property:matrix-grain-boundary-single-atom-diffusivity",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Matrix.grain_boundary_single_atom_diffusivity",
+      "title": "grain boundary single atom diffusivity",
+      "description": "SCIANTIX matrix property 'grain_boundary_single_atom_diffusivity', generated from the source-code definition in include/classes/Matrix.h.",
+      "category": "matrix_property",
+      "name": "grain_boundary_single_atom_diffusivity",
+      "label": "grain boundary single atom diffusivity",
       "unit": "m2/s",
       "cppType": "double",
       "source": "include/classes/Matrix.h",
@@ -4125,6 +6068,11 @@
           "@type": "schema:PropertyValue",
           "name": "UO2HBS",
           "value": 0.0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "MOX",
+          "value": 0.97
         }
       ],
       "valueSource": "src/operations/SetMatrix.C"
@@ -4141,12 +6089,11 @@
       "category": "matrix_property",
       "name": "lenticular_shape_factor",
       "label": "Lenticular shape factor",
-      "unit": "/",
+      "unit": "function",
       "cppType": "double",
       "source": "include/classes/Matrix.h",
       "sourceFile": "include/classes/Matrix.h",
       "sourceClass": "Matrix",
-      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "value": 0.168610764,
       "valueSource": "src/operations/SetMatrix.C"
     },
@@ -4494,6 +6441,60 @@
       "unitURI": "http://qudt.org/vocab/unit/MegaPA"
     },
     {
+      "@id": "sciantix-variable:matrix_property:matrix-initial-uranium-composition",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Matrix.initial_uranium_composition",
+      "title": "initial uranium composition",
+      "description": "SCIANTIX matrix property 'initial_uranium_composition', generated from the source-code definition in include/classes/Matrix.h.",
+      "category": "matrix_property",
+      "name": "initial_uranium_composition",
+      "label": "initial uranium composition",
+      "unit": "unspecified",
+      "cppType": "std::vector<double>",
+      "source": "include/classes/Matrix.h",
+      "sourceFile": "include/classes/Matrix.h",
+      "sourceClass": "Matrix"
+    },
+    {
+      "@id": "sciantix-variable:matrix_property:matrix-initial-plutonium-composition",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Matrix.initial_plutonium_composition",
+      "title": "initial plutonium composition",
+      "description": "SCIANTIX matrix property 'initial_plutonium_composition', generated from the source-code definition in include/classes/Matrix.h.",
+      "category": "matrix_property",
+      "name": "initial_plutonium_composition",
+      "label": "initial plutonium composition",
+      "unit": "unspecified",
+      "cppType": "std::vector<double>",
+      "source": "include/classes/Matrix.h",
+      "sourceFile": "include/classes/Matrix.h",
+      "sourceClass": "Matrix"
+    },
+    {
+      "@id": "sciantix-variable:matrix_property:matrix-mox-pu-enrichment",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Matrix.mox_pu_enrichment",
+      "title": "mox pu enrichment",
+      "description": "SCIANTIX matrix property 'mox_pu_enrichment', generated from the source-code definition in include/classes/Matrix.h.",
+      "category": "matrix_property",
+      "name": "mox_pu_enrichment",
+      "label": "mox pu enrichment",
+      "unit": "unspecified",
+      "cppType": "double",
+      "source": "include/classes/Matrix.h",
+      "sourceFile": "include/classes/Matrix.h",
+      "sourceClass": "Matrix"
+    },
+    {
       "@id": "sciantix-variable:gas_property:gas-atomic-number",
       "@type": [
         "ssn:Property",
@@ -4501,15 +6502,15 @@
       ],
       "identifier": "Gas.atomic_number",
       "title": "Atomic number",
-      "description": "SCIANTIX gas property 'atomic_number', generated from the source-code definition in include/classes/Gas.h.",
+      "description": "SCIANTIX gas property 'atomic_number', generated from the source-code definition in include/classes/FissionProducts.h.",
       "category": "gas_property",
       "name": "atomic_number",
       "label": "Atomic number",
       "unit": "/",
       "cppType": "int",
-      "source": "include/classes/Gas.h",
-      "sourceFile": "include/classes/Gas.h",
-      "sourceClass": "Gas",
+      "source": "include/classes/FissionProducts.h",
+      "sourceFile": "include/classes/FissionProducts.h",
+      "sourceClass": "FissionProducts",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "value": [
         {
@@ -4528,7 +6529,7 @@
           "value": 2
         }
       ],
-      "valueSource": "src/operations/SetGas.C"
+      "valueSource": "src/operations/SetGasFPs.C"
     },
     {
       "@id": "sciantix-variable:gas_property:gas-mass-number",
@@ -4538,15 +6539,15 @@
       ],
       "identifier": "Gas.mass_number",
       "title": "Mass number",
-      "description": "SCIANTIX gas property 'mass_number', generated from the source-code definition in include/classes/Gas.h.",
+      "description": "SCIANTIX gas property 'mass_number', generated from the source-code definition in include/classes/FissionProducts.h.",
       "category": "gas_property",
       "name": "mass_number",
       "label": "Mass number",
       "unit": "u",
       "cppType": "double",
-      "source": "include/classes/Gas.h",
-      "sourceFile": "include/classes/Gas.h",
-      "sourceClass": "Gas",
+      "source": "include/classes/FissionProducts.h",
+      "sourceFile": "include/classes/FissionProducts.h",
+      "sourceClass": "FissionProducts",
       "unitURI": "http://qudt.org/vocab/unit/AMU",
       "value": [
         {
@@ -4565,7 +6566,7 @@
           "value": 85
         }
       ],
-      "valueSource": "src/operations/SetGas.C"
+      "valueSource": "src/operations/SetGasFPs.C"
     },
     {
       "@id": "sciantix-variable:gas_property:gas-van-der-waals-volume",
@@ -4575,18 +6576,18 @@
       ],
       "identifier": "Gas.van_der_waals_volume",
       "title": "Van der waals volume",
-      "description": "SCIANTIX gas property 'van_der_waals_volume', generated from the source-code definition in include/classes/Gas.h.",
+      "description": "SCIANTIX gas property 'van_der_waals_volume', generated from the source-code definition in include/classes/FissionProducts.h.",
       "category": "gas_property",
       "name": "van_der_waals_volume",
       "label": "Van der waals volume",
       "unit": "m3",
       "cppType": "double",
-      "source": "include/classes/Gas.h",
-      "sourceFile": "include/classes/Gas.h",
-      "sourceClass": "Gas",
+      "source": "include/classes/FissionProducts.h",
+      "sourceFile": "include/classes/FissionProducts.h",
+      "sourceClass": "FissionProducts",
       "unitURI": "http://qudt.org/vocab/unit/M3",
       "value": 8.48e-29,
-      "valueSource": "src/operations/SetGas.C"
+      "valueSource": "src/operations/SetGasFPs.C"
     },
     {
       "@id": "sciantix-variable:gas_property:gas-decay-rate",
@@ -4596,15 +6597,15 @@
       ],
       "identifier": "Gas.decay_rate",
       "title": "Decay rate",
-      "description": "SCIANTIX gas property 'decay_rate', generated from the source-code definition in include/classes/Gas.h.",
+      "description": "SCIANTIX gas property 'decay_rate', generated from the source-code definition in include/classes/FissionProducts.h.",
       "category": "gas_property",
       "name": "decay_rate",
       "label": "Decay rate",
       "unit": "1/s",
       "cppType": "double",
-      "source": "include/classes/Gas.h",
-      "sourceFile": "include/classes/Gas.h",
-      "sourceClass": "Gas",
+      "source": "include/classes/FissionProducts.h",
+      "sourceFile": "include/classes/FissionProducts.h",
+      "sourceClass": "FissionProducts",
       "unitURI": "http://qudt.org/vocab/unit/PER-SEC",
       "value": [
         {
@@ -4633,7 +6634,7 @@
           "value": 0.0
         }
       ],
-      "valueSource": "src/operations/SetGas.C"
+      "valueSource": "src/operations/SetGasFPs.C"
     },
     {
       "@id": "sciantix-variable:gas_property:gas-precursor-factor",
@@ -4643,15 +6644,15 @@
       ],
       "identifier": "Gas.precursor_factor",
       "title": "Precursor factor",
-      "description": "SCIANTIX gas property 'precursor_factor', generated from the source-code definition in include/classes/Gas.h.",
+      "description": "SCIANTIX gas property 'precursor_factor', generated from the source-code definition in include/classes/FissionProducts.h.",
       "category": "gas_property",
       "name": "precursor_factor",
       "label": "Precursor factor",
       "unit": "/",
       "cppType": "double",
-      "source": "include/classes/Gas.h",
-      "sourceFile": "include/classes/Gas.h",
-      "sourceClass": "Gas",
+      "source": "include/classes/FissionProducts.h",
+      "sourceFile": "include/classes/FissionProducts.h",
+      "sourceClass": "FissionProducts",
       "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
       "value": [
         {
@@ -4680,7 +6681,28 @@
           "value": 1.0
         }
       ],
-      "valueSource": "src/operations/SetGas.C"
+      "valueSource": "src/operations/SetGasFPs.C"
+    },
+    {
+      "@id": "sciantix-variable:gas_property:gas-chemically-active",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "Gas.chemically_active",
+      "title": "Chemically active",
+      "description": "SCIANTIX gas property 'chemically_active', generated from the source-code definition in include/classes/FissionProducts.h.",
+      "category": "gas_property",
+      "name": "chemically_active",
+      "label": "Chemically active",
+      "unit": "/",
+      "cppType": "bool",
+      "source": "include/classes/FissionProducts.h",
+      "sourceFile": "include/classes/FissionProducts.h",
+      "sourceClass": "FissionProducts",
+      "unitURI": "http://qudt.org/vocab/unit/UNITLESS",
+      "value": 0.0,
+      "valueSource": "src/operations/SetGasFPs.C"
     },
     {
       "@id": "sciantix-variable:system_property:system-reference",
@@ -4766,6 +6788,61 @@
           "@type": "schema:PropertyValue",
           "name": "Kr85m in UO2",
           "value": 0.013027
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in MOX",
+          "value": 0.234
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr in MOX",
+          "value": 0.017
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He in MOX",
+          "value": 0.008
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133 in MOX",
+          "value": 0.066534
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m in MOX",
+          "value": 0.013027
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Mo in MOX",
+          "value": 0.219
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Ba in MOX",
+          "value": 0.099
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Ru in MOX",
+          "value": 0.198
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Tc in MOX",
+          "value": 0.053
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Pd in MOX",
+          "value": 0.189
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Rh in MOX",
+          "value": 0.059
         }
       ],
       "valueSource": "src/operations/SetSystem.C"
@@ -4818,6 +6895,66 @@
           "@type": "schema:PropertyValue",
           "name": "Kr85m in UO2",
           "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in MOX",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr in MOX",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He in MOX",
+          "value": 4.73e-11
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133 in MOX",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m in MOX",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Cs in MOX",
+          "value": 2.1e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Mo in MOX",
+          "value": 1.5e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Ba in MOX",
+          "value": 2.15e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Ru in MOX",
+          "value": 1.5e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Tc in MOX",
+          "value": 1.5e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Pd in MOX",
+          "value": 1.5e-10
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Rh in MOX",
+          "value": 1.5e-10
         }
       ],
       "valueSource": "src/operations/SetSystem.C"
@@ -4853,6 +6990,25 @@
       "category": "system_property",
       "name": "diffusivity",
       "label": "diffusivity",
+      "unit": "m2/s",
+      "cppType": "double",
+      "source": "include/classes/System.h",
+      "sourceFile": "include/classes/System.h",
+      "sourceClass": "System",
+      "unitURI": "http://qudt.org/vocab/unit/M2-PER-SEC"
+    },
+    {
+      "@id": "sciantix-variable:system_property:system-diffusivity-nus",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "System.diffusivity_NUS",
+      "title": "diffusivity NUS",
+      "description": "SCIANTIX system property 'diffusivity_NUS', generated from the source-code definition in include/classes/System.h.",
+      "category": "system_property",
+      "name": "diffusivity_NUS",
+      "label": "diffusivity NUS",
       "unit": "m2/s",
       "cppType": "double",
       "source": "include/classes/System.h",
@@ -4919,6 +7075,25 @@
       "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
     },
     {
+      "@id": "sciantix-variable:system_property:system-resolution-rate-nus",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "System.resolution_rate_NUS",
+      "title": "resolution rate NUS",
+      "description": "SCIANTIX system property 'resolution_rate_NUS', generated from the source-code definition in include/classes/System.h.",
+      "category": "system_property",
+      "name": "resolution_rate_NUS",
+      "label": "resolution rate NUS",
+      "unit": "1/s",
+      "cppType": "double",
+      "source": "include/classes/System.h",
+      "sourceFile": "include/classes/System.h",
+      "sourceClass": "System",
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
+    },
+    {
       "@id": "sciantix-variable:system_property:system-trapping-rate",
       "@type": [
         "ssn:Property",
@@ -4949,6 +7124,25 @@
       "category": "system_property",
       "name": "nucleation_rate",
       "label": "nucleation rate",
+      "unit": "1/s",
+      "cppType": "double",
+      "source": "include/classes/System.h",
+      "sourceFile": "include/classes/System.h",
+      "sourceClass": "System",
+      "unitURI": "http://qudt.org/vocab/unit/PER-SEC"
+    },
+    {
+      "@id": "sciantix-variable:system_property:system-nucleation-rate-nus",
+      "@type": [
+        "ssn:Property",
+        "prov:Entity"
+      ],
+      "identifier": "System.nucleation_rate_NUS",
+      "title": "nucleation rate NUS",
+      "description": "SCIANTIX system property 'nucleation_rate_NUS', generated from the source-code definition in include/classes/System.h.",
+      "category": "system_property",
+      "name": "nucleation_rate_NUS",
+      "label": "nucleation rate NUS",
       "unit": "1/s",
       "cppType": "double",
       "source": "include/classes/System.h",
@@ -5059,24 +7253,84 @@
           "@type": "schema:PropertyValue",
           "name": "Kr85m in UO2",
           "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "He in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Xe133 in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Kr85m in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Cs in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Mo in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Ba in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Ru in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Tc in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Pd in MOX",
+          "value": 0
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "name": "Rh in MOX",
+          "value": 0
         }
       ],
       "valueSource": "src/operations/SetSystem.C"
     },
     {
-      "@id": "sciantix-variable:system_property:system-gas",
+      "@id": "sciantix-variable:system_property:system-fission-product",
       "@type": [
         "ssn:Property",
         "prov:Entity"
       ],
-      "identifier": "System.gas",
-      "title": "gas",
-      "description": "SCIANTIX system property 'gas', generated from the source-code definition in include/classes/System.h.",
+      "identifier": "System.fission_product",
+      "title": "fission product",
+      "description": "SCIANTIX system property 'fission_product', generated from the source-code definition in include/classes/System.h.",
       "category": "system_property",
-      "name": "gas",
-      "label": "gas",
+      "name": "fission_product",
+      "label": "fission product",
       "unit": "unspecified",
-      "cppType": "Gas",
+      "cppType": "FissionProducts",
       "source": "include/classes/System.h",
       "sourceFile": "include/classes/System.h",
       "sourceClass": "System"

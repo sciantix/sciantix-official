@@ -34,8 +34,8 @@
       },
       "schema:contentUrl": "output.txt",
       "dcterms:format": "text/tab-separated-values",
-      "nmkos:sha256": "07f28257836582aea4e909d992eb12069c72ce6b07899ef5fdabe9b13495b875",
-      "dcat:byteSize": 525116,
+      "nmkos:sha256": "bbdf6d554da8b4a9e059c3167a9193f89ccf3d2520a6bc514266d47f0f8117c3",
+      "dcat:byteSize": 511919,
       "dcterms:hasFormat": "output.jsonld",
       "schema:numberOfItems": 34,
       "csvw:column": [
@@ -143,7 +143,7 @@
         }
       ],
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4135-3/output.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4135-3/output.txt"
       }
     },
     {

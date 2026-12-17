@@ -202,10 +202,10 @@
         "@id": "d:validation-procedure"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/796a40951b293164ac7edd3d535d95b067e42265/regression/white"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white"
       },
       "rdfs:comment": {
-        "@value": "Members: the White cases of regression/white with an output.txt.",
+        "@value": "Members: the White cases of validation/white with an output.txt.",
         "@language": "en"
       }
     },
@@ -235,7 +235,7 @@
       },
       "nmkos:repositoryBranch": "project/NEO4MAT_DIVA",
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/796a40951b293164ac7edd3d535d95b067e42265"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/04b2b76a802ce54cc5c03464e267ac67e539dcfb"
       },
       "dcterms:hasPart": [
         {
@@ -374,7 +374,7 @@
         "@id": "d:validation-procedure"
       },
       "rdfs:comment": {
-        "@value": "-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (regression/core/plot.py, lines 68-71).",
+        "@value": "-50 % <= D <= +100 %: the band between the lines y = x/2 and y = 2x of the parity plot (testing/core/plot.py, lines 81-83).",
         "@language": "en"
       }
     },
@@ -398,7 +398,7 @@
         "@value": "Run of the code on the case.",
         "@language": "en"
       },
-      "dcterms:source": "runRegression.sh / regression.runner",
+      "dcterms:source": "runTesting.sh / testing.runner",
       "p-plan:isStepOfPlan": {
         "@id": "d:validation-procedure"
       }
@@ -414,7 +414,7 @@
         "@value": "Deviation D = (computed - measured) / measured x 100; computed = last row of the output column x 100.",
         "@language": "en"
       },
-      "dcterms:source": "regression/white/parity_plot.py",
+      "dcterms:source": "validation/white/parity_plot.py",
       "p-plan:isStepOfPlan": {
         "@id": "d:validation-procedure"
       },

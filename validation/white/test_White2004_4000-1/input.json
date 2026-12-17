@@ -10,8 +10,8 @@
     "settings": {
       "role": "settings",
       "path": "input_settings.txt",
-      "sha256": "187601b196f902e3214cf3d7cf6f6e5f51ab4a35bcb43120e00e530b53effade",
-      "size_bytes": 2478
+      "sha256": "3c13f7ecf9e1b58d52a6eb20e3043b89bd353ff088b457ce3986d56a84fd5668",
+      "size_bytes": 2482
     },
     "history": {
       "role": "history",
@@ -22,8 +22,8 @@
     "initial_conditions": {
       "role": "initial_conditions",
       "path": "input_initial_conditions.txt",
-      "sha256": "0a3b6d4dc8d91715cf7fe8532fce9eb083bc1d82c738fb9e1da2e141368b653a",
-      "size_bytes": 1176
+      "sha256": "99b349f5635e1168ddebf18045f0aa8b6de62927f6e4e3d3dadeb985478e62d9",
+      "size_bytes": 1759
     }
   },
   "settings": [
@@ -40,9 +40,9 @@
     },
     {
       "index": 1,
-      "name": "iFissionGasDiffusivity",
+      "name": "iFissionProductDiffusivity",
       "value": 1,
-      "description": "iFissionGasDiffusivity (0= constant value, 1= Turnbull et al. (1988))",
+      "description": "iFissionProductDiffusivity (0= constant value, 1= Turnbull et al. (1988))",
       "source_line": 2,
       "related_models": [
         "model:gas-diffusion"
@@ -114,7 +114,7 @@
     {
       "index": 8,
       "name": "iGrainBoundaryVacancyDiffusivity",
-      "value": 1,
+      "value": 2,
       "description": "iGrainBoundaryVacancyDiffusivity (0= constant value, 1= Reynolds and Burton (1979), 2= White (2004))",
       "source_line": 9,
       "related_models": [
@@ -136,7 +136,7 @@
     {
       "index": 10,
       "name": "iGrainBoundaryMicroCracking",
-      "value": 1,
+      "value": 2,
       "description": "iGrainBoundaryMicroCracking (0= no model considered, 1= Barani et al. (2017), 2= Cappellari et al. (2025))",
       "source_line": 11,
       "related_models": [
@@ -221,7 +221,7 @@
     {
       "index": 21,
       "name": "iBubbleDiffusivity",
-      "value": 0,
+      "value": 1,
       "description": "iBubbleDiffusivity (0= not considered, 1= volume diffusivity)",
       "source_line": 22
     },
@@ -246,7 +246,7 @@
     {
       "index": 24,
       "name": "iReleaseMode",
-      "value": 0,
+      "value": 1,
       "description": "iReleaseMode (0 = coalescence by White (2004), saturation threshold of fractional coverage Pastore et al (2013), 1= coalescence by Pastore et al (2013), Cappellari et al. (2025))",
       "source_line": 25,
       "related_models": [
@@ -340,7 +340,8 @@
         1.23e-05
       ],
       "description": "initial grain radius (m)",
-      "source_line": 1
+      "source_line": 1,
+      "key": "Grain_radius[0]"
     },
     {
       "index": 1,
@@ -352,8 +353,9 @@
         0.0,
         0.0
       ],
-      "description": "initial Xe (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
-      "source_line": 3
+      "description": "initial Xe (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
+      "source_line": 2,
+      "key": "Initial_composition_Xe"
     },
     {
       "index": 2,
@@ -365,8 +367,9 @@
         0.0,
         0.0
       ],
-      "description": "initial Kr (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
-      "source_line": 5
+      "description": "initial Kr (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
+      "source_line": 3,
+      "key": "Initial_composition_Kr"
     },
     {
       "index": 3,
@@ -378,8 +381,9 @@
         0.0,
         0.0
       ],
-      "description": "initial He (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
-      "source_line": 7
+      "description": "initial He (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
+      "source_line": 4,
+      "key": "Initial_composition_He"
     },
     {
       "index": 4,
@@ -387,8 +391,9 @@
         0.0,
         0.0
       ],
-      "description": "initial intragranular bubble concentration (at/m3), radius (m)",
-      "source_line": 9
+      "description": "initial intragranular bubble concentration (bub/m3), radius (m)",
+      "source_line": 5,
+      "key": "Initial_intragranular_bubbles"
     },
     {
       "index": 5,
@@ -396,7 +401,8 @@
         0.0
       ],
       "description": "initial fuel burn-up (MWd/kgUO2)",
-      "source_line": 11
+      "source_line": 6,
+      "key": "Burn_up[0]"
     },
     {
       "index": 6,
@@ -404,7 +410,8 @@
         0.0
       ],
       "description": "initial fuel effective burn-up (MWd/kgUO2)",
-      "source_line": 13
+      "source_line": 7,
+      "key": "Effective_burn_up[0]"
     },
     {
       "index": 7,
@@ -412,7 +419,8 @@
         0.0
       ],
       "description": "initial irradiation time (h)",
-      "source_line": 15
+      "source_line": 8,
+      "key": "Irradiation_time[0]"
     },
     {
       "index": 8,
@@ -420,7 +428,8 @@
         10421.5
       ],
       "description": "initial fuel density (kg/m3)",
-      "source_line": 17
+      "source_line": 9,
+      "key": "Fuel_density[0]"
     },
     {
       "index": 9,
@@ -431,8 +440,9 @@
         0.0,
         96.0
       ],
-      "description": "initial U234 U235 U236 U237 U238 (% of heavy atoms) content",
-      "source_line": 19
+      "description": "initial U234 U235 U236 U237 U238 content (% of heavy atoms)",
+      "source_line": 10,
+      "key": "Initial_composition_U"
     },
     {
       "index": 10,
@@ -445,8 +455,9 @@
         0.0,
         0.0
       ],
-      "description": "initial Xe133 (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released",
-      "source_line": 21
+      "description": "initial Xe133 (at/m3): produced, intragranular, in solution, in bubbles, decayed, grain boundary, released",
+      "source_line": 11,
+      "key": "Initial_composition_Xe133"
     },
     {
       "index": 11,
@@ -459,16 +470,45 @@
         0.0,
         0.0
       ],
-      "description": "initial Kr85m (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released",
-      "source_line": 23
+      "description": "initial Kr85m (at/m3): produced, intragranular, in solution, in bubbles, decayed, grain boundary, released",
+      "source_line": 12,
+      "key": "Initial_composition_Kr85m"
     },
     {
       "index": 12,
       "values": [
         0.0
       ],
-      "description": "initial fuel stoichiometry deviation (\\)",
-      "source_line": 25
+      "description": "initial fuel stoichiometry deviation (/)",
+      "source_line": 13,
+      "key": "Initial_stoichiometry_deviation[0]"
+    },
+    {
+      "index": 13,
+      "values": [
+        0.0
+      ],
+      "description": "chromium content",
+      "source_line": 14,
+      "key": "Chromium_content"
+    },
+    {
+      "index": 14,
+      "values": [
+        25000000000000.0
+      ],
+      "description": "Intergranular_bubble_concentration[0]",
+      "source_line": 15,
+      "key": "Intergranular_bubble_concentration[0]"
+    },
+    {
+      "index": 15,
+      "values": [
+        0.6
+      ],
+      "description": "Surface_tension",
+      "source_line": 16,
+      "key": "Surface_tension"
     }
   ]
 }

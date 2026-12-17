@@ -176,7 +176,7 @@
         }
       ],
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/metadata/experimental/white_experimental_measurements.jsonld"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/metadata/experimental/white_experimental_measurements.jsonld"
       }
     },
     {
@@ -205,7 +205,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.97",
+        "@value": "1.94",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -216,6 +216,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.97 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -255,7 +259,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.68",
+        "@value": "1.36",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -266,6 +270,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.68 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -305,7 +313,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.53",
+        "@value": "1.06",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -316,6 +324,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.53 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -355,7 +367,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.46",
+        "@value": "0.92",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -366,6 +378,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.46 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -405,7 +421,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.17",
+        "@value": "0.34",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -416,6 +432,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.17 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -455,7 +475,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.62",
+        "@value": "1.24",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -466,6 +486,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.62 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -505,7 +529,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.70",
+        "@value": "1.4",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -516,6 +540,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.70 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -555,7 +583,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.44",
+        "@value": "0.88",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -566,6 +594,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.44 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -605,7 +637,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.56",
+        "@value": "1.12",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -616,6 +648,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.56 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -655,7 +691,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.27",
+        "@value": "0.54",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -666,6 +702,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.27 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -705,7 +745,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.16",
+        "@value": "0.32",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -716,6 +756,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.16 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -755,7 +799,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.94",
+        "@value": "1.88",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -766,6 +810,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.94 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -805,7 +853,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.57",
+        "@value": "1.14",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -816,6 +864,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.57 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -855,7 +907,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.42",
+        "@value": "0.84",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -866,6 +918,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.42 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -905,7 +961,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.54",
+        "@value": "1.08",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -916,6 +972,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.54 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -955,7 +1015,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.27",
+        "@value": "0.54",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -966,6 +1026,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.27 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1005,7 +1069,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "1.07",
+        "@value": "2.14",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1016,6 +1080,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 1.07 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1055,7 +1123,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.86",
+        "@value": "1.72",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1066,6 +1134,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.86 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1105,7 +1177,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.63",
+        "@value": "1.26",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1116,6 +1188,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.63 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1155,7 +1231,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.74",
+        "@value": "1.48",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1166,6 +1242,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.74 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1205,7 +1285,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.59",
+        "@value": "1.18",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1216,6 +1296,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.59 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1255,7 +1339,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "1.25",
+        "@value": "2.5",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1266,6 +1350,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 1.25 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1305,7 +1393,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "1.35",
+        "@value": "2.7",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1316,6 +1404,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 1.35 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1355,7 +1447,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.97",
+        "@value": "1.94",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1366,6 +1458,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.97 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1405,7 +1501,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.79",
+        "@value": "1.58",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1416,6 +1512,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.79 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1455,7 +1555,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.21",
+        "@value": "0.42",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1466,6 +1566,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.21 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1505,7 +1609,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.42",
+        "@value": "0.84",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1516,6 +1620,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.42 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1555,7 +1663,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.16",
+        "@value": "0.32",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1566,6 +1674,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.16 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1605,7 +1717,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.09",
+        "@value": "0.18",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1616,6 +1728,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.09 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1655,7 +1771,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.60",
+        "@value": "1.2",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1666,6 +1782,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.60 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1705,7 +1825,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.62",
+        "@value": "1.24",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1716,6 +1836,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.62 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1755,7 +1879,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.26",
+        "@value": "0.52",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1766,6 +1890,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.26 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1805,7 +1933,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.11",
+        "@value": "0.22",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1816,6 +1944,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.11 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1855,7 +1987,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.26",
+        "@value": "0.52",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1866,6 +1998,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.26 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1905,7 +2041,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.18",
+        "@value": "0.36",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1916,6 +2052,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.18 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -1955,7 +2095,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.70",
+        "@value": "1.4",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -1966,6 +2106,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.70 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -2005,7 +2149,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.46",
+        "@value": "0.92",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -2016,6 +2160,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.46 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -2055,7 +2203,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.43",
+        "@value": "0.86",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -2066,6 +2214,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.43 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -2105,7 +2257,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.43",
+        "@value": "0.86",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -2116,6 +2268,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.43 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -2155,7 +2311,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.60",
+        "@value": "1.2",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -2166,6 +2322,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.60 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -2205,7 +2365,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.59",
+        "@value": "1.18",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -2216,6 +2376,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.59 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -2255,7 +2419,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.35",
+        "@value": "0.7",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -2266,6 +2430,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.35 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {
@@ -2305,7 +2473,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "0.40",
+        "@value": "0.8",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -2316,6 +2484,10 @@
       },
       "prov:hasPrimarySource": {
         "@id": "https://doi.org/10.1016/j.jnucmat.2003.10.008"
+      },
+      "dcterms:description": {
+        "@value": "published value 0.40 (data/ig_swelling.txt) x 2: White (2004) tabulates the grain-face swelling as (3/2a) sum(V_i)/A_gf, the 1/2 accounting for each grain face shared by two grains; SCIANTIX computes (3/a) N V with N V = sum(V_i)/A_gf, i.e. twice White's expression for the same bubbles. The published value is doubled for the comparison (validation/parity_by_topic.py, WHITE_SWELLING_FACTOR); data/ig_swelling.txt keeps White's own numbers.",
+        "@language": "en"
       }
     },
     {

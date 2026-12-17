@@ -48,7 +48,7 @@
         "@id": "white-measurement:test_White2004_4064-3"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/tree/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4064-3"
+        "@id": "https://github.com/sciantix/sciantix-official/tree/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4064-3"
       }
     },
     {
@@ -104,7 +104,7 @@
         "@language": "en"
       },
       "qudt:numericValue": {
-        "@value": "1.959701",
+        "@value": "2.291324",
         "@type": "xsd:decimal"
       },
       "qudt:unit": {
@@ -122,11 +122,11 @@
         }
       ],
       "dcterms:description": {
-        "@value": "last row of column index 29 = 0.01959701, x 100",
+        "@value": "last row of column index 29 = 0.02291324, x 100",
         "@language": "en"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4064-3/output.jsonld"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4064-3/output.jsonld"
       }
     },
     {
@@ -159,12 +159,12 @@
         "@language": "en"
       },
       "schema:contentUrl": "output_gold.txt",
-      "nmkos:sha256": "7571f1afbf5b856ddd950c24cf55419b90f18b86d1da8567288e32633c437fa7",
+      "nmkos:sha256": "3348e8289b26aef4b70fee401df3d8e7610b736a0e38465d1119b5c19caa42c5",
       "prov:wasAttributedTo": {
         "@id": "d:sciantix-2.2.1"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4064-3/output_gold.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4064-3/output_gold.txt"
       }
     },
     {
@@ -205,10 +205,10 @@
           "@id": "d:case-4064-3-initial-conditions"
         }
       ],
-      "nmkos:sha256": "a72dbd8f4d8288659b7ede06934c9277060c0ec7910fa8b7efcf90d509204c74",
-      "dcat:byteSize": 12510,
+      "nmkos:sha256": "e19c1e11d5079edf4e01ef3067441bfcc2edc0c655fe0d00437e9db26eb1ba21",
+      "dcat:byteSize": 13439,
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4064-3/input.json"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4064-3/input.json"
       }
     },
     {
@@ -421,7 +421,7 @@
         "@language": "en"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4064-3/input_history.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4064-3/input_history.txt"
       }
     },
     {
@@ -440,13 +440,13 @@
       ]
     },
     {
-      "@id": "d:case-4064-3-setting-iFissionGasDiffusivity",
+      "@id": "d:case-4064-3-setting-iFissionProductDiffusivity",
       "@type": "prov:Entity",
-      "skos:prefLabel": "iFissionGasDiffusivity",
-      "schema:name": "iFissionGasDiffusivity",
+      "skos:prefLabel": "iFissionProductDiffusivity",
+      "schema:name": "iFissionProductDiffusivity",
       "schema:value": 1,
       "schema:position": 1,
-      "dcterms:description": "iFissionGasDiffusivity (0= constant value, 1= Turnbull et al. (1988))",
+      "dcterms:description": "iFissionProductDiffusivity (0= constant value, 1= Turnbull et al. (1988))",
       "nmkos:sourceLine": 2,
       "dcterms:references": [
         {
@@ -547,7 +547,7 @@
       "@type": "prov:Entity",
       "skos:prefLabel": "iGrainBoundaryVacancyDiffusivity",
       "schema:name": "iGrainBoundaryVacancyDiffusivity",
-      "schema:value": 1,
+      "schema:value": 2,
       "schema:position": 8,
       "dcterms:description": "iGrainBoundaryVacancyDiffusivity (0= constant value, 1= Reynolds and Burton (1979), 2= White (2004))",
       "nmkos:sourceLine": 9,
@@ -577,7 +577,7 @@
       "@type": "prov:Entity",
       "skos:prefLabel": "iGrainBoundaryMicroCracking",
       "schema:name": "iGrainBoundaryMicroCracking",
-      "schema:value": 1,
+      "schema:value": 2,
       "schema:position": 10,
       "dcterms:description": "iGrainBoundaryMicroCracking (0= no model considered, 1= Barani et al. (2017), 2= Cappellari et al. (2025))",
       "nmkos:sourceLine": 11,
@@ -697,7 +697,7 @@
       "@type": "prov:Entity",
       "skos:prefLabel": "iBubbleDiffusivity",
       "schema:name": "iBubbleDiffusivity",
-      "schema:value": 0,
+      "schema:value": 1,
       "schema:position": 21,
       "dcterms:description": "iBubbleDiffusivity (0= not considered, 1= volume diffusivity)",
       "nmkos:sourceLine": 22
@@ -732,7 +732,7 @@
       "@type": "prov:Entity",
       "skos:prefLabel": "iReleaseMode",
       "schema:name": "iReleaseMode",
-      "schema:value": 0,
+      "schema:value": 1,
       "schema:position": 24,
       "dcterms:description": "iReleaseMode (0 = coalescence by White (2004), saturation threshold of fractional coverage Pastore et al (2013), 1= coalescence by Pastore et al (2013), Cappellari et al. (2025))",
       "nmkos:sourceLine": 25,
@@ -750,15 +750,15 @@
         "@language": "en"
       },
       "schema:contentUrl": "input_settings.txt",
-      "nmkos:sha256": "187601b196f902e3214cf3d7cf6f6e5f51ab4a35bcb43120e00e530b53effade",
-      "dcat:byteSize": 2478,
+      "nmkos:sha256": "3c13f7ecf9e1b58d52a6eb20e3043b89bd353ff088b457ce3986d56a84fd5668",
+      "dcat:byteSize": 2482,
       "schema:numberOfItems": 25,
       "dcterms:hasPart": [
         {
           "@id": "d:case-4064-3-setting-iGrainGrowth"
         },
         {
-          "@id": "d:case-4064-3-setting-iFissionGasDiffusivity"
+          "@id": "d:case-4064-3-setting-iFissionProductDiffusivity"
         },
         {
           "@id": "d:case-4064-3-setting-iDiffusionSolver"
@@ -835,7 +835,7 @@
         "@language": "en"
       },
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4064-3/input_settings.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4064-3/input_settings.txt"
       }
     },
     {
@@ -852,12 +852,13 @@
         ]
       },
       "dcterms:description": "initial grain radius (m)",
-      "nmkos:sourceLine": 1
+      "nmkos:sourceLine": 1,
+      "schema:name": "Grain_radius[0]"
     },
     {
       "@id": "d:case-4064-3-ic-1",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial Xe (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
+      "skos:prefLabel": "initial Xe (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
       "schema:position": 1,
       "schema:value": {
         "@list": [
@@ -887,13 +888,14 @@
           }
         ]
       },
-      "dcterms:description": "initial Xe (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
-      "nmkos:sourceLine": 3
+      "dcterms:description": "initial Xe (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
+      "nmkos:sourceLine": 2,
+      "schema:name": "Initial_composition_Xe"
     },
     {
       "@id": "d:case-4064-3-ic-2",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial Kr (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
+      "skos:prefLabel": "initial Kr (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
       "schema:position": 2,
       "schema:value": {
         "@list": [
@@ -923,13 +925,14 @@
           }
         ]
       },
-      "dcterms:description": "initial Kr (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
-      "nmkos:sourceLine": 5
+      "dcterms:description": "initial Kr (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
+      "nmkos:sourceLine": 3,
+      "schema:name": "Initial_composition_Kr"
     },
     {
       "@id": "d:case-4064-3-ic-3",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial He (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
+      "skos:prefLabel": "initial He (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
       "schema:position": 3,
       "schema:value": {
         "@list": [
@@ -959,13 +962,14 @@
           }
         ]
       },
-      "dcterms:description": "initial He (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, grain boundary, released",
-      "nmkos:sourceLine": 7
+      "dcterms:description": "initial He (at/m3): produced, intragranular, in solution, in bubbles, grain boundary, released",
+      "nmkos:sourceLine": 4,
+      "schema:name": "Initial_composition_He"
     },
     {
       "@id": "d:case-4064-3-ic-4",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial intragranular bubble concentration (at/m3), radius (m)",
+      "skos:prefLabel": "initial intragranular bubble concentration (bub/m3), radius (m)",
       "schema:position": 4,
       "schema:value": {
         "@list": [
@@ -979,8 +983,9 @@
           }
         ]
       },
-      "dcterms:description": "initial intragranular bubble concentration (at/m3), radius (m)",
-      "nmkos:sourceLine": 9
+      "dcterms:description": "initial intragranular bubble concentration (bub/m3), radius (m)",
+      "nmkos:sourceLine": 5,
+      "schema:name": "Initial_intragranular_bubbles"
     },
     {
       "@id": "d:case-4064-3-ic-5",
@@ -996,7 +1001,8 @@
         ]
       },
       "dcterms:description": "initial fuel burn-up (MWd/kgUO2)",
-      "nmkos:sourceLine": 11
+      "nmkos:sourceLine": 6,
+      "schema:name": "Burn_up[0]"
     },
     {
       "@id": "d:case-4064-3-ic-6",
@@ -1012,7 +1018,8 @@
         ]
       },
       "dcterms:description": "initial fuel effective burn-up (MWd/kgUO2)",
-      "nmkos:sourceLine": 13
+      "nmkos:sourceLine": 7,
+      "schema:name": "Effective_burn_up[0]"
     },
     {
       "@id": "d:case-4064-3-ic-7",
@@ -1028,7 +1035,8 @@
         ]
       },
       "dcterms:description": "initial irradiation time (h)",
-      "nmkos:sourceLine": 15
+      "nmkos:sourceLine": 8,
+      "schema:name": "Irradiation_time[0]"
     },
     {
       "@id": "d:case-4064-3-ic-8",
@@ -1044,12 +1052,13 @@
         ]
       },
       "dcterms:description": "initial fuel density (kg/m3)",
-      "nmkos:sourceLine": 17
+      "nmkos:sourceLine": 9,
+      "schema:name": "Fuel_density[0]"
     },
     {
       "@id": "d:case-4064-3-ic-9",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial U234 U235 U236 U237 U238 (% of heavy atoms) content",
+      "skos:prefLabel": "initial U234 U235 U236 U237 U238 content (% of heavy atoms)",
       "schema:position": 9,
       "schema:value": {
         "@list": [
@@ -1075,13 +1084,14 @@
           }
         ]
       },
-      "dcterms:description": "initial U234 U235 U236 U237 U238 (% of heavy atoms) content",
-      "nmkos:sourceLine": 19
+      "dcterms:description": "initial U234 U235 U236 U237 U238 content (% of heavy atoms)",
+      "nmkos:sourceLine": 10,
+      "schema:name": "Initial_composition_U"
     },
     {
       "@id": "d:case-4064-3-ic-10",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial Xe133 (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released",
+      "skos:prefLabel": "initial Xe133 (at/m3): produced, intragranular, in solution, in bubbles, decayed, grain boundary, released",
       "schema:position": 10,
       "schema:value": {
         "@list": [
@@ -1115,13 +1125,14 @@
           }
         ]
       },
-      "dcterms:description": "initial Xe133 (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released",
-      "nmkos:sourceLine": 21
+      "dcterms:description": "initial Xe133 (at/m3): produced, intragranular, in solution, in bubbles, decayed, grain boundary, released",
+      "nmkos:sourceLine": 11,
+      "schema:name": "Initial_composition_Xe133"
     },
     {
       "@id": "d:case-4064-3-ic-11",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial Kr85m (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released",
+      "skos:prefLabel": "initial Kr85m (at/m3): produced, intragranular, in solution, in bubbles, decayed, grain boundary, released",
       "schema:position": 11,
       "schema:value": {
         "@list": [
@@ -1155,13 +1166,14 @@
           }
         ]
       },
-      "dcterms:description": "initial Kr85m (at/m3) produced, intragranular, intragranular in solution, intragranular in bubbles, decayed, grain boundary, released",
-      "nmkos:sourceLine": 23
+      "dcterms:description": "initial Kr85m (at/m3): produced, intragranular, in solution, in bubbles, decayed, grain boundary, released",
+      "nmkos:sourceLine": 12,
+      "schema:name": "Initial_composition_Kr85m"
     },
     {
       "@id": "d:case-4064-3-ic-12",
       "@type": "prov:Entity",
-      "skos:prefLabel": "initial fuel stoichiometry deviation (\\)",
+      "skos:prefLabel": "initial fuel stoichiometry deviation (/)",
       "schema:position": 12,
       "schema:value": {
         "@list": [
@@ -1171,8 +1183,60 @@
           }
         ]
       },
-      "dcterms:description": "initial fuel stoichiometry deviation (\\)",
-      "nmkos:sourceLine": 25
+      "dcterms:description": "initial fuel stoichiometry deviation (/)",
+      "nmkos:sourceLine": 13,
+      "schema:name": "Initial_stoichiometry_deviation[0]"
+    },
+    {
+      "@id": "d:case-4064-3-ic-13",
+      "@type": "prov:Entity",
+      "skos:prefLabel": "chromium content",
+      "schema:position": 13,
+      "schema:value": {
+        "@list": [
+          {
+            "@value": "0.0",
+            "@type": "xsd:decimal"
+          }
+        ]
+      },
+      "dcterms:description": "chromium content",
+      "nmkos:sourceLine": 14,
+      "schema:name": "Chromium_content"
+    },
+    {
+      "@id": "d:case-4064-3-ic-14",
+      "@type": "prov:Entity",
+      "skos:prefLabel": "Intergranular_bubble_concentration[0]",
+      "schema:position": 14,
+      "schema:value": {
+        "@list": [
+          {
+            "@value": "25000000000000.0",
+            "@type": "xsd:decimal"
+          }
+        ]
+      },
+      "dcterms:description": "Intergranular_bubble_concentration[0]",
+      "nmkos:sourceLine": 15,
+      "schema:name": "Intergranular_bubble_concentration[0]"
+    },
+    {
+      "@id": "d:case-4064-3-ic-15",
+      "@type": "prov:Entity",
+      "skos:prefLabel": "Surface_tension",
+      "schema:position": 15,
+      "schema:value": {
+        "@list": [
+          {
+            "@value": "0.6",
+            "@type": "xsd:decimal"
+          }
+        ]
+      },
+      "dcterms:description": "Surface_tension",
+      "nmkos:sourceLine": 16,
+      "schema:name": "Surface_tension"
     },
     {
       "@id": "d:case-4064-3-initial-conditions",
@@ -1182,9 +1246,9 @@
         "@language": "en"
       },
       "schema:contentUrl": "input_initial_conditions.txt",
-      "nmkos:sha256": "67ccf53cd6a4db617bfab84fad01012627e102ec45753a4c3d22838959b5653c",
-      "dcat:byteSize": 1176,
-      "schema:numberOfItems": 13,
+      "nmkos:sha256": "38d8aeeb31394104533f0a0e24598120afbb6879ed699ff32ea522384291ce27",
+      "dcat:byteSize": 1759,
+      "schema:numberOfItems": 16,
       "dcterms:hasPart": [
         {
           "@id": "d:case-4064-3-ic-0"
@@ -1224,10 +1288,19 @@
         },
         {
           "@id": "d:case-4064-3-ic-12"
+        },
+        {
+          "@id": "d:case-4064-3-ic-13"
+        },
+        {
+          "@id": "d:case-4064-3-ic-14"
+        },
+        {
+          "@id": "d:case-4064-3-ic-15"
         }
       ],
       "prov:atLocation": {
-        "@id": "https://github.com/sciantix/sciantix-official/blob/796a40951b293164ac7edd3d535d95b067e42265/regression/white/test_White2004_4064-3/input_initial_conditions.txt"
+        "@id": "https://github.com/sciantix/sciantix-official/blob/04b2b76a802ce54cc5c03464e267ac67e539dcfb/validation/white/test_White2004_4064-3/input_initial_conditions.txt"
       }
     }
   ]
