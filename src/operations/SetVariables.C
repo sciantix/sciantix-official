@@ -54,7 +54,7 @@ void Simulation::setVariables(int                            Sciantix_options[],
          toOutputThermochimica          = input_variable["iThermochimica"].getValue() != 0,
          toOutputMOX                    = input_variable["iFuelMatrix"].getValue() == 2;
 
-    // [FMP, Nov. 2026]: five metal particles (FMP), single switch
+    // [FMP, Nov. 2026]
     bool toFMP = input_variable["iFMP"].getValue() == 1;
 
     // Physics variable

@@ -39,7 +39,7 @@ void Simulation::FiveMetalParticles()
     const double T  = history_variable["Temperature"].getFinalValue();  // (K)
     const double kB = boltzmann_constant;                               // (J/K)
 
-    // Literature values, nothing fitted
+    // Literature values
     const double gamma  = 1.0;  // metal/UO2 interface energy, incoherent interfaces 0.5-1 J/m2 (Porter, Easterling)
     const double delta  = 100.0e-9;     // near-boundary bubble-free zone of ~100 nm on each side (Angleraud 2024)
     const double V_eff  = 1.44123e-29;  // atomic volume of the FMP phase (m3/at), hcp packing (V. Bellani MSc thesis)
@@ -124,8 +124,8 @@ void Simulation::FiveMetalParticles()
     const double k_1 = 4.0 * M_PI * D * N1_old * R1_old;  // (1/s)
     double       k_2 = 4.0 * M_PI * D * N2_old * R2_old;  // (1/s)
 
-    // [FMP, Nov. 2026] Transport intra1 -> intra2 -> grain boundary (paper "Transport between the zones",
-    // derivation and check in validation/metallicinclusions/derive_transport.py).
+    // Transport intra1 -> intra2 -> grain boundary 
+    // (derivation and check in validation/metallicinclusions/derive_transport.py).
     // Sinks: the particles of each zone and the grain boundary, a perfect sink at C_eq. Fluxes per unit volume:
     //   intra1 -> intra2: K_12 (c_1 - c_2),   intra2 -> gb: K_23 (c_2 - C_eq).
     // intra1: sphere of radius a with uniform sinks k_1^2 = 4 pi n_1 R_1 (Brailsford and Bullough), z = k_1 a:
@@ -197,7 +197,7 @@ void Simulation::FiveMetalParticles()
             n.nu = Z * beta * std::exp(-n.dG / (kB * T));
         return n;
     };
-    // [FMP, Nov. 2026] Shares of a uniform source in intra2 (production, re-solution) going to C_m1, C_m2 (c_2), C_p2
+    // Shares of a uniform source in intra2 (production, re-solution) going to C_m1, C_m2 (c_2), C_p2
     // and C_gb when intra2 exchanges with its sinks; otherwise all to C_m2
     auto intra2_source = [&](bool active)
     {
@@ -233,8 +233,7 @@ void Simulation::FiveMetalParticles()
     //   dC_p2/dt = q_p2 + k_2 (c_2 - C_eq) - k_res C_p2 + s_p2 R_2
     //   dC_gb/dt = q_gb + K_23 (c_2 - C_eq) + s_gb R_2
     // R_2 = k_res C_p2: re-solution of the intra2 particles, uniform in intra2, shares s of intra2_source.
-    // [FMP, Nov. 2026] The re-solution from the grain boundary is neglected: the metal that reaches the boundary stays
-    // in C_gb. Every column sums to one: the total inventory is conserved.
+    // The re-solution from the grain boundary is neglected. 
     const bool   supersaturated_2 = (C_m2_old + q_2 - mass_2) / phi_2 > C_eq;
     const double g_1              = ((C_m1_old + P_1 + q_1 - mass_1) / phi_1 > C_eq) ? k_1 : 0.0;
     const double g_2              = supersaturated_2 ? k_2 : 0.0;

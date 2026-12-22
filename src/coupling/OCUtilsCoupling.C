@@ -1257,8 +1257,8 @@ namespace OCUtilsCoupling
     }
 
     // [FMP, Nov. 2026]: with the FMP model the metal of all the particles (intra1, intra2, gb), with the production
-    // composition, takes part in the grain-boundary equilibrium (no double counting of "X produced"). The particles of
-    // the three zones have the same composition, temperature and O/Mo ratio, so the phase fractions apply to all.
+    // composition, takes part in the grain-boundary equilibrium. The particles of the three zones have the same 
+    // composition, temperature and O/Mo ratio, so the phase fractions apply to all.
     double fmpInventoryInParticles(const std::string&               element,
                                    SciantixArray<SciantixVariable>& sciantix_variable,
                                    SciantixArray<System>&           sciantix_system)
@@ -1479,8 +1479,7 @@ namespace OCUtilsCoupling
                     return false;
                 }
 
-                // [FMP, Nov. 2026]: separate records for the closed-oxygen calculation, because a record keeps its
-                // conditions: MU(O) left from an open-oxygen step plus N(O) gives too many conditions (OC error 4144)
+                // [FMP, Nov. 2026]: separate records for the closed-oxygen calculation.
                 const std::string record_name =
                     equilibriumRecordName(location, solve_mode) + (closed_oxygen ? "_O" : "");
                 const bool reuse_existing_record = solve_mode == OpenCalphadSolveMode::SaveReadWarmStart;
