@@ -39,10 +39,14 @@ void callSciantix(int                            Sciantix_options[],
                            Sciantix_scaling_factors,
                            Sciantix_diffusion_modes,
                            Sciantix_thermochemistry,
-                           Sciantix_thermochemistry_options);
+                           Sciantix_thermochemistry_options,
+                           ::Sciantix_diffusion_modes_NUS);
     simulation->execute();
 
-    simulation->update(Sciantix_variables, Sciantix_diffusion_modes, Sciantix_thermochemistry);
+    // The TU coupling exposes the uniform-source interface only; the NUS mode array is the
+    // global one and stays untouched when iDiffusionSolver != 4.
+    simulation->update(
+        Sciantix_variables, Sciantix_diffusion_modes, Sciantix_thermochemistry, ::Sciantix_diffusion_modes_NUS);
 }
 
 void getSciantixOptions(int    Sciantix_options[],
@@ -85,7 +89,7 @@ void getSciantixOptions(int    Sciantix_options[],
     Sciantix_options[23] = ReadOneSetting("iDensification", settings, input_check);
     Sciantix_options[24] = ReadOneSetting("iReleaseMode", settings, input_check);
     Sciantix_options[25] = ReadOneSetting("iThermochimica", settings, input_check);
-    Sciantix_options[27] = ReadOneSetting("iFMP", settings, input_check);  // [FMP, Nov. 2026]
+    Sciantix_options[31] = ReadOneSetting("iFMP", settings, input_check);  // [FMP, Nov. 2026]
 
     // The time discretisation is TRANSURANUS's own, so a settings file shared with standalone runs
     // may carry Number_of_time_steps_per_interval without it being an error here

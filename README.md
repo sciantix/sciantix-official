@@ -17,6 +17,13 @@ Currently, SCIANTIX is validated against experimental data for:
 
 The validation database and testing suite are available in the `verification/` and `validation/` directories.
 
+# Training
+
+Training material — tutorials, hands-on cases, and the OperaHPC online training —
+is maintained in a dedicated repository: 
+- [sciantix-training](https://github.com/sciantix/sciantix-training)
+- [OperaHPC Online Training](https://github.com/sciantix/sciantix-training/tree/main/training/OperaHPC_online_training)
+
 # Installation
 
 Requirements to build SCIANTIX:
@@ -75,7 +82,7 @@ Execute `sciantix.x` within the directory containing your input files, or provid
 Run `./build/sciantix.x --help` to list the expected input files.
 
 ### Input preparation
-Refer to the [Input File Explanation](utilities/InputExplanation.md) for detailed syntax.
+The format of the input files is described in the [Input Files](https://sciantix.github.io/sciantix-official/input_files.html) page of the documentation, and a step-by-step tutorial on a complete case is given in [Examples](https://sciantix.github.io/sciantix-official/examples.html).
 Generation scripts for template input files are available in `utilities/inputExample/`:
 ```bash
 python3 utilities/inputExample/print_input_settings.py
@@ -121,6 +128,11 @@ cd docs
 make html
 ```
 The HTML documentation is written to `docs/build/html/` (open `index.html`).
+
+# Support
+
+- **Questions, bug reports and feature requests:** open an issue on the [GitHub issue tracker](https://github.com/sciantix/sciantix-official/issues). Please include the output of `sciantix.x --version` and, for a bug, the input files of the case.
+- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 # How to cite
 
@@ -187,6 +199,11 @@ SCIANTIX is developed and maintained by:
 - Lelio Luzzi
 
 Politecnico di Milano, Nuclear Engineering Division.
+
+# Non-uniform source (NUS) solver
+
+Mini guide for the generalized spectral diffusion solver with non-uniform source:
+https://polimi365-my.sharepoint.com/:b:/g/personal/10884872_polimi_it/EUT-2KKVWdBNgbRhSLts3LYB44YjGkc51bAKPb6uTe0oHg?e=YH19AK
 
 # License
 

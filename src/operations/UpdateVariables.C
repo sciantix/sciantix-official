@@ -102,6 +102,10 @@ std::map<int, std::string> update_sciantix_variable = {
     {85, "Xe in HBS pores - variance"},
     {86, "Xe atoms per HBS pore"},
     {88, "Xe atoms per HBS pore - variance"},
+    {120, "trapping rate hbs"},
+    {121, "nucleation rate hbs"},
+    {122, "re-solution rate hbs"},
+    {123, "Xe at grain boundary HBS"},
     {101, "Cs produced"},
     {102, "Cs in grain"},
     {103, "Cs in intragranular solution"},
@@ -144,6 +148,10 @@ std::map<int, std::string> update_sciantix_variable = {
     {157, "Chromia solution"},
     {158, "Chromia precipitate"},
     {160, "Diffusion coefficient"},
+    {204, "Vacancies per HBS pore"},
+    // The HBS dislocation density used to live at 70 on the porosity branch, but 70 is
+    // "Porosity" on main and 200-203 hold the JOG phases and the surface tension.
+    {205, "Dislocation density"},
     // Matrix
     {161, "U content"},
     {162, "O content"},
@@ -175,13 +183,15 @@ std::map<int, std::string> update_sciantix_variable = {
 
 void Simulation::update(double Sciantix_variables[],
                         double Sciantix_diffusion_modes[],
-                        double Sciantix_thermochemistry[])
+                        double Sciantix_thermochemistry[],
+                        double Sciantix_diffusion_modes_NUS[])
 {
     for (int i = 0; i < n_modes; ++i)
     {
         for (int j = 0; j < N_MODE_BLOCKS; j++)
         {
-            Sciantix_diffusion_modes[j * n_modes + i] = modes_initial_conditions[j * n_modes + i];
+            Sciantix_diffusion_modes[j * n_modes + i]     = modes_initial_conditions[j * n_modes + i];
+            Sciantix_diffusion_modes_NUS[j * n_modes + i] = modes_initial_conditions_NUS[j * n_modes + i];
         }
     }
 

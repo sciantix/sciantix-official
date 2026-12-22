@@ -31,7 +31,8 @@ void Simulation::initialize(int                            Sciantix_options[],
                             double                         Sciantix_scaling_factors[],
                             double                         Sciantix_diffusion_modes[],
                             double                         Sciantix_thermochemistry[],
-                            const ThermochemistrySettings* Sciantix_thermochemistry_settings)
+                            const ThermochemistrySettings* Sciantix_thermochemistry_settings,
+                            double                         Sciantix_diffusion_modes_NUS[])
 {
     setVariables(Sciantix_options,
                  Sciantix_history,
@@ -39,7 +40,8 @@ void Simulation::initialize(int                            Sciantix_options[],
                  Sciantix_scaling_factors,
                  Sciantix_diffusion_modes,
                  Sciantix_thermochemistry,
-                 Sciantix_thermochemistry_settings);
+                 Sciantix_thermochemistry_settings,
+                 Sciantix_diffusion_modes_NUS);
     setFissionProducts();
     setMatrix();
     setSystem();
@@ -58,9 +60,10 @@ void Simulation::execute()
 
     // FUEL MICROSTRUCTURE
 
+    // The HBS models straddle the fission product block: the restructured volume fraction is
+    // needed before anything else consumes it, while HighBurnupStructurePorosity (below) consumes
+    // the grain boundary inventory that IntragranularDiffusion produces in the same time step.
     HighBurnupStructureFormation();
-
-    HighBurnupStructurePorosity();
 
     GrainGrowth();
 
@@ -83,6 +86,8 @@ void Simulation::execute()
 
     FissionProductDecay();
 
+    GrainBoundarySource();
+
     FiveMetalParticles();  // [FMP, Nov. 2026]
 
     IntraGranularBubbleBehavior();
@@ -90,6 +95,8 @@ void Simulation::execute()
     IntragranularDiffusion();
 
     SetPhaseDiagram();
+
+    HighBurnupStructurePorosity();
 
     GrainBoundaryMicroCracking();
 

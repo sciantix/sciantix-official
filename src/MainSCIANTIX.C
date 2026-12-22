@@ -20,6 +20,7 @@
 #include "InputReading.h"
 #include "MainVariables.h"
 #include "Sciantix.h"
+#include "SourceHandler.h"
 #include "TimeStepCalculation.h"
 #include <ctime>
 #include <fstream>
@@ -88,17 +89,18 @@ void printHelp()
  * - release of radioactive fission gases
  * The validation database is accessible in the *regression* folder.
  * @param argc Number of command-line arguments.
- * @param argv Array of command-line arguments, where argv[1] is expected to be the path to the
- * input file.
+ * @param argv Array of command-line arguments: the options -h/--help and -v/--version, in any
+ * position, and at most one input directory.
  * @return Returns 0 upon successful completion of the program.
  */
 int main(int argc, char** argv)
 {
     clock_t timer;
 
-    if (argc >= 2)
+    std::string input_directory;
+    for (int i = 1; i < argc; ++i)
     {
-        const std::string arg = argv[1];
+        const std::string arg = argv[i];
         if (arg == "-h" || arg == "--help")
         {
             printHelp();
@@ -109,9 +111,20 @@ int main(int argc, char** argv)
             std::cout << "SCIANTIX " << SCIANTIX_VERSION << std::endl;
             return 0;
         }
+        if (arg.size() > 1 && arg[0] == '-')
+        {
+            std::cerr << "sciantix.x: unknown option '" << arg << "'. Use --help for the usage." << std::endl;
+            return 1;
+        }
+        if (!input_directory.empty())
+        {
+            std::cerr << "sciantix.x: only one input directory can be given. Use --help for the usage." << std::endl;
+            return 1;
+        }
+        input_directory = arg;
     }
 
-    if (argc < 2)
+    if (input_directory.empty())
     {
         std::cerr << "Using current directory." << std::endl;
         std::cout << "Use ./sciantix.x ../input_path/ in the working directory" << std::endl;
@@ -119,7 +132,7 @@ int main(int argc, char** argv)
     }
     else
     {
-        TestPath = argv[1];
+        TestPath = input_directory;
         if (TestPath.back() != '/')
         {
             TestPath += '/';
@@ -140,12 +153,15 @@ int main(int argc, char** argv)
                  Systempressure_input,
                  OMratio_input,
                  Time_end_h,
-                 Time_end_s);
+                 Time_end_s,
+                 sources_input,
+                 initial_distribution);
 
     Initialization(Sciantix_history,
                    Sciantix_variables,
                    Sciantix_diffusion_modes,
                    Sciantix_thermochemistry,
+                   Sciantix_diffusion_modes_NUS,
                    Temperature_input,
                    Fissionrate_input,
                    Hydrostaticstress_input,
@@ -164,6 +180,9 @@ int main(int argc, char** argv)
     Execution_file.open(TestPath + "execution.txt", std::ios::out);
 
     timer = clock();
+
+    sources_interp  = sourceInterpolation(sources_input, Number_of_time_steps_per_interval);
+    sources_correct = subtractResolutionFromSource(sources_interp);
 
     while (Time_h <= Time_end_h)
     {
@@ -190,7 +209,8 @@ int main(int argc, char** argv)
                  Sciantix_scaling_factors,
                  Sciantix_diffusion_modes,
                  Sciantix_thermochemistry,
-                 Sciantix_thermochemistry_settings);
+                 Sciantix_thermochemistry_settings,
+                 Sciantix_diffusion_modes_NUS);
 
         dTime_h = TimeStepCalculation(Input_history_points, Time_h, Time_input, Number_of_time_steps_per_interval);
         Sciantix_history[6] = dTime_h * 3600;

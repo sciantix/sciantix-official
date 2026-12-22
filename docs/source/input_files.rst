@@ -27,14 +27,24 @@ A SCIANTIX case is a folder holding up to four plain-text input files. The code 
 
 .. code-block:: text
 
-    <value(s)>    #    <Key> (<description>)
+    <value(s)>    #    <Key> [<comment>]
 
-SCIANTIX looks each entry up by its **key**, the first word after the ``#``. Therefore:
+where ``<...>`` marks a placeholder and ``[...]`` an optional part. SCIANTIX looks each entry up by its **key**, the first word after the ``#``. Therefore:
 
-- the order of the lines does not matter, and the description in brackets is free text for the code user (it is not parsed);
-- blank lines and lines holding only a comment are ignored;
+- the order of the lines does not matter;
+- everything after the key is a free comment for the code user and is not parsed (by convention, a description in round brackets);
+- a line with nothing but blanks before the ``#`` is a comment line and is ignored, as are blank lines;
 - a line with a value but no key, a key given twice, or a key the code does not know stops the run with an error;
 - an entry that is left out takes its default: 0 in ``input_settings.txt`` and ``input_initial_conditions.txt``, 1.0 in ``input_scaling_factors.txt``.
+
+For example, in
+
+.. code-block:: text
+
+    # Models for intragranular gas behaviour
+    1    #    iFissionProductDiffusivity (Turnbull et al. (1988))
+
+the first line is a comment line, ``1`` is the value, ``iFissionProductDiffusivity`` the key and ``(Turnbull et al. (1988))`` a comment.
 
 .. note::
 
@@ -59,28 +69,28 @@ The file contains one integer flag per model. Each flag selects a model option: 
      - 0 = no grain growth; 1 = :ref:`Ainscough et al. (1973) <ref-ainscough1973>`; 2 = :ref:`Van Uffelen et al. (2013) <ref-vanuffelen2013>`
      - :doc:`models/grain_growth`
    * - ``iFissionProductDiffusivity``
-     - 0 = constant value; 1 = :ref:`Turnbull et al. (1988) <ref-turnbull1988>`
+     - 0 = constant value; 1 = :ref:`Turnbull et al. (1988) <ref-turnbull1988>`; 2 = Matzke (1980); 3 = :ref:`Turnbull and Beyer (2010) <ref-turnbull2010>`; 4 = Ronchi (2007); 5 = UO\ :sub:`2` HBS; 7 = amorphous Cr-doped UO\ :sub:`2`, Owen et al. (2023); 8 and 10 = Cr-doped UO\ :sub:`2`, :ref:`Nicodemo et al. (2024) <ref-nicodemo2024>`; 9 = Cr-doped UO\ :sub:`2`, Cooper et al. (2021); 99 = zero diffusivity (test option)
      - :doc:`models/gas_diffusion`
    * - ``iDiffusionSolver``
-     - 1 = spectral diffusion solver (SDA) with quasi-stationary hypothesis; 2 = SDA without quasi-stationary hypothesis
+     - 1 = spectral diffusion solver (SDA) with quasi-stationary hypothesis; 2 = SDA without quasi-stationary hypothesis; 4 = generalized SDA with non-uniform source (NUS), Zayat et al.; requires ``non_uniform_source.txt`` (see :ref:`input-nus`)
      - :doc:`models/gas_diffusion`, :doc:`solvers`
    * - ``iIntraGranularBubbleBehavior``
-     - 1 = :ref:`Pizzocri et al. (2018) <ref-pizzocri2018>`
+     - 0 = constant bubble concentration and radius; 1 = :ref:`Pizzocri et al. (2018) <ref-pizzocri2018>`; 2 = :ref:`White and Tucker (1983) <ref-white1983>`; 3 = annealing and helium behaviour (similarity ratio); 99 = no intragranular bubbles
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iResolutionRate``
-     - 0 = constant value; 1 = :ref:`Turnbull (1971) <ref-turnbull1971>`; 2 = Losonen (2000); 3 = thermal resolution, :ref:`Cognini et al. (2021) <ref-cognini2021>`
+     - 0 = constant value; 1 = :ref:`Turnbull (1971) <ref-turnbull1971>`; 2 = Lösönen (2002); 3 = thermal resolution, :ref:`Cognini et al. (2021) <ref-cognini2021>`; 99 = no resolution
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iTrappingRate``
-     - 0 = constant value; 1 = :ref:`Ham (1958) <ref-ham1958>`
+     - 0 = constant value; 1 = :ref:`Ham (1958) <ref-ham1958>`; 99 = no trapping
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iNucleationRate``
-     - 0 = constant value; 1 = :ref:`Olander and Wongsawaeng (2006) <ref-olander2006>`
+     - 0 = constant value; 1 = :ref:`Olander and Wongsawaeng (2006) <ref-olander2006>`; 99 = no nucleation
      - :doc:`models/intragranular_bubble_behavior`
    * - ``iOutput``
      - 1 = default output files
      - :ref:`output-files`
    * - ``iGrainBoundaryVacancyDiffusivity``
-     - 0 = constant value; 1 = :ref:`Reynolds and Burton (1979) <ref-reynolds1979>`; 2 = :ref:`White (2004) <ref-white2004>`
+     - 0 = constant value; 1 = :ref:`Reynolds and Burton (1979) <ref-reynolds1979>`; 2 = :ref:`White (2004) <ref-white2004>`; 5 = UO\ :sub:`2` HBS, :ref:`Barani et al. (2022) <ref-barani2022>`
      - :doc:`models/intergranular_bubble_behavior`
    * - ``iGrainBoundaryBehaviour``
      - 0 = no grain-boundary bubbles; 1 = :ref:`Pastore et al. (2013) <ref-pastore2013>`
@@ -107,16 +117,16 @@ The file contains one integer flag per model. Each flag selects a model option: 
      - 0 = no HBS porosity evolution; 1 = HBS porosity evolution based on :ref:`Spino et al. (2006) <ref-spino2006>`
      - :doc:`models/high_burnup_structure_porosity`
    * - ``iRadioactiveFissionGas``
-     - 0 = not considered; 1 = radioactive Xe-133 and Kr-85m tracked with decay
+     - 0 = no output; 1 = Xe-133 and Kr-85m written to the output. The radioactive gases are always computed; the flag only selects the output
      - :doc:`models/gas_decay`
    * - ``iHelium``
-     - 0 = not considered; non-zero = helium behaviour (also activates the helium outputs)
+     - 0 = no output; non-zero = helium written to the output. Helium is always computed; the flag only selects the output
      - :doc:`models/gas_production`, :doc:`models/gas_diffusion`
    * - ``iHeDiffusivity``
-     - 0 = null value; 1 = limited lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`; 2 = significant lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`
+     - 0 = constant value; 1 = limited lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`; 2 = significant lattice damage, :ref:`Luzzi et al. (2018) <ref-luzzi2018>`; 3 = :ref:`Talip et al. (2014) <ref-talip2014>`; 99 = zero diffusivity
      - :doc:`models/gas_diffusion`
    * - ``iHeliumProductionRate``
-     - 0 = zero production rate; 1 = helium from ternary fissions; 2 = linear with burnup
+     - 0 = zero production rate; 1 = helium from ternary fissions; 2 = linear with burnup, Cechet et al. (2021); 3 = constant production rate
      - :doc:`models/gas_production`
    * - ``iBubbleDiffusivity``
      - 0 = not considered; 1 = volume diffusivity
@@ -130,10 +140,24 @@ The file contains one integer flag per model. Each flag selects a model option: 
    * - ``iDensification``
      - 0 = not considered; 1 = fit from :ref:`Van Uffelen (2002) <ref-vanuffelen2002>`
      - :doc:`models/densification`
+   * - ``iNUSOutput``
+     - 0 = no output; 1 = write the source and initial-condition shapes. Used only with ``iDiffusionSolver = 4``
+     - :ref:`input-nus`
+   * - ``iNUSAnimation``
+     - 0 = no output; 1 = write the time-resolved source shape (requires ``iNUSOutput = 1``). Used only with ``iDiffusionSolver = 4``
+     - :ref:`input-nus`
+   * - ``iNonSym``
+     - 0 = spherical grain; 1 = implantation geometry (source on a fraction of the sphere). Used only with ``iDiffusionSolver = 4``
+     - :ref:`input-nus`
+   * - ``iGrainBoundaryResolution``
+     - 0 = off; 1 = grain-boundary re-solution as a localized source in the outer shell of the grain. Used only with ``iDiffusionSolver = 4``
+     - :ref:`input-nus`
 
 Remarks:
 
+- Each model page names the flags that control it; the options of every flag are listed only in this table.
 - Some validation cases use options that are not in the table (for instance ``iFissionProductDiffusivity = 6`` and ``90``, ``iStoichiometryDeviation = 6``). They are explained, together with the case that uses them, in :doc:`testing`.
+- An option value that does not exist for a flag stops the run with an error.
 - ``Number_of_time_steps_per_interval`` is an optional integer entry of ``input_settings.txt`` that sets the number of time steps between two rows of ``input_history.txt`` (see below). Absent, the default in ``src/MainVariables.C`` (100) applies.
 
 input_history.txt
@@ -185,7 +209,11 @@ Two model parameters can also be set per case in this file; when the entry is ab
 input_scaling_factors.txt
 -------------------------
 
-This optional file multiplies selected model parameters, for sensitivity or uncertainty studies without editing the code. A factor left out defaults to 1.0.
+This optional file lets the user select model parameters and set a multiplicative scaling factor for each of them, for sensitivity or uncertainty studies without editing the code. A factor left out defaults to 1.0. ``sf_temperature`` and ``sf_fission_rate`` scale the corresponding columns of ``input_history.txt``; the other factors scale the model parameter they name.
+
+.. warning::
+
+   The code does not check the values of the scaling factors. They must be positive, and values far from 1 can move a model outside the range in which it was derived or validated. ``sf_diffusion_based_release`` is read but not used by any model in the current version.
 
 .. code-block:: text
 
@@ -200,6 +228,44 @@ This optional file multiplies selected model parameters, for sensitivity or unce
     1.0    # sf_grain_boundary_energy (scaling factor - grain-boundary energy)
     1.0    # sf_fabricated_porosity (scaling factor - fabricated porosity)
     1.0    # sf_cs_production (scaling factor - Cs production)
+    1.0    # sf_hbs_pore_resolution_rate (scaling factor - HBS pore re-solution rate)
+    1.0    # sf_hbs_pore_trapping_rate (scaling factor - HBS pore trapping rate)
+
+.. _input-nus:
+
+Non-uniform source files (``iDiffusionSolver = 4``)
+---------------------------------------------------
+
+The generalized spectral diffusion solver reads two further files from the case folder. They are not read with the other solvers.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 15 55
+
+   * - File
+     - Required
+     - Content
+   * - ``non_uniform_source.txt``
+     - yes, with ``iDiffusionSolver = 4``
+     - Radial profile of the gas source, one line per instant. A missing file stops the run.
+   * - ``initial_distribution.txt``
+     - optional
+     - Radial profile of the initial concentration, one line per block of diffusion modes. Absent, the initial condition is uniform.
+
+Each line describes a piecewise-linear profile :math:`S(r) = A_i r + B_i` over the regions of the grain:
+
+.. code-block:: text
+
+    <time (h)>  #  <r_0/a> <r_1/a> ... <r_n/a>  #  <A_1> ... <A_n>  #  <B_1> ... <B_n>
+
+The region bounds are normalised to the grain radius :math:`a` (from 0 to 1, one value more than the coefficients), while the profile is evaluated at the radius in m: :math:`B_i` is in fiss/(m³·s) and :math:`A_i` in fiss/(m⁴·s). Between two instants the profile is interpolated linearly. For example, a uniform source of 1e20 fiss/(m³·s) that rises to 3.5e20 in the outer 2 % of the grain at 5500 h:
+
+.. code-block:: text
+
+    0    # 0 0.98 1 # 0 0 # 1e20 1e20
+    5500 # 0 0.98 1 # 0 0 # 1e20 3.5e20
+
+The NUS cases in ``verification/test_nus/`` are templates for both files.
 
 .. _output-files:
 
@@ -208,4 +274,4 @@ Output files
 
 Besides ``output.txt``, a run writes into the case folder ``input_check.txt`` (the flags and the values actually read, to check that the inputs were interpreted as intended), ``overview.txt`` (the model and reference selected for each phenomenon) and ``execution.txt`` (run information).
 
-If you experience any issues with these files, please contact the main developers (D. Pizzocri, G. Zullo) for support.
+For questions or problems with the input files, open an issue on the `GitHub issue tracker <https://github.com/sciantix/sciantix-official/issues>`_.
