@@ -70,7 +70,7 @@ void Simulation::FiveMetalParticles()
     const double metallic_fraction = std::max(1.0 - mo_fraction * mo_oxide_fraction, 0.0);
 
     // Irradiation-induced re-solution of the intra1 and intra2 particles: FMP shrinkage of Sakib et al.
-    // (R 0.91 -> 0.80 between 0.30 and 1.75 dpa, n ~ R^3, about 1 dpa/day), 
+    // (R 0.91 -> 0.80 between 0.30 and 1.75 dpa, n ~ R^3, about 1 dpa/day),
     // scaled with the fission rate (reference 1.48e19 fiss/m3 s)
     const double k_res = 3.085078e-6 * (history_variable["Fission rate"].getFinalValue() / 1.48e19);  // (1/s)
 
@@ -106,9 +106,9 @@ void Simulation::FiveMetalParticles()
     //   HighBurnupStructureFormation (Veshchunov & Shestak 2009, burnup in MWd/kgHM)
     // - areal density 1/lambda^2 on the boundary area 3/(2a) per unit volume for gb
     const double sites_disl = sciantix_variable["Dislocation density"].getFinalValue() / lambda;  // (1/m3)
-    const double sites_1  = phi_1 * sites_disl;
-    const double sites_2  = phi_2 * sites_disl;
-    const double sites_gb = (a > 0.0) ? 3.0 / (2.0 * a) / (lambda * lambda) : 0.0;
+    const double sites_1    = phi_1 * sites_disl;
+    const double sites_2    = phi_2 * sites_disl;
+    const double sites_gb   = (a > 0.0) ? 3.0 / (2.0 * a) / (lambda * lambda) : 0.0;
 
     // Particle radius from the metallic part of the inventory
     auto radius = [&](double atoms, double particles)
@@ -134,9 +134,9 @@ void Simulation::FiveMetalParticles()
     //   The exact steady fluxes at its two faces are reproduced with one concentration c_2: diffusion over
     //   L = tanh(theta/2) / kappa_2 from each face to c_2, capture k_2 sinh(theta)/theta at c_2.
     //   c_2 is the mean concentration of the layer only for theta -> 0.
-    //   Metal produced or re-dissolved in intra2 (steady solution, zero at both faces): a share f = tanh(theta/2)/theta reaches each
-    //   face directly, 1 - 2f is captured by the intra2 particles; the share reaching intra1 splits between intra1
-    //   (w_1) and c_2 (1 - w_1) as the two resistances in series.
+    //   Metal produced or re-dissolved in intra2 (steady solution, zero at both faces): a share f = tanh(theta/2)/theta
+    //   reaches each face directly, 1 - 2f is captured by the intra2 particles; the share reaching intra1 splits
+    //   between intra1 (w_1) and c_2 (1 - w_1) as the two resistances in series.
     // Each length L has the resistance a L / (3 D) per unit volume: K_12 = D / (1/k_GB^2 + a L/3), K_23 = 3 D / (a L).
     double K_12 = 0.0, K_23 = 0.0, f_face = 0.5, w_1 = 0.0;
     if (a > 0.0)
@@ -159,7 +159,7 @@ void Simulation::FiveMetalParticles()
         const double kappa_2 = std::sqrt(4.0 * M_PI * (N2_old / phi_2) * R2_old);
         const double theta   = kappa_2 * delta;
         // effective diffusion length from each face to c_2; delta/2 in the limit of no particles
-        const double L       = (theta > 1.0e-3) ? std::tanh(0.5 * theta) / kappa_2 : 0.5 * delta;
+        const double L = (theta > 1.0e-3) ? std::tanh(0.5 * theta) / kappa_2 : 0.5 * delta;
         if (theta > 1.0e-3)
         {
             k_2 *= std::sinh(theta) / theta;
@@ -224,27 +224,49 @@ void Simulation::FiveMetalParticles()
     const double N2  = nucleate(nucleation(c_2), sites_2, N2_old, C_m2_old + q_2, mass_2);
     const double Ngb = nucleate(nucleation(c_2), sites_gb, Ngb_old, C_gb_old, mass_gb);
 
-    // Growth J = k (c - C_eq), switched on in each zone if c > C_eq after production and nucleation; dissolution only by re-solution. Implicit 5x5 balance, X = (C_m1, C_m2, C_p1, C_p2, C_gb), P_1 + q_1 + q_2 + q_p2 + q_gb = P_1 + P_2:
+    // Growth J = k (c - C_eq), switched on in each zone if c > C_eq after production and nucleation; dissolution only
+    // by re-solution. Implicit 5x5 balance, X = (C_m1, C_m2, C_p1, C_p2, C_gb), P_1 + q_1 + q_2 + q_p2 + q_gb = P_1 +
+    // P_2:
     //   dC_m1/dt = P_1 + q_1 - k_1 (c_1 - C_eq) - K_12 (c_1 - c_2) + k_res C_p1 + s_1 R_2
     //   dC_m2/dt = q_2 - (k_2 + K_23) (c_2 - C_eq) + K_12 (c_1 - c_2) + s_2 R_2
     //   dC_p1/dt = k_1 (c_1 - C_eq) - k_res C_p1
     //   dC_p2/dt = q_p2 + k_2 (c_2 - C_eq) - k_res C_p2 + s_p2 R_2
     //   dC_gb/dt = q_gb + K_23 (c_2 - C_eq) + s_gb R_2
     // R_2 = k_res C_p2: re-solution of the intra2 particles, uniform in intra2, shares s of intra2_source.
-    // [FMP, Nov. 2026] The re-solution from the grain boundary is neglected: the metal that reaches the boundary stays in C_gb.
-    // Every column sums to one: the total inventory is conserved.
+    // [FMP, Nov. 2026] The re-solution from the grain boundary is neglected: the metal that reaches the boundary stays
+    // in C_gb. Every column sums to one: the total inventory is conserved.
     const bool   supersaturated_2 = (C_m2_old + q_2 - mass_2) / phi_2 > C_eq;
-    const double g_1  = ((C_m1_old + P_1 + q_1 - mass_1) / phi_1 > C_eq) ? k_1 : 0.0;
-    const double g_2  = supersaturated_2 ? k_2 : 0.0;
-    const double g_gb = supersaturated_2 ? K_23 : 0.0;
-    const auto   s    = intra2_source(supersaturated_2);
+    const double g_1              = ((C_m1_old + P_1 + q_1 - mass_1) / phi_1 > C_eq) ? k_1 : 0.0;
+    const double g_2              = supersaturated_2 ? k_2 : 0.0;
+    const double g_gb             = supersaturated_2 ? K_23 : 0.0;
+    const auto   s                = intra2_source(supersaturated_2);
 
     const double a1 = dt / phi_1, a2 = dt / phi_2, r = k_res * dt;
-    double       A[25] = {1.0 + (g_1 + K_12) * a1, -K_12 * a2,                      -r,      -r * s[0],           0.0,
-                          -K_12 * a1,              1.0 + (g_2 + g_gb + K_12) * a2, 0.0,     -r * s[1],           0.0,
-                          -g_1 * a1,               0.0,                            1.0 + r, 0.0,                 0.0,
-                          0.0,                     -g_2 * a2,                      0.0,     1.0 + r - r * s[2],  0.0,
-                          0.0,                     -g_gb * a2,                     0.0,     -r * s[3],           1.0};
+    double       A[25] = {1.0 + (g_1 + K_12) * a1,
+                          -K_12 * a2,
+                          -r,
+                          -r * s[0],
+                          0.0,
+                          -K_12 * a1,
+                          1.0 + (g_2 + g_gb + K_12) * a2,
+                          0.0,
+                          -r * s[1],
+                          0.0,
+                          -g_1 * a1,
+                          0.0,
+                          1.0 + r,
+                          0.0,
+                          0.0,
+                          0.0,
+                          -g_2 * a2,
+                          0.0,
+                          1.0 + r - r * s[2],
+                          0.0,
+                          0.0,
+                          -g_gb * a2,
+                          0.0,
+                          -r * s[3],
+                          1.0};
     double       X[5]  = {C_m1_old + P_1 + q_1 - mass_1 + g_1 * C_eq * dt,
                           C_m2_old + q_2 - mass_2 + (g_2 + g_gb) * C_eq * dt,
                           C_p1_old + mass_1 - g_1 * C_eq * dt,

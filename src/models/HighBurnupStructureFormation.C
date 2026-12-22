@@ -130,10 +130,10 @@ void Simulation::HighBurnupStructureFormation()
             double A_inf     = rho_d_A_inf;
             double Tc        = rho_d_Tc;
             double dT        = rho_d_dT;
-            double rho_crit  = 6.0e14;    // (m^-2) HBS nucleation threshold (Veshchunov 2009)
-            double rho_scale = 1.0e15;    // (m^-2) normalization so that xi is dimensionless and O(1)
-            double K_rho     = 2.597;     // (-) KJMA(rho) prefactor, fit on PIE (Zullo 2026)
-            double gamma_rho = 1.104;     // (-) KJMA(rho) exponent, fit on PIE (Zullo 2026)
+            double rho_crit  = 6.0e14;  // (m^-2) HBS nucleation threshold (Veshchunov 2009)
+            double rho_scale = 1.0e15;  // (m^-2) normalization so that xi is dimensionless and O(1)
+            double K_rho     = 2.597;   // (-) KJMA(rho) prefactor, fit on PIE (Zullo 2026)
+            double gamma_rho = 1.104;   // (-) KJMA(rho) exponent, fit on PIE (Zullo 2026)
 
             parameter.push_back(A_fit);
             parameter.push_back(n_fit);
