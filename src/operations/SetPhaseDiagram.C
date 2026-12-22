@@ -187,7 +187,7 @@ void Simulation::SetPhaseDiagram()
     // [FMP, Nov. 2026]: FMP oxygen balance (UO2, Kleykamp, standalone). The excess oxygen E = x M + O_ox (M heavy metal,
     // O_ox oxygen in the Mo oxides of the particles) is shared between the fuel and the Mo of the particles, Mo_p. If E
     // < 2 Mo_p the Mo/MoO2 equilibrium buffers the fuel: OC is solved with the metal of all the particles and the oxygen
-    // E, and x follows from its oxygen potential (Blackburn Otherwise all the Mo is MoO2 and the fuel takes the rest.
+    // E, and x follows from its oxygen potential (Blackburn). Otherwise all the Mo is MoO2 and the fuel takes the rest.
     double heavy_metal = 0.0, excess_oxygen = 0.0, mo_particles = 0.0;
 #if !defined(COUPLING_TU)
     if (fmp_active && (int)input_variable["iStoichiometryDeviation"].getValue() == 7 &&
@@ -201,11 +201,15 @@ void Simulation::SetPhaseDiagram()
         mo_particles = OCUtilsCoupling::fmpInventoryInParticles("Mo", sciantix_variable, sciantix_system);
     }
 #endif
-    const bool   closed_oxygen = mo_particles > 0.0 && excess_oxygen > 0.0 && excess_oxygen < 2.0 * mo_particles;
-    const double oxygen_gb     = closed_oxygen ? excess_oxygen / avogadro_number : -1.0;
+    const bool closed_oxygen_gb = mo_particles > 0.0 && excess_oxygen > 0.0 && excess_oxygen < 2.0 * mo_particles;
 
     for (const PhaseDiagramLocation location_case : {PhaseDiagramLocation::Matrix, PhaseDiagramLocation::GrainBoundary})
     {
+        // [FMP, Nov. 2026]: the FMP oxygen balance applies only to the grain-boundary equilibrium
+        const bool   at_grain_boundary = location_case == PhaseDiagramLocation::GrainBoundary;
+        const bool   closed_oxygen     = closed_oxygen_gb && at_grain_boundary;
+        const double oxygen_gb         = closed_oxygen ? excess_oxygen / avogadro_number : -1.0;
+
         const ThermochemistryPhaseSettings* location_settings = nullptr;
         std::string                         location;
         std::vector<OCSolver>               solvers;
@@ -375,8 +379,9 @@ void Simulation::SetPhaseDiagram()
                                                                fmp_active);  // [FMP, Nov. 2026]
 
                 // [FMP, Nov. 2026]: FMP oxygen balance, new stoichiometry of the fuel
-                if (heavy_metal > 0.0 && ((closed_oxygen && solved && output_data.components.count("O")) ||
-                                          (!closed_oxygen && excess_oxygen >= 2.0 * mo_particles)))
+                if (at_grain_boundary && heavy_metal > 0.0 &&
+                    ((closed_oxygen && solved && output_data.components.count("O")) ||
+                     (!closed_oxygen && excess_oxygen >= 2.0 * mo_particles)))
                 {
                     double x = (excess_oxygen - 2.0 * mo_particles) / heavy_metal;  // all the Mo in MoO2
                     if (closed_oxygen)  // Mo/MoO2 buffer: oxygen potential from OC (O2 at 1 bar), Blackburn (1 atm)

@@ -1,5 +1,5 @@
 # Buck et al., J. Nucl. Mater. 461 (2015) 236-243, Fig. 6, ATM-109 (nitric acid dissolution residue).
-# Cumulative number distribution of the particle volume. Approximate digitization (EC November 2026):
+# Cumulative number distribution of the particle volume. Approximate digitization [FMP, Nov. 2026]:
 # marker pixels binned every 0.4 in ln V, bin mean of ln V and median of the cumulative fraction.
 # ln_particle_volume_nm3 cumulative_fraction
 0.298 0.002

@@ -1,4 +1,4 @@
-# Buck et al., J. Nucl. Mater. 461 (2015) 236-243 (EC November 2026).
+# Buck et al., J. Nucl. Mater. 461 (2015) 236-243 [FMP, Nov. 2026].
 # ATM-109, Quad Cities I BWR, GE UO2, 3.0% U-235, initial grain size 30 um, specimens maximum burnup 70.80 GWd/MTU.
 # Metallic particles recovered from dissolution residues (no radial information, pellet-averaged population).
 # key value unit

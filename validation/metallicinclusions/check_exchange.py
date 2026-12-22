@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check of the grain-boundary sink strength used in the exchange term of the FMP model (EC November 2026).
+"""Check of the grain-boundary sink strength used in the exchange term of the FMP model [FMP, Nov. 2026].
 
 Problem (README, "Exchange between the zones"): quasi-steady diffusion in a spherical grain of radius a with uniform
 production P and the intragranular particles as uniform sinks of strength k1^2, zero concentration at r = a:

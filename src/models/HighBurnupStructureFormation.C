@@ -16,8 +16,35 @@
 
 #include "Simulation.h"
 
+namespace
+{
+    // Dislocation density of Veshchunov & Shestak, J. Nucl. Mater. 384 (2009) 12-18, Fig. 4, as a function of the
+    // local burnup (MWd/kgHM) and temperature (K):
+    //   rho_d(bu, T) = A * bu^n * [A_inf + (1 - A_inf) / (1 + exp((T - Tc)/dT))]
+    // [FMP, Nov. 2026]: shared by option 3 and by the five metal particles (FMP) model
+    constexpr double rho_d_A     = 6.545e12;  // (m^-2) / (MWd/kgHM)^n prefactor
+    constexpr double rho_d_n     = 1.151;     // burnup exponent
+    constexpr double rho_d_A_inf = 0.608;     // high-T plateau of temperature factor
+    constexpr double rho_d_Tc    = 1109.0;    // (K) sigmoid centre
+    constexpr double rho_d_dT    = 25.8;      // (K) sigmoid width
+
+    double dislocationDensity(double bu_HM, double T)
+    {
+        if (bu_HM <= 0.0)
+            return 0.0;
+        const double temperature_factor = rho_d_A_inf + (1.0 - rho_d_A_inf) / (1.0 + exp((T - rho_d_Tc) / rho_d_dT));
+        return rho_d_A * pow(bu_HM, rho_d_n) * temperature_factor;
+    }
+}  // namespace
+
 void Simulation::HighBurnupStructureFormation()
 {
+    // [FMP, Nov. 2026]: the FMP model takes the dislocation density of option 3 also with the other options
+    if ((int)input_variable["iFMP"].getValue() == 1 &&
+        int(input_variable["iHighBurnupStructureFormation"].getValue()) != 3)
+        sciantix_variable["Dislocation density"].setFinalValue(dislocationDensity(
+            sciantix_variable["Burnup"].getFinalValue() / 0.8814, history_variable["Temperature"].getFinalValue()));
+
     if (!int(input_variable["iHighBurnupStructureFormation"].getValue()))
         return;
 
@@ -98,11 +125,11 @@ void Simulation::HighBurnupStructureFormation()
             reference +=
                 ": dislocation-density KJMA, Veshchunov & Shestak J. Nucl. Mater. 384 (2009) 12-18; fit Zullo (2026)";
 
-            double A_fit     = 6.545e12;  // (m^-2) / (MWd/kgHM)^n prefactor
-            double n_fit     = 1.151;     // burnup exponent
-            double A_inf     = 0.608;     // high-T plateau of temperature factor
-            double Tc        = 1109.0;    // (K) sigmoid centre
-            double dT        = 25.8;      // (K) sigmoid width
+            double A_fit     = rho_d_A;  // dislocationDensity() above
+            double n_fit     = rho_d_n;
+            double A_inf     = rho_d_A_inf;
+            double Tc        = rho_d_Tc;
+            double dT        = rho_d_dT;
             double rho_crit  = 6.0e14;    // (m^-2) HBS nucleation threshold (Veshchunov 2009)
             double rho_scale = 1.0e15;    // (m^-2) normalization so that xi is dimensionless and O(1)
             double K_rho     = 2.597;     // (-) KJMA(rho) prefactor, fit on PIE (Zullo 2026)
@@ -180,11 +207,6 @@ void Simulation::HighBurnupStructureFormation()
         // assuming T = 900 K at the rim positions of the reported samples.
         // See Zullo (2026). The monotonic lock below preserves the
         // irreversibility of HBS across timesteps.
-        double A_fit     = model["High-burnup structure formation"].getParameter().at(0);
-        double n_fit     = model["High-burnup structure formation"].getParameter().at(1);
-        double A_inf     = model["High-burnup structure formation"].getParameter().at(2);
-        double Tc        = model["High-burnup structure formation"].getParameter().at(3);
-        double dT        = model["High-burnup structure formation"].getParameter().at(4);
         double rho_crit  = model["High-burnup structure formation"].getParameter().at(5);
         double rho_scale = model["High-burnup structure formation"].getParameter().at(6);
         double K_rho     = model["High-burnup structure formation"].getParameter().at(7);
@@ -193,12 +215,7 @@ void Simulation::HighBurnupStructureFormation()
         double bu_local_HM = sciantix_variable["Burnup"].getFinalValue() / 0.8814;
         double T           = history_variable["Temperature"].getFinalValue();
 
-        double rho_d = 0.0;
-        if (bu_local_HM > 0.0)
-        {
-            double temp_factor = A_inf + (1.0 - A_inf) / (1.0 + exp((T - Tc) / dT));
-            rho_d              = A_fit * pow(bu_local_HM, n_fit) * temp_factor;
-        }
+        double rho_d = dislocationDensity(bu_local_HM, T);
 
         double xi        = std::max((rho_d - rho_crit) / rho_scale, 0.0);
         double f_instant = 1.0 - std::exp(-K_rho * std::pow(xi, gamma_rho));

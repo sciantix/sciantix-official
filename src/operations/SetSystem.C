@@ -39,7 +39,7 @@ void Simulation::setSystem()
             sciantix_system.push(Kr85m_in_UO2(
                 matrices, gas_fp, input_variable, sciantix_variable, history_variable, scaling_factors, sourcesinput));
 #endif
-            // EC November 2026: Mo, Tc, Ru, Rh, Pd in UO2 (LWR yields) for the five metal particles (FMP) model
+            // [FMP, Nov. 2026]: Mo, Tc, Ru, Rh, Pd in UO2 (LWR yields) for the five metal particles (FMP) model
             if ((int)input_variable["iFMP"].getValue() == 1)
             {
                 for (const auto& element : {"Mo", "Tc", "Ru", "Rh", "Pd"})
@@ -885,7 +885,7 @@ System MetallicFP_in_UO2(const std::string&               element,
     system_.setVolumeInLattice(matrices["UO2"].getSchottkyVolume());
     system_.setHenryConstant(0.0);
     system_.setProductionRate(1, history_variable, input_variable, sciantix_variable, scaling_factors);
-    // EC November 2026: metal diffusivity for the FMP growth, Turnbull et al. (1988) as for Xe (no Mo data)
+    // [FMP, Nov. 2026]: metal diffusivity for the FMP growth, Turnbull et al. (1988) as for Xe (no Mo data)
     system_.setFissionProductDiffusivity(1, sciantix_variable, history_variable, scaling_factors, matrices);
     return system_;
 }

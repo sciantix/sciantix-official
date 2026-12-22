@@ -24,7 +24,7 @@ side of the boundary): intra2 and gb particles together on the strip volume phi_
 J = mean |ln(model/exp)| over R and A of the two images at the four positions (16 observables). Nothing is fitted
 on these data: J is a validation metric.
 
-EC November 2026: translated to English, FMP naming, radius read from the new output columns, new figures
+[FMP, Nov. 2026]: translated to English, FMP naming, radius read from the new output columns, new figures
 (Buck et al. 2015 validation, inventory partition, elements, thermochemistry), three-zone model and oxygen
 balance, TEM data used for validation only, one colour per zone and clearer labels.
 """

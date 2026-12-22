@@ -1504,7 +1504,7 @@ namespace OCUtilsCoupling
                     std::cerr << "Warning: Failed to set OpenCalphad oxygen gas reference state" << std::endl;
 #endif
 
-                // EC November 2026: closed_oxygen (FMP oxygen balance), oxygen amount given as in the TU coupling
+                // [FMP, Nov. 2026]: closed_oxygen (FMP oxygen balance), oxygen amount given as in the TU coupling
                 std::map<std::string, double> components_map;
                 for (const auto& comp : components)
                 {

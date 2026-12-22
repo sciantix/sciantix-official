@@ -2,16 +2,16 @@
 
 Model and validation of the five metal particles (Mo-Tc-Ru-Rh-Pd precipitates, `iFMP = 1`,
 `src/models/FiveMetalParticles.C`). Model of V. Bellani (thesis 2026); port to SCIANTIX 2.5, three-zone model
-and literature parameters by E. Cappellari, marked **EC November 2026** below and in the code.
+and literature parameters by E. Cappellari, marked **[FMP, Nov. 2026]** below and in the code.
 
 The model has three zones: **intra1** (grain interior), **intra2** (near-boundary zone, 100 nm on each side of
 the grain boundaries) and **gb** (the grain boundary, a perfect sink, with its particles). The sinks of the
 dissolved metal are the particles of each zone and the grain boundary itself. All parameters come from the
 literature; the TEM data of the four radial positions are used only for validation.
 
-## Changes with respect to the model of V. Bellani (EC November 2026)
+## Changes with respect to the model of V. Bellani [FMP, Nov. 2026]
 
-| Item | V. Bellani | EC November 2026 |
+| Item | V. Bellani | [FMP, Nov. 2026] |
 |---|---|---|
 | Name, switch | 5MP / MFP, `iFMP` and `iCm` | FMP, `iFMP` only |
 | Parameters | 9 scaling factors `sf_mfp_*` (`input_scaling_factors.txt`) | values written in the code |
@@ -38,7 +38,7 @@ production composition x_X.
 
 ### Production
 
-**EC November 2026**: the production is the sum of the five element systems `X in UO2` (`SetSystem.C`),
+**[FMP, Nov. 2026]**: the production is the sum of the five element systems `X in UO2` (`SetSystem.C`),
 
 $$ \frac{dC_{\mathrm{FMP}}}{dt} = \sum_X y_X F, \qquad X = \mathrm{Mo, Tc, Ru, Rh, Pd}, $$
 
@@ -49,7 +49,7 @@ total 0.5666 at/fiss. The particle composition is $x_X = C_X^{\mathrm{produced}}
 
 $$ \sum_X C_X^{\mathrm{produced}} = C_{m1} + C_{m2} + C_{p1} + C_{p2} + C_{gb}. $$
 
-### Zones (EC November 2026)
+### Zones [FMP, Nov. 2026]
 
 For a spherical grain of radius a, intra2 is the shell of thickness delta inside the grain, so that each
 boundary has a layer delta on both sides:
@@ -75,7 +75,7 @@ $$ S_1 = \frac{c_1}{C_{\mathrm{eq}}}, \qquad S_2 = S_{gb} = \frac{c_2}{C_{\mathr
 
 the gb particles nucleate from the metal arriving from intra2.
 
-### Nucleation (CNT, EC November 2026)
+### Nucleation (CNT, [FMP, Nov. 2026])
 
 Per site (Kashchiev), $\Delta\mu = k_B T \ln S > 0$:
 
@@ -86,7 +86,7 @@ $$ \nu = Z \beta^* \exp\left(-\frac{\Delta G^*}{k_B T}\right), \qquad \beta^* = 
 Z = \frac{1}{n^*}\sqrt{\frac{\Delta G^*}{3\pi k_B T}}, $$
 
 with c the local concentration of the zone. The nucleus is a sphere in intra1, intra2 and on the boundary
-(**EC November 2026**: no lens factor at the boundary. Lens-shaped FMP are not observed, and with the lens,
+(**[FMP, Nov. 2026]**: no lens factor at the boundary. Lens-shaped FMP are not observed, and with the lens,
 $\Phi_{gb}$ = 0.37 from the UO2 $\gamma_s$ and $\theta_b$, J is 1.114 instead of 1.112 with sites $f_d \rho_d/\lambda$: practically all the gb sites
 nucleate with either shape). In the form of V. Bellani, $\Delta G^* = B / (T^2 \ln^2 S)$ with
 $B = 16\pi\gamma^3\Omega^2 / (3 k_B^2)$ = 1.14e8 eV K2.
@@ -98,8 +98,9 @@ N_{\mathrm{site},2} = \phi_2 \frac{\rho_d}{\lambda}, \qquad N_{\mathrm{site},gb}
 
 $$ \rho_d = 6.545\times10^{12}\, b^{1.151} f_T, \qquad f_T = 0.608 + \frac{1 - 0.608}{1 + \exp[(T - 1109)/25.8]}, $$
 
-with b the burnup (MWd/kgUO2, Veshchunov and Shestak 2009), lambda = 15 nm and 3/(2a) the boundary area per
-unit volume. **EC November 2026**: no bubble sites (V. Bellani: $f_d \rho_d/\lambda + f_b N_b$, $f_d$ = 0.67,
+with b the burnup in MWd/kgHM (Veshchunov and Shestak 2009; **[FMP, Dec. 2026]**: the correlation and the
+"Dislocation density" variable of `HighBurnupStructureFormation.C`, option 3, shared with the HBS model), lambda = 15 nm and 3/(2a) the boundary area per
+unit volume. **[FMP, Nov. 2026]**: no bubble sites (V. Bellani: $f_d \rho_d/\lambda + f_b N_b$, $f_d$ = 0.67,
 $f_b$ = 0.33). The TEM shows the bubble/precipitate pairs at the end of irradiation, not which of the two formed
 first, so the bubbles are not counted as sites; the near-boundary zone has no nanometric bubbles (Angleraud 2024).
 Without bubble sites the weight $f_d$ has no role (it would only rescale lambda), and every dislocation site counts
@@ -119,12 +120,12 @@ $C_{gb}$, which stays in the gb inventory.
 $$ k_j = 4\pi D N_j R_j, \qquad j = 1, 2, gb, $$
 
 diffusion-limited growth (Ham) with D the single-atom diffusivity of Turnbull et al. (1988),
-$D = D_1 + D_2 + D_3$ (thermal, irradiation-enhanced, athermal), the same in all zones (**EC November 2026**;
+$D = D_1 + D_2 + D_3$ (thermal, irradiation-enhanced, athermal), the same in all zones (**[FMP, Nov. 2026]**;
 V. Bellani: $k_0 \exp(-\Delta G / k_B T)$, $k_0$ fitted). Coefficients from the state at the beginning of the
 time step. Growth is active in a zone only if $c_k > C_{\mathrm{eq}}$ after production and nucleation; there is no
 thermal dissolution.
 
-### Exchange between the zones (EC November 2026)
+### Exchange between the zones [FMP, Nov. 2026]
 
 The sinks are the particles of each zone and the grain boundary, a perfect sink at $C_{\mathrm{eq}}$. The three
 zones form a chain intra1 - intra2 - boundary, with the interface area 3/a per unit volume between them.
@@ -138,7 +139,7 @@ F = \frac{3}{z}\left(\coth z - \frac{1}{z}\right), \qquad z = k_1 a, $$
 
 with $k_1^2 = 4\pi (N_1/\phi_1) R_1$ and L the length of half of intra2 (below). Derivation: for quasi-steady
 diffusion in a grain of radius a with uniform
-source S and uniform sinks $k_1^2$, and $u = c - c_i$ with $c_i$ the concentration at r = a,
+source S and uniform sinks $k_1^2$, with $u = c - C_{\mathrm{eq}}$ and first $u = 0$ at r = a,
 
 $$ D \frac{1}{r^2}\frac{d}{dr}\left(r^2 \frac{du}{dr}\right) - D k_1^2 u + S = 0, \quad u(a) = 0
 \quad\Rightarrow\quad u(r) = \frac{S}{D k_1^2}\left[1 - \frac{a \sinh(k_1 r)}{r \sinh(k_1 a)}\right],
@@ -146,7 +147,9 @@ $$ D \frac{1}{r^2}\frac{d}{dr}\left(r^2 \frac{du}{dr}\right) - D k_1^2 u + S = 0
 
 The source goes to the particles or across r = a, $S = D (k_1^2 + k_{\mathrm{GB}}^2) \bar u$, which gives
 $k_{\mathrm{GB}}^2 = k_1^2 F / (1 - F)$, independent of S; F is the fraction of the metal produced in intra1 that
-reaches the interface, $1 - F$ is captured by the intra1 particles. Limits: $15/a^2$ without particles (Booth
+reaches the interface, $1 - F$ is captured by the intra1 particles. The problem is linear, so with the edge at
+$c_i \ne C_{\mathrm{eq}}$ the flux through it is still $D k_{\mathrm{GB}}^2 (c_1 - c_i)$ per unit volume
+(`derive_transport.py`, step 2). Limits: $15/a^2$ without particles (Booth
 sphere, $\bar u = S a^2 / 15 D$), $3 k_1 / a$ when the particles dominate (only the metal produced within about
 $1/k_1$ of the interface reaches it). The max in the code avoids the cancellation in $1 - F$ at small z. In
 Fick form, $K_{12} = (3/a) D / (L_1 + L)$ with $L_1 = 3/(a k_{\mathrm{GB}}^2)$: $L_1$ = a/5 without particles,
@@ -162,8 +165,24 @@ the sink of intra2 in the middle:
 $$ L = \frac{\tanh(\theta/2)}{\kappa_2}, \qquad k_2^{\mathrm{eff}} = k_2 \frac{\sinh\theta}{\theta}, \qquad
 k_2 = 4\pi D N_2 R_2, $$
 
-which tend to $\delta/2$ and $k_2$ for $\theta \to 0$ (well-mixed layer). The correction matters at high burnup:
-$\theta$ = 0.2 at 5, 2 at 20 and 4.4 at 54.1 MWd/kgUO2 (r000).
+which tend to $\delta/2$ and $k_2$ for $\theta \to 0$ (well-mixed layer). With these two values the fluxes at
+the two faces of the layer are the exact ones for any $\theta$; $c_2$ is the mean concentration of the layer
+only for $\theta \to 0$.
+
+**Sources inside intra2** (production $\phi_2 P$ and re-solution of the intra2 particles $k_{\mathrm{res}} C_{p2}$).
+A uniform source in the layer, with zero concentration at both faces, sends the share
+
+$$ f = \frac{\tanh(\theta/2)}{\theta} $$
+
+out of each face and $1 - 2f$ to the intra2 particles ($f \to 1/2$ for $\theta \to 0$). The model adds these
+shares directly: $f$ to $C_{gb}$, $1 - 2f$ to $C_{p2}$, and $f$ to the interface with intra1, where it splits
+between $C_{m1}$ ($w_1$) and $C_{m2}$ ($1 - w_1$) as the two resistances in series:
+
+$$ w_1 = \frac{a L / 3}{1/k_{\mathrm{GB}}^2 + a L / 3}. $$
+
+When intra2 is not supersaturated the whole source goes to $C_{m2}$. Putting the source on the node $c_2$
+instead (as before) is correct only for $\theta \to 0$: at $\theta$ = 4.66 the intra2 particles would capture
+96% of it instead of 58%.
 
 **intra2 -> gb**: diffusion over the half of intra2 next to the boundary, flux $K_{23}(c_2 - C_{\mathrm{eq}})$, into
 $C_{gb}$:
@@ -172,25 +191,29 @@ $$ K_{23} = \frac{3}{a} \frac{D}{L} \quad (= 6D/(a\delta) \text{ for } \theta \t
 
 No grain-boundary width or diffusivity is needed.
 
-Approximations: the storage of intra2 and its production are on the middle node of the T; the radius of intra1
-is taken as a instead of $a - \delta$; quasi-steady state at every time step.
+Approximations: quasi-steady state at every time step; the radius of intra1 is taken as a instead of
+$a - \delta$; uniform sinks in a layer a few particle spacings thick. Derivation and comparison with a
+finite-volume solution of the whole grain (within one percentage point): `derive_transport.py`.
 
 ### Re-solution
 
 $$ J_{\mathrm{res},j} = k_{\mathrm{res}} C_{pj}, \qquad k_{\mathrm{res}} = 3.085078\times10^{-6}\ \mathrm{s^{-1}} \, \frac{F}{1.48\times10^{19}\ \mathrm{fiss/(m^3 s)}}, $$
 
 from the FMP shrinkage under ion irradiation of Sakib et al. (2025) (R from 0.91 to 0.80 between 0.30 and
-1.75 dpa, about 1 dpa/day, $n \propto R^3$). The re-solved metal returns to the zone of the particles (intra2
-for gb).
+1.75 dpa, about 1 dpa/day, $n \propto R^3$), for j = 1, 2. The re-solved metal is a uniform source in the zone
+of the particles. **[FMP, Nov. 2026]**: the re-solution from the grain boundary is neglected, the metal that
+reaches the boundary stays in $C_{gb}$.
 
-### Mass balance, implicit 5x5 system (EC November 2026)
+### Mass balance, implicit 5x5 system [FMP, Nov. 2026]
+
+With $S_2 = \phi_2 P + k_{\mathrm{res}} C_{p2}$ the source inside intra2:
 
 $$ \begin{aligned}
-\frac{dC_{m1}}{dt} &= \phi_1 P - k_1 (c_1 - C_{\mathrm{eq}}) - K_{12} (c_1 - c_2) + k_{\mathrm{res}} C_{p1} \\
-\frac{dC_{m2}}{dt} &= \phi_2 P - (k_2^{\mathrm{eff}} + K_{23}) (c_2 - C_{\mathrm{eq}}) + K_{12} (c_1 - c_2) + k_{\mathrm{res}} (C_{p2} + C_{gb}) \\
+\frac{dC_{m1}}{dt} &= \phi_1 P + w_1 f S_2 - k_1 (c_1 - C_{\mathrm{eq}}) - K_{12} (c_1 - c_2) + k_{\mathrm{res}} C_{p1} \\
+\frac{dC_{m2}}{dt} &= (1 - w_1) f S_2 - (k_2^{\mathrm{eff}} + K_{23}) (c_2 - C_{\mathrm{eq}}) + K_{12} (c_1 - c_2) \\
 \frac{dC_{p1}}{dt} &= k_1 (c_1 - C_{\mathrm{eq}}) - k_{\mathrm{res}} C_{p1} \\
-\frac{dC_{p2}}{dt} &= k_2^{\mathrm{eff}} (c_2 - C_{\mathrm{eq}}) - k_{\mathrm{res}} C_{p2} \\
-\frac{dC_{gb}}{dt} &= K_{23} (c_2 - C_{\mathrm{eq}}) - k_{\mathrm{res}} C_{gb}
+\frac{dC_{p2}}{dt} &= (1 - 2f) S_2 + k_2^{\mathrm{eff}} (c_2 - C_{\mathrm{eq}}) - k_{\mathrm{res}} C_{p2} \\
+\frac{dC_{gb}}{dt} &= f S_2 + K_{23} (c_2 - C_{\mathrm{eq}})
 \end{aligned} $$
 
 solved with backward Euler after production and nucleation (`Solver::Laplace`). Every column of the matrix sums
@@ -204,7 +227,7 @@ $$ R_j = \left( \frac{3 \phi_{\mathrm{met}} C_{pj} \Omega}{4\pi N_j} \right)^{1/
 zero while $N_j < 1$ FMP/m3; $\phi_{\mathrm{met}}$ is the metallic part of the inventory (below, 1 without
 thermochemistry).
 
-### Coupling with OpenCalphad at the grain boundary (EC November 2026)
+### Coupling with OpenCalphad at the grain boundary [FMP, Nov. 2026]
 
 With `iThermochimica` active, OpenCalphad at the grain boundary receives, for each metal, the inventory of all the
 particles, $n_X^{\mathrm{OC}} = x_X (C_{p1} + C_{p2} + C_{gb})$ (**[FMP, Nov. 2026]**; before, only $x_X C_{gb}$). The
@@ -216,7 +239,7 @@ phases, $f_{\mathrm{ox}}$ (`Mo in oxide fraction`), which holds for all the part
 $\phi_{\mathrm{met}} = 1 - x_{\mathrm{Mo}} f_{\mathrm{ox}}$. The oxidised Mo stays in the particle inventory. A step
 where OpenCalphad gives no result keeps the previous $f_{\mathrm{ox}}$.
 
-### Oxygen balance between the fuel and the Mo oxides (EC November 2026)
+### Oxygen balance between the fuel and the Mo oxides [FMP, Nov. 2026]
 
 UO2 with `iStoichiometryDeviation = 7` (Kleykamp 1979, x increasing by 0.0013 per % FIMA), standalone SCIANTIX
 (`SetPhaseDiagram.C`). The excess oxygen E (at/m3), released by fission and not taken by the other oxide-forming
@@ -313,26 +336,32 @@ Comparison:
 
 | Case | R intra exp / model (nm) | R strip exp / model (nm) | A intra exp / model (%) | A strip exp / model (%) | R_intra2, R_gb (nm) | Metal dissolved |
 |---|---|---|---|---|---|---|
-| r000 | 7.58 / 4.04 | 14.28 / 5.91 | 1.37 / 6.37 | 7.21 / 26.4 | 10.4, 2.56 | 6.1% |
-| r030 | 3.59 / 3.84 | 11.95 / 5.92 | 0.56 / 6.54 | 3.62 / 27.1 | 10.2, 2.46 | 6.6% |
-| r056 | 3.45 / 3.76 | 5.58 / 6.06 | 3.25 / 8.76 | 1.76 / 36.4 | 10.2, 2.45 | 8.4% |
-| r075 | 3.10 / 4.05 | 6.68 / 6.21 | 2.62 / 4.93 | 0.72 / 20.8 | 10.2, 2.71 | 10.7% |
+| r000 | 7.58 / 3.64 | 14.28 / 20.7 | 1.37 / 4.29 | 7.21 / 11.1 | 2.27, 39.2 | 4.9% |
+| r030 | 3.59 / 3.53 | 11.95 / 17.0 | 0.56 / 4.85 | 3.62 / 12.4 | 2.22, 32.6 | 5.6% |
+| r056 | 3.45 / 3.52 | 5.58 / 13.8 | 3.25 / 7.32 | 1.76 / 18.8 | 2.23, 26.9 | 7.3% |
+| r075 | 3.10 / 3.72 | 6.68 / 14.6 | 2.62 / 3.60 | 0.72 / 11.1 | 2.32, 28.5 | 8.9% |
 
-J = 1.13. Figure: `figures/metallicinclusions_UO2_LWR.png`.
+J = 0.91 (0.92 with the burnup in MWd/kgUO2 in rho_d, 1.13 with the previous transport and re-solution from the
+boundary). Figure:
+`figures/metallicinclusions_UO2_LWR.png`.
 
-- intra1: R within 10% of the TEM value at r/R = 0.30-0.56, 47% too small at the centre and 31% too large at
-  0.75. The density is 2.5-3.0e22 /m3 against 1.5e21-2.2e22 /m3 from the TEM A and R (17 times too high at the
-  centre, 10% at 0.75), so A is 2-12 times too high.
-- Strip: R 5.9-6.2 nm, within 7-9% at r/R = 0.56-0.75 and 2-2.4 times too small at 0-0.30. The density is 15-28 times
-  too high: practically all the gb sites nucleate (1.3-1.5e21 /m3, 1.9-2.2e22 per unit volume of the strip, already
-  8-15 times the TEM value) and stay at 2.5-2.7 nm, and the intra2 particles (10.2-10.4 nm) are 1.7-1.9e22 per unit
-  volume of intra2. A is 3.7-29 times too high.
-- Metal at the end: 48-52% in intra1 particles, 38-43% in intra2 particles (6.7% of the volume), 0.7-0.8% at the
-  boundary, 6-11% dissolved. The boundary drains intra2 and intra1, the intra2 particles capture most of this
-  flux ($\theta$ = 4.7 at the end), and the gb inventory stays small because the re-solution returns it to intra2
-  in about 4 days ($1/k_{\mathrm{res}}$).
-- The radial trend of the TEM data (larger particles at the centre) is not reproduced: the radii depend little
-  on the temperature.
+- intra1: R within 5% of the TEM value at r/R = 0.30-0.56, 52% too small at the centre and 20% too large at
+  0.75. The density is 2.0-2.6e22 /m3 against 1.5e21-2.2e22 /m3 from the TEM A and R (13 times too high at the
+  centre, 10% too low at 0.75), so A is 1.4-9 times too high.
+- Strip: R 14-21 nm, 1.4 times the TEM value at r/R = 0-0.30 and 2.2-2.5 times at 0.56-0.75. The density is
+  1.0-2.8e21 per unit volume of the strip, 0.4-1.9 times the TEM value; A is 1.5-15 times too high. The gb
+  particles are few and large (27-39 nm, 3.2-8.7e19 /m3, 2-6% of the gb sites); the intra2 particles stay at
+  2.2-2.3 nm.
+- Metal at the end: 31-37% in intra1 particles, less than 0.1% in intra2 particles, 55-64% at the boundary,
+  5-9% dissolved. The boundary does not release the metal, and every re-solution of an intra1 particle (every
+  4 days, $1/k_{\mathrm{res}}$) sends about 0.6% of its atoms to the boundary. intra2 lies between two strong
+  sinks and stays almost empty ($\theta$ = 0.4-0.6 at the end).
+- With re-solution from the boundary at $k_{\mathrm{res}}$, spread over intra2, the boundary keeps less than 1%
+  of the metal and R_gb = 4 nm: the TEM data lie between the two limits, closer to no re-solution.
+- The radial trend of the TEM data (larger particles at the centre) is reproduced only by the gb particles.
+- Time step: with 16 times more steps (3.75 h instead of 60 h) the radii of r000 change by 3% at most.
+
+The sensitivity below was computed with a previous version of the model and has not been repeated.
 
 Sensitivity to the only free literature value, gamma (J/m2): J = 1.12 (0.8), 1.11 (1.0), 0.95 (1.2),
 1.22 (1.33), computed with the lens factor at the boundary and sites $f_d \rho_d/\lambda$; the strip radius stays at 4.5-6.3 nm. gamma = 1.33 J/m2 gives the B of V. Bellani (2.67e8 eV K2).
@@ -355,10 +384,10 @@ The paper gives no power or temperature history, so the cases use an **assumed**
 
 | Case | r/R | Temperature (K) | d_intra1 / d_intra2 / d_gb (nm) | Metal dissolved |
 |---|---|---|---|---|
-| `test_FMP_UO2_Buck2015_r035` | 0.354 | 1117 | 9.0 / 25.3 / 5.4 | 5% |
-| `test_FMP_UO2_Buck2015_r061` | 0.612 | 1004 | 8.1 / 24.2 / 4.9 | 7% |
-| `test_FMP_UO2_Buck2015_r079` | 0.791 | 892 | 8.4 / 23.9 / 5.1 | 10% |
-| `test_FMP_UO2_Buck2015_r094` | 0.935 | 779 | 9.1 / 24.0 / 6.0 | 12% |
+| `test_FMP_UO2_Buck2015_r035` | 0.354 | 1117 | 8.6 / 5.5 / 63.8 | 5% |
+| `test_FMP_UO2_Buck2015_r061` | 0.612 | 1004 | 7.9 / 5.1 / 50.7 | 7% |
+| `test_FMP_UO2_Buck2015_r079` | 0.791 | 892 | 8.1 / 5.2 / 50.3 | 9% |
+| `test_FMP_UO2_Buck2015_r094` | 0.935 | 779 | 8.8 / 5.6 / 58.8 | 11% |
 
 The comparison uses the pellet-averaged population (equal ring volumes, the three populations weighted by
 number). Fig. 6 of the paper (cumulative number distribution of the particle volume) was digitized
@@ -368,10 +397,10 @@ number). Fig. 6 of the paper (cumulative number distribution of the particle vol
 |---|---|---|---|
 | Buck et al., carbonate-peroxide | 13 | 50 (reported 43) | 7.07 |
 | Buck et al., nitric acid | 28 | 62 (reported 58) | 9.30 |
-| SCIANTIX | 8.4 | 8.7 | 5.82 |
+| SCIANTIX | 8.1 | 8.3 | 5.69 |
 
-The model particles are 6-7 times too small in number-mean diameter; the intra2 particles (24-25 nm) are close to
-the measured median of the nitric series but are few. The size
+The model particles are 6-7 times too small in number-mean diameter; the gb particles (50-64 nm) have the
+measured mean sizes but are 0.1-0.2% of the particles in number. The size
 distribution is much narrower than the measured one (one size per ring and population) and the large particles
 (100-300 nm) are missing. The particle composition of the model (42Mo-11Tc-25Ru-8Rh-14Pd at.%) is richer in Mo
 than the dissolution residue (20Mo-0.5/5Tc-50/60Ru-10Rh-10Pd). Figure: `figures/buck2015_ATM109.png`.
@@ -386,10 +415,10 @@ or the database is missing.
 
 | Case | mu_O2 (kJ/mol) | x | Mo oxidised | R intra1 with / without OC (nm) | R strip with / without OC (nm) | Steps with an OC result |
 |---|---|---|---|---|---|---|
-| r000 | -375 | 1.3e-5 | 29% | 3.84 / 4.04 | 5.67 / 5.91 | 498 / 501 |
-| r030 | -384 | 6.6e-6 | 29% | 3.64 / 3.84 | 5.68 / 5.92 | 499 / 501 |
-| r056 | -404 | 9.1e-7 | 30% | 3.56 / 3.76 | 5.78 / 6.06 | 499 / 501 |
-| r075 | -427 | 5.4e-8 | 31% | 3.83 / 4.05 | 5.88 / 6.21 | 499 / 501 |
+| r000 | -375 | 1.3e-5 | 29% | 3.44 / 3.64 | 19.6 / 20.7 | 498 / 501 |
+| r030 | -384 | 6.6e-6 | 29% | 3.33 / 3.53 | 16.1 / 17.0 | 498 / 501 |
+| r056 | -404 | 9.1e-7 | 30% | 3.32 / 3.52 | 13.0 / 13.8 | 499 / 501 |
+| r075 | -427 | 5.4e-8 | 30% | 3.51 / 3.72 | 13.8 / 14.6 | 498 / 501 |
 
 At the four positions the fuel is buffered at Mo/MoO2 and x stays far below the Kleykamp value (8.7e-3). The
 OpenCalphad phases at the end are hcp / bcc / MoO2 = 0.66 / 0.19 / 0.15 (r000), 0.67 / 0.18 / 0.15 (r030),
@@ -433,12 +462,15 @@ python3 validation/metallicinclusions/check_exchange.py    # check of K_12, figu
 
 ## Known limits
 
-- Too many particles (J = 1.13), above all in the strip: the gb sites, 1/lambda^2 on the boundary, all nucleate
-  and give alone 8-15 times the TEM density. The radial trend of the TEM data is not reproduced.
+- J = 0.91. The boundary collects 55-64% of the metal (no re-solution from the boundary) and its particles are
+  1.4-2.5 times too large; too many intra1 particles at the centre. The radial trend of the TEM data is
+  reproduced only by the gb particles.
+- $k_{\mathrm{res}}$ (ion irradiation, Sakib et al.) renews every particle in 4 days and drives the transfer to
+  the boundary: with D, the most influential input for the share of the boundary.
 - gamma, D for Mo in UO2 and the nucleation sites (lambda, rho_d) are the weakest inputs: no direct data for the
   metal/UO2 interface and Mo diffusion.
-- intra2 has a fixed thickness (100 nm) and its storage sits on the middle node of the T equivalent; gb has no
-  volume and no grain-boundary diffusion; the gb nucleation uses the supersaturation of intra2.
+- intra2 has a fixed thickness (100 nm), quasi-steady transport and uniform sinks; $c_2$ is a node value, the mean
+  concentration of the layer only for small $\theta$; gb has no volume and no grain-boundary diffusion; the gb nucleation uses the supersaturation of intra2.
 - One mean size per population: the measured size distribution (Buck et al., 10-300 nm) cannot be reproduced.
 - The five metals are one lumped species: the particles have the production composition, apart from the oxidised
   Mo, while the measured particles are poorer in Mo and richer in Ru.

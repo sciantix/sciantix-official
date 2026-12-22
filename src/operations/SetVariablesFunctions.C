@@ -424,7 +424,7 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                          "(1/m2)",
                          Sciantix_variables[205],
                          Sciantix_variables[205],
-                         toOutputHighBurnupStructure),
+                         toOutputHighBurnupStructure || toFMP),  // [FMP, Nov. 2026]
         SciantixVariable("Intragranular similarity ratio", "(/)", Sciantix_variables[64], Sciantix_variables[64], 0),
         SciantixVariable("Gap oxygen partial pressure", "(MPa)", 0.0, 0.0, toOutputStoichiometryDeviation),
         SciantixVariable("Stoichiometry deviation",

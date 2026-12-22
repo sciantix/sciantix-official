@@ -152,6 +152,9 @@ The file contains one integer flag per model. Each flag selects a model option: 
    * - ``iGrainBoundaryResolution``
      - 0 = off; 1 = grain-boundary re-solution as a localized source in the outer shell of the grain. Used only with ``iDiffusionSolver = 4``
      - :ref:`input-nus`
+   * - ``iFMP``
+     - 0 = not considered; 1 = five metal particles (Mo, Tc, Ru, Rh, Pd): nucleation, growth and re-solution of the metallic precipitates in the grain interior, the near-boundary zone and on the grain boundary (under development)
+     - ``validation/metallicinclusions/README.md``
 
 Remarks:
 
