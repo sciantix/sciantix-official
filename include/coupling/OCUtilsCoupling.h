@@ -97,11 +97,11 @@ namespace OCUtilsCoupling
 
     bool fileExists(const std::string& file_path);
 
-    bool writePhaseSublatticeCompositionOutput(const std::string&  file_path,
-                                               double              time_hours,
-                                               const std::string&  location,
-                                               const OCOutputData& output_data,
-                                               double              content_scaling_factor);
+    bool                        writePhaseSublatticeCompositionOutput(const std::string&  file_path,
+                                                                      double              time_hours,
+                                                                      const std::string&  location,
+                                                                      const OCOutputData& output_data,
+                                                                      double              content_scaling_factor);
     // [FMP, Nov. 2026]: inventory of a metallic fission product in all the FMP particles (at/m3)
     double fmpInventoryInParticles(const std::string&               element,
                                    SciantixArray<SciantixVariable>& sciantix_variable,

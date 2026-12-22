@@ -63,7 +63,7 @@ void Simulation::FiveMetalParticles()
     }
     const double mo_fraction = (produced_total > 0.0) ? produced_mo / produced_total : 0.0;
 
-    // Mo oxidised according to OC at the previous time step;
+    // Mo oxidised according to OC at the previous time step (JOGFormation)
     double mo_oxide_fraction = 0.0;
     if ((int)input_variable["iThermochimica"].getValue() != 0)
         mo_oxide_fraction = std::clamp(sciantix_variable["Mo in oxide fraction"].getInitialValue(), 0.0, 1.0);

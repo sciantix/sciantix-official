@@ -1509,7 +1509,7 @@ namespace OCUtilsCoupling
                 for (const auto& comp : components)
                 {
 #if !defined(COUPLING_TU)
-                    if (toUpperCopy(comp.name) == "O" && !closed_oxygen)
+                    if (toUpperCopy(comp.name) == "O" && !closed_oxygen)  // [FMP, Nov. 2026]
                         continue;
 #endif
                     components_map[comp.name] = comp.fraction;

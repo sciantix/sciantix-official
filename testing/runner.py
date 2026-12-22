@@ -62,6 +62,7 @@ REGISTRY = [
     ("chromium", "validation", "chromium", "test_Chromium", (), None),
     ("contact",  "validation", "contact",  "test_CONTACT", (), None),
     ("hbs",      "validation", "hbs",      "test_UO2HBS",  (), None),
+    # [FMP, Nov. 2026]: five metal particles (FMP)
     ("metallicinclusions", "validation", "metallicinclusions", "test_FMP", (), None),
     ("metallicinclusions-oc", "validation", "metallicinclusions/thermochemistry", "test_FMP", ("thermochemistry_output.txt",),
         OCRequirement("skip_group", ("BaMoO_CsMoO_MoPdRhRuTc_merged.TDB",), ())),

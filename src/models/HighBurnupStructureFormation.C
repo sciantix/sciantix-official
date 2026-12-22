@@ -125,7 +125,8 @@ void Simulation::HighBurnupStructureFormation()
             reference +=
                 ": dislocation-density KJMA, Veshchunov & Shestak J. Nucl. Mater. 384 (2009) 12-18; fit Zullo (2026)";
 
-            double A_fit     = rho_d_A;  // dislocationDensity() above
+            // [FMP, Nov. 2026]: rho_d constants moved to dislocationDensity() above (parameters 0-4 unchanged)
+            double A_fit     = rho_d_A;
             double n_fit     = rho_d_n;
             double A_inf     = rho_d_A_inf;
             double Tc        = rho_d_Tc;
@@ -215,6 +216,7 @@ void Simulation::HighBurnupStructureFormation()
         double bu_local_HM = sciantix_variable["Burnup"].getFinalValue() / 0.8814;
         double T           = history_variable["Temperature"].getFinalValue();
 
+        // [FMP, Nov. 2026]: shared with the FMP model; parameters 0-4 of the model are no longer read here
         double rho_d = dislocationDensity(bu_local_HM, T);
 
         double xi        = std::max((rho_d - rho_crit) / rho_scale, 0.0);
