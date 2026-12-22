@@ -30,6 +30,25 @@ literature; the TEM data of the four radial positions are used only for validati
 | TEM data | used to fit k_0 and B | validation only |
 | Grain radius of the TEM cases | 12.3 um | 4.4 um (mean grain size 8.8 um, Angleraud 2024) |
 
+## Changes with respect to `main` (SCIANTIX 2.5) [FMP, Nov. 2026]
+
+Every change to a file of `main` is marked `[FMP, Nov. 2026]` in the code (`#` in Python). With `iFMP = 0` (the
+default, absent from `input_settings.txt`) the behaviour of `main` is unchanged. Listed in the suggested
+review order.
+
+| File | Change |
+|---|---|
+| `src/file_manager/InputReading.C`, `src/coupling/TUSrcCoupling.C`, `src/operations/SetVariablesFunctions.C` (`getInputVariableNames`) | `iFMP`, `Sciantix_options[31]` |
+| `src/operations/SetVariables.C`, `include/operations/SetVariablesFunctions.h`, `src/operations/SetVariablesFunctions.C` | variables 210-222; `X produced` (130-145) and `Dislocation density` (205) written also with `iFMP = 1` |
+| `src/operations/UpdateVariables.C` | 210-222 and `Mo in oxide fraction` (181) kept between time steps |
+| `include/operations/SetSystem.h`, `src/operations/SetSystem.C` | `MetallicFP_in_UO2` (Mo, Tc, Ru, Rh, Pd, LWR yields) for UO2 and UO2HBS; MOX metals also without thermochemistry; Turnbull diffusivity of `Mo in MOX` |
+| `src/models/HighBurnupStructureFormation.C` | $\rho_d$ correlation of option 3 in `dislocationDensity()`, also used with `iFMP = 1` and the other options |
+| `include/classes/Simulation.h`, `src/classes/Simulation.C`, `src/models/FiveMetalParticles.C` (new) | the model |
+| `include/coupling/OCUtilsCoupling.h`, `src/coupling/OCUtilsCoupling.C` | `fmpInventoryInParticles`; OC at the grain boundary with the metal of the particles; closed-oxygen solve with its own records (`_O`) |
+| `src/operations/SetPhaseDiagram.C` | oxygen balance between the fuel and the Mo oxides (grain boundary only, standalone, `iStoichiometryDeviation = 7`) |
+| `src/models/JOGFormation.C` | `Mo in oxide fraction` kept from the previous step when OC gives no Mo |
+| `testing/runner.py`, `docs/source/input_files.rst` | groups `--metallicinclusions(-oc)`; `iFMP` row |
+
 ## Model
 
 All concentrations are per unit fuel volume (at/m3 for the metal, FMP/m3 for the particles); c = C / phi is
@@ -98,13 +117,13 @@ N_{\mathrm{site},2} = \phi_2 \frac{\rho_d}{\lambda}, \qquad N_{\mathrm{site},gb}
 
 $$ \rho_d = 6.545\times10^{12}\, b^{1.151} f_T, \qquad f_T = 0.608 + \frac{1 - 0.608}{1 + \exp[(T - 1109)/25.8]}, $$
 
-with b the burnup in MWd/kgHM (Veshchunov and Shestak 2009; **[FMP, Dec. 2026]**: the correlation and the
+with b the burnup in MWd/kgHM (Veshchunov and Shestak 2009; **[FMP, Nov. 2026]**: the correlation and the
 "Dislocation density" variable of `HighBurnupStructureFormation.C`, option 3, shared with the HBS model), lambda = 15 nm and 3/(2a) the boundary area per
 unit volume. **[FMP, Nov. 2026]**: no bubble sites (V. Bellani: $f_d \rho_d/\lambda + f_b N_b$, $f_d$ = 0.67,
 $f_b$ = 0.33). The TEM shows the bubble/precipitate pairs at the end of irradiation, not which of the two formed
 first, so the bubbles are not counted as sites; the near-boundary zone has no nanometric bubbles (Angleraud 2024).
 Without bubble sites the weight $f_d$ has no role (it would only rescale lambda), and every dislocation site counts
-(J = 1.132, against 1.112 with $f_d \rho_d/\lambda$).
+(J = 1.132, against 1.112 with $f_d \rho_d/\lambda$, both with the previous transport).
 
 Particle number, implicit in time, never decreasing; each nucleus takes $n^*$ atoms, within the metal available:
 
@@ -285,7 +304,9 @@ particles do not overlap), not from a fit of R or A.
 
 ### Order in the time step
 
-`FiveMetalParticles` runs after `FissionProductProduction` and `FissionProductDecay`; with thermochemistry,
+`HighBurnupStructureFormation` gives $\rho_d$ (also when `iHighBurnupStructureFormation` is not 3);
+`FiveMetalParticles` runs after `FissionProductProduction`, `FissionProductDecay` and `GrainBoundarySource`, before
+`IntragranularDiffusion`; with thermochemistry,
 `SetPhaseDiagram` then solves OpenCalphad at the grain boundary with the oxygen balance, and `JOGFormation`
 updates $f_{\mathrm{ox}}$ for the next time step.
 
