@@ -902,7 +902,8 @@ System MetallicFP_in_UO2(const std::string&               element,
 
 // [FMP, Nov. 2026]: Cs in UO2 (LWR), only as a component of the OpenCalphad equilibrium at the grain boundary: no
 // diffusion, the whole production not released is available. Yield: 1.13 Cs atoms every 10 fissions at 97.7 GWd/tM
-// (Spino and Peerani 2008, Table 2), as in thermochemistry/excess_oxygen.py; Rb (0.21) is not in the database.
+// (Spino and Peerani 2008, Table 2), the table of the FMP oxygen balance (SetPhaseDiagram.C); Rb (0.21) is not in
+// the database.
 System Cs_in_UO2(SciantixArray<Matrix>&           matrices,
                  SciantixArray<FissionProducts>&  volatile_fp,
                  SciantixArray<InputVariable>&    input_variable,

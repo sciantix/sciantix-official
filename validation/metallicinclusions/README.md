@@ -169,10 +169,9 @@ $k_{\mathrm{GB}}^2 = k_1^2 F / (1 - F)$, independent of S; F is the fraction of 
 reaches the interface, $1 - F$ is captured by the intra1 particles. The problem is linear, so with the edge at
 $c_i \ne C_{\mathrm{eq}}$ the flux through it is still $k_{\mathrm{GB}}^2 (c_1 - c_i)$ per unit volume of intra1
 (`derive_transport.py`, step 2). Limits: $15/b^2$ without particles (Booth sphere), $3 k_1 / b$ when the particles
-dominate (only the metal produced within about $1/k_1$ of the interface reaches it, 32 nm at r000,
-54.1 MWd/kgUO2). The max in the code avoids the cancellation in $1 - F$ at small z. `check_exchange.py` solves the
-sphere with finite volumes for z = 0.1-135: $k_{\mathrm{GB}}^2$ agrees with the expression within 6e-8
-(`figures/exchange_check.png`).
+dominate (only the metal produced within about $1/k_1$ of the interface reaches it, 33 nm at r000,
+54.1 MWd/kgUO2; profile in `figures/grafici_trasporto_FMP.pdf`, step 2). The max in the code avoids the cancellation
+in $1 - F$ at small z.
 
 **intra2**, the shell, with the intra2 particles as sinks, $\kappa_2^2 = 4\pi (N_2/\phi_2) R_2$,
 $\theta = \kappa_2 \delta$. With $w = r u$ the steady equation $u'' + 2u'/r = \kappa_2^2 u$ becomes
@@ -614,7 +613,6 @@ the recovery record. Removing MU(O) with `tqsetc` is not possible: in `liboctq.F
 python3 -m testing.runner --metallicinclusions             # run + compare with output_gold.txt
 python3 -m testing.runner --metallicinclusions-oc --oc     # needs OpenCalphad
 python3 validation/metallicinclusions/plot.py              # tables and figures in figures/
-python3 validation/metallicinclusions/check_exchange.py    # check of k_GB^2 of intra1, figures/exchange_check.png
 python3 validation/metallicinclusions/derive_transport.py  # derivation of the exchange terms, figures/grafici_trasporto_FMP.pdf
 ```
 
@@ -631,26 +629,9 @@ python3 validation/metallicinclusions/derive_transport.py  # derivation of the e
 
 ## Verification scripts
 
-Two scripts check the exchange terms of block 3 and 4 of `FiveMetalParticles.C` independently of SCIANTIX: they
-do not read any SCIANTIX output and need only numpy, scipy, sympy and matplotlib. They are not part of the test
-groups.
-
-### `check_exchange.py`: sink strength of the interface seen from intra1
-
-Problem: steady diffusion in intra1, a sphere of radius b = 4.3 um (grain radius 4.4 um minus delta), with uniform
-production P, the intra1 particles as uniform sinks $k_1^2$ and c = 0 at r = b. The interface takes what the
-particles do not, so $k_{\mathrm{GB}}^2 = P/(D \bar c) - k_1^2$.
-
-- `kgb2_numerical(k1)`: finite volumes in r, 20000 cells, refined towards the edge for z > 5 (the profile is
-  confined within $1/k_1$ of it); gives $k_{\mathrm{GB}}^2$ from the mean concentration.
-- `kgb2_analytical(k1)`: the expression of the code, $k_1^2 F/(1-F)$.
-- `main()`: compares the two for z = 0.1-135 (135 is z of r000 at 54.1 MWd/kgUO2) and prints $L_1 = 3/(b k_{\mathrm{GB}}^2)$;
-  agreement within 6e-8. `figures/exchange_check.png`: left, the concentration profile without particles and at
-  z = 135 (the metal reaching the interface comes only from the last ~1/k_1 = 32 nm); right, $k_{\mathrm{GB}}^2 b^2$
-  vs z with the limits 15 (Booth) and 3z.
-
-It imports the colours `C` from `plot.py`, so it must be run from this folder or with its path, as in "Run".
-Step 2 of `derive_transport.py` checks the same expression analytically; this script is the numerical check.
+`derive_transport.py` checks the exchange terms of blocks 3 and 4 of `FiveMetalParticles.C` independently of
+SCIANTIX: it does not read any SCIANTIX output and needs only numpy, scipy, sympy and matplotlib. It is not part of
+the test groups.
 
 ### `derive_transport.py`: derivation of the exchange terms (K_12, K_23, k_2^eff, f_1, f_gb, w_1)
 
@@ -713,8 +694,9 @@ discretization error at any grain size; the flat layer underestimated the
 metal of intra2 reaching the boundary, more and more for small grains. In the TEM cases the change was small: J went
 from 0.911 to 0.912, the boundary kept about 1 percentage point less metal and the radii changed by less than 1%.
 
-`make_transport_plots()` then writes eleven figures to `figures/grafici_trasporto_FMP.pdf` (a = 4.4 um unless
-stated): growth rate, F(z), $k_{\mathrm{GB}} b$, shell profiles, face currents, the arms of the T as lengths
+`make_transport_plots()` then writes twelve figures to `figures/grafici_trasporto_FMP.pdf` (a = 4.4 um unless
+stated): growth rate, F(z), $k_{\mathrm{GB}} b$, the dissolved metal in intra1 vs the distance from the interface
+(without particles and at r000, 54.1 MWd/kgUO2: only the last $1/k_1$ = 33 nm feeds the interface), shell profiles, face currents, the arms of the T as lengths
 $L = 3/(a g)$ and $k_2^{\mathrm{eff}}/k_2$ (with the flat-layer value), $u_2$ vs mid-shell and mean, source split
 $f_1$, $f_{gb}$, $K_{12}$, $K_{23}$, $w_1$ vs $\theta$ (z = 10), model vs finite volumes vs $\theta$, and the boundary
 share of the intra2 source vs grain radius for the shell, the flat layer and the finite volumes.

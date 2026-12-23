@@ -413,8 +413,8 @@ def plot_elements():
     ax_p.legend()
 
     # (b) Particle composition (at.%). The FMP inventories are lumped, so the particles have the composition of
-    # the produced five elements; with OpenCalphad the oxidised Mo is removed from the metallic part of all the
-    # particles (same oxygen potential in the whole grain).
+    # the produced five elements; with OpenCalphad the oxidised Mo (share f_ox of all the Mo) is not metal and is
+    # removed from every FMP compartment (same oxygen potential in the whole grain).
     f_ox = float(np.clip(out.get_all("Mo in oxide fraction (/)")[-1], 0, 1)) if oc is not None else 0.0
     share = np.array([out.get_all(f"{e} produced (at/m3)")[-1] / total[-1] for e in ELEMENTS])
     metallic = share.copy()
@@ -480,22 +480,23 @@ def plot_thermochemistry():
         style = dict(color=C[k], ls=LINESTYLES[k], label=f"r/R = {r_over_R:.2f} ({temperature[0]:.0f} K)")
         thin = dict(color=C[k], lw=0.9, alpha=0.6)
 
-        # Oxygen balance: excess oxygen E = x M + O in the Mo oxides (Kleykamp); without the balance the fuel
+        # Oxygen balance: excess oxygen E = x M + O in the Mo oxides (SetPhaseDiagram.C, Spino and Peerani 2008);
+        # without the balance the fuel
         # would keep all of it, x_K = E / M
         x = oc.get_all("Stoichiometry deviation (/)")
         heavy_metal = oc.get_all("U content (mol/m3)") * AVOGADRO
         oxygen_oxides = oc.get_all("FMP oxygen in Mo oxides (at/m3)")
-        x_kleykamp = x + np.divide(oxygen_oxides, heavy_metal, out=np.zeros_like(x), where=heavy_metal > 0)
+        x_excess = x + np.divide(oxygen_oxides, heavy_metal, out=np.zeros_like(x), where=heavy_metal > 0)
 
         mu = oc.get_all("Fuel oxygen potential (KJ/mol)").astype(float).copy()
         mu[mu >= 0.0] = np.nan  # first step, before the oxygen potential is evaluated
         ax_mu.plot(bu, mu, **style)
-        ax_mu.plot(bu, blackburn_potential(x_kleykamp, temperature), **thin)
+        ax_mu.plot(bu, blackburn_potential(x_excess, temperature), **thin)
         ax_x.semilogy(bu, np.where(x > 0, x, np.nan), **style)
-        ax_x.semilogy(bu, np.where(x_kleykamp > 0, x_kleykamp, np.nan), **thin)
+        ax_x.semilogy(bu, np.where(x_excess > 0, x_excess, np.nan), **thin)
         ax_f.plot(bu, oc.get_all("Mo in oxide fraction (/)"), **style)
-        ax_o.plot(bu, 100 * np.divide(oxygen_oxides, x_kleykamp * heavy_metal, out=np.zeros_like(x),
-                                      where=x_kleykamp * heavy_metal > 0), **style)
+        ax_o.plot(bu, 100 * np.divide(oxygen_oxides, x_excess * heavy_metal, out=np.zeros_like(x),
+                                      where=x_excess * heavy_metal > 0), **style)
         ax_rgb.plot(bu, strip_radius(oc) * 1e9, **style)
         ax_rgb.plot(ref.get_all("Burnup (MWd/kgUO2)"), strip_radius(ref) * 1e9, **thin)
         tem = read_exp(os.path.join(DATA_DIR, "inter", f"exp_inter_{name}.txt"))
@@ -505,7 +506,7 @@ def plot_thermochemistry():
     ax_mu.set(ylabel="Oxygen potential (kJ/mol O$_2$)", ylim=(-440, -230), title="(a) Fuel oxygen potential")
     ax_x.set(ylabel="x in UO$_{2+x}$ (-)", ylim=(1e-8, 3e-2), title="(b) Stoichiometry deviation")
     ax_f.set(ylabel="Fraction of Mo in oxides (-)", ylim=(-0.02, 1.02),
-             title="(c) Mo in oxides, all particles (OpenCalphad)")
+             title="(c) Mo in oxides, share of all the Mo (OpenCalphad)")
     ax_o.set(ylabel="Share of the excess O (%)", ylim=(-2, 102), title="(f) Excess oxygen bound in the Mo oxides")
     ax_rgb.set(ylabel="Mean particle radius (nm)", ylim=(0, None),
                title="(e) Near-boundary zone + grain boundary vs TEM")
@@ -515,7 +516,7 @@ def plot_thermochemistry():
     key = lambda thick, thin: [matplotlib.lines.Line2D([], [], color=GRAY, lw=1.8, label=thick),
                                matplotlib.lines.Line2D([], [], color=GRAY, lw=0.9, label=thin)]
     ax_mu.legend(handles=key("with O balance (Mo oxides take O)", "without (all excess O stays in the fuel)"),
-                 loc="center right", fontsize=7)
+                 loc="lower right", fontsize=7)
     ax_x.legend(handles=key("with O balance", "without O balance"), loc="lower left", fontsize=7)
     ax_rgb.legend(handles=key("with OpenCalphad", "without OpenCalphad") + [matplotlib.lines.Line2D(
         [], [], color=GRAY, marker="o", mfc="white", mew=1.3, ls="none", label="TEM, ±1 std of the radii")],
@@ -525,13 +526,16 @@ def plot_thermochemistry():
     # (d) phases of the particles (all zones, calculated at the grain boundary node), centre position
     th = load_case(os.path.join(OC_DIR, "test_FMP_UO2_OC_r000"), "thermochemistry_output")
     oc0 = cases[0][3]
-    phases = [("MOO2", "MoO$_2$"), ("MO4O11", "Mo$_4$O$_{11}$"), ("HCP_A3", "HCP_A3 (metal)"), ("FCC_A1", "FCC_A1 (metal)"),
-              ("BCC_A2", "BCC_A2 (metal)")]
+    # phase, its OpenCalphad names (summed: Cs2MoO4 has two polymorphs), label
+    phases = [("MOO2", ("MOO2",), "MoO$_2$"), ("CS2MOO4", ("CS2MOO4_S1", "CS2MOO4_S2"), "Cs$_2$MoO$_4$"),
+              ("HCP_A3", ("HCP_A3",), "HCP_A3 (metal)"), ("FCC_A1", ("FCC_A1",), "FCC_A1 (metal)"),
+              ("BCC_A2", ("BCC_A2",), "BCC_A2 (metal)")]
     bu_th = np.interp(th.get_all("Time (h)"), oc0.get_all("Time (h)"), oc0.get_all("Burnup (MWd/kgUO2)"))
-    columns = {key: th.get_all(f"{key} (condensed, at grain boundary) (g/m3)") for key, _ in phases
-               if f"{key} (condensed, at grain boundary) (g/m3)" in th.colmap}
+    gb_column = "{} (condensed, at grain boundary) (g/m3)".format
+    columns = {key: sum(th.get_all(gb_column(name)) for name in names if gb_column(name) in th.colmap)
+               for key, names, _ in phases if any(gb_column(name) in th.colmap for name in names)}
     solved = sum(columns.values()) > 0.0  # time steps with an OpenCalphad result at the grain boundary
-    for k, (key, label) in enumerate(phases):
+    for k, (key, _, label) in enumerate(phases):
         if key in columns and np.nanmax(columns[key]) > 0:
             values = np.where(solved, columns[key], np.nan)
             ax_ph.plot(bu_th[solved], values[solved], MARKERS[k], color=C[k], ms=1.6, label=label)
@@ -540,7 +544,7 @@ def plot_thermochemistry():
     ax_ph.set(ylabel="Phase amount (g/m$^3$ of fuel)", title="(d) Phases of the particles at r/R = 0 (converged steps)")
     ax_ph.legend(fontsize=7, markerscale=4, title="Phase", title_fontsize=7)
     fig.suptitle("OpenCalphad coupling: FMP inventory at the grain boundary, oxygen balance between fuel and Mo oxides "
-                 "(UO$_2$, LWR, iStoichiometryDeviation = 7)", fontsize=10)
+                 "(UO$_2$, LWR, excess oxygen of Spino and Peerani 2008)", fontsize=10)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fmp_thermochemistry.png")
 
