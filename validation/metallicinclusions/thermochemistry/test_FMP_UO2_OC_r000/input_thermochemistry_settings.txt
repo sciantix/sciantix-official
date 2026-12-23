@@ -3,7 +3,7 @@ output.phase_sublattice_composition = false
 
 fission_products.module = OPENCALPHAD
 fission_products.database = BaMoO_CsMoO_MoPdRhRuTc_merged.TDB
-fission_products.elements = Mo, O, Pd, Rh, Ru, Tc
+fission_products.elements = Cs, Mo, O, Pd, Rh, Ru, Tc
 fission_products.locations = at grain boundary
 
 matrix.module = NO
