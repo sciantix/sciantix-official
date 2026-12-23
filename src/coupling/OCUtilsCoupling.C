@@ -1261,7 +1261,7 @@ namespace OCUtilsCoupling
                                                      SciantixArray<System>&           sciantix_system,
                                                      double&                          total_content,
                                                      const std::string&               location,
-                                                     double oxygen_content_override)               // [FMP, Nov. 2026]
+                                                     double oxygen_content_override)  // [FMP, Nov. 2026]
     {
         std::vector<InputComponent> components;
         total_content = 0.0;
@@ -1290,8 +1290,8 @@ namespace OCUtilsCoupling
                 component.name    = "O";
                 component.content = std::max(0.0, sciantix_variable["O available content"].getFinalValue());
 
-                // [FMP, Nov. 2026]: oxygen given by the FMP oxygen balance (closed-oxygen calculation, SetPhaseDiagram);
-                // a negative value means no override
+                // [FMP, Nov. 2026]: oxygen given by the FMP oxygen balance (closed-oxygen calculation,
+                // SetPhaseDiagram); a negative value means no override
                 if (oxygen_content_override >= 0.0)
                     component.content = oxygen_content_override;
 

@@ -213,8 +213,8 @@ void Simulation::SetPhaseDiagram()
         heavy_metal =
             (sciantix_variable["U content"].getFinalValue() + sciantix_variable["Pu content"].getFinalValue()) *
             avogadro_number;
-        const double fissions     = sciantix_variable["FIMA"].getFinalValue() / 100.0 *
-                                    (sciantix_variable["U"].getFinalValue() + sciantix_variable["Pu"].getFinalValue());
+        const double fissions = sciantix_variable["FIMA"].getFinalValue() / 100.0 *
+                                (sciantix_variable["U"].getFinalValue() + sciantix_variable["Pu"].getFinalValue());
         excess_oxygen             = excess_oxygen_per_fission * fissions;
         mo_total                  = sciantix_variable["Mo produced"].getFinalValue();
         const double cs_available = std::max(

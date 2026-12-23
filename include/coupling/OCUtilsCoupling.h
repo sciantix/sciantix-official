@@ -107,7 +107,7 @@ namespace OCUtilsCoupling
                                                      SciantixArray<System>&           sciantix_system,
                                                      double&                          total_content,
                                                      const std::string&               location,
-                                                     double oxygen_content_override);              // [FMP, Nov. 2026]
+                                                     double oxygen_content_override);  // [FMP, Nov. 2026]
 
     bool runOpenCalphadCaseOCASI(const std::string&                 database_path,
                                  double                             temperature,
