@@ -257,7 +257,6 @@ void Simulation::SetPhaseDiagram()
                                                                                        sciantix_system,
                                                                                        total_input_content,
                                                                                        location,
-                                                                                       fmp_active,
                                                                                        oxygen_gb);  // [FMP, Nov. 2026]
 
         if (total_input_content <= 0.0 || components.empty())
@@ -375,8 +374,7 @@ void Simulation::SetPhaseDiagram()
                                                                selected_elements,
                                                                total_input_content,
                                                                sciantix_variable,
-                                                               sciantix_system,
-                                                               fmp_active);  // [FMP, Nov. 2026]
+                                                               sciantix_system);
 
                 // [FMP, Nov. 2026]: FMP oxygen balance, new stoichiometry of the fuel
                 if (at_grain_boundary && heavy_metal > 0.0 &&

@@ -1256,35 +1256,11 @@ namespace OCUtilsCoupling
         return output_file.good();
     }
 
-    // [FMP, Nov. 2026]: with the FMP model the metal of all the particles (intra1, intra2, gb), with the production
-    // composition, takes part in the grain-boundary equilibrium. The particles of the three zones have the same 
-    // composition, temperature and O/Mo ratio, so the phase fractions apply to all.
-    double fmpInventoryInParticles(const std::string&               element,
-                                   SciantixArray<SciantixVariable>& sciantix_variable,
-                                   SciantixArray<System>&           sciantix_system)
-    {
-        double produced_total = 0.0;
-        for (auto& system : sciantix_system)
-        {
-            if (system.isMetallicFP() && system.getRestructuredMatrix() == 0)
-                produced_total += sciantix_variable[system.getFissionProductName() + " produced"].getFinalValue();
-        }
-        if (produced_total <= 0.0)
-            return 0.0;
-
-        return sciantix_variable[element + " produced"].getFinalValue() / produced_total *
-               std::max(0.0,
-                        sciantix_variable["FMP in intragranular particles"].getFinalValue() +
-                            sciantix_variable["FMP in near-boundary particles"].getFinalValue() +
-                            sciantix_variable["FMP at grain boundary"].getFinalValue());
-    }
-
     std::vector<InputComponent> buildInputComponents(const std::set<std::string>&     selected_elements,
                                                      SciantixArray<SciantixVariable>& sciantix_variable,
                                                      SciantixArray<System>&           sciantix_system,
                                                      double&                          total_content,
                                                      const std::string&               location,
-                                                     bool                             fmp_active,  // [FMP, Nov. 2026]
                                                      double oxygen_content_override)               // [FMP, Nov. 2026]
     {
         std::vector<InputComponent> components;
@@ -1314,7 +1290,8 @@ namespace OCUtilsCoupling
                 component.name    = "O";
                 component.content = std::max(0.0, sciantix_variable["O available content"].getFinalValue());
 
-                // [FMP, Nov. 2026]: oxygen given by the FMP oxygen balance (closed-oxygen calculation)
+                // [FMP, Nov. 2026]: oxygen given by the FMP oxygen balance (closed-oxygen calculation, SetPhaseDiagram);
+                // a negative value means no override
                 if (oxygen_content_override >= 0.0)
                     component.content = oxygen_content_override;
 
@@ -1345,8 +1322,6 @@ namespace OCUtilsCoupling
                 else if (system.getRestructuredMatrix() == 0 && (system.isMetallicFP() || system.isCeramicFP()))
                 {
                     double atoms_available = sciantix_variable[element_name + " produced"].getFinalValue();
-                    if (fmp_active && system.isMetallicFP())  // [FMP, Nov. 2026]: single inventory with FMP
-                        atoms_available = fmpInventoryInParticles(element_name, sciantix_variable, sciantix_system);
 
                     component.content = std::max(0.0, atoms_available / avogadro_number);
                 }
@@ -1479,7 +1454,8 @@ namespace OCUtilsCoupling
                     return false;
                 }
 
-                // [FMP, Nov. 2026]: separate records for the closed-oxygen calculation.
+                // [FMP, Nov. 2026]: separate records (suffix _O) for the closed-oxygen calculation. A record keeps its
+                // conditions: MU(O) left by an open-oxygen step plus N(O) gives OC error 4144 (too many conditions).
                 const std::string record_name =
                     equilibriumRecordName(location, solve_mode) + (closed_oxygen ? "_O" : "");
                 const bool reuse_existing_record = solve_mode == OpenCalphadSolveMode::SaveReadWarmStart;
@@ -1503,7 +1479,9 @@ namespace OCUtilsCoupling
                     std::cerr << "Warning: Failed to set OpenCalphad oxygen gas reference state" << std::endl;
 #endif
 
-                // [FMP, Nov. 2026]: closed_oxygen (FMP oxygen balance), oxygen amount given as in the TU coupling
+                // [FMP, Nov. 2026]: open oxygen (default, standalone): O is left out of the amounts and its potential
+                // MU(O) is imposed below. Closed oxygen (FMP oxygen balance): the amount of O is given, as in the TU
+                // coupling, and OC returns MU(O).
                 std::map<std::string, double> components_map;
                 for (const auto& comp : components)
                 {
@@ -1907,8 +1885,7 @@ namespace OCUtilsCoupling
                                        const std::set<std::string>&              selected_elements,
                                        double                                    content_scaling_factor,
                                        SciantixArray<SciantixVariable>&          sciantix_variable,
-                                       SciantixArray<System>&                    sciantix_system,
-                                       bool                                      fmp_active)  // [FMP, Nov. 2026]
+                                       SciantixArray<System>&                    sciantix_system)
     {
         const auto gas_phase = solution_phases.find("gas");
 
@@ -1941,8 +1918,6 @@ namespace OCUtilsCoupling
             else if (system.getRestructuredMatrix() == 0 && (system.isMetallicFP() || system.isCeramicFP()))
             {
                 double available = sciantix_variable[element + " produced"].getFinalValue();
-                if (fmp_active && system.isMetallicFP())  // [FMP, Nov. 2026]: single inventory with FMP
-                    available = fmpInventoryInParticles(element, sciantix_variable, sciantix_system);
 
                 const double updated_atoms = std::min(available, gas_moles * avogadro_number);
                 sciantix_variable[element + " in solution"].setFinalValue(updated_atoms);
