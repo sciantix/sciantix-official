@@ -150,60 +150,107 @@ void Simulation::FiveMetalParticles()
     const double k_1 = 4.0 * M_PI * D * N1_old * R1_old;  // (1/s)
     double       k_2 = 4.0 * M_PI * D * N2_old * R2_old;  // (1/s), corrected below for the shell
 
-    // Transport intra1 -> intra2 -> grain boundary 
-    // (derivation and check in validation/metallicinclusions/derive_transport.py).
-    // Sinks: the particles of each zone and the grain boundary, a perfect sink at C_eq. Fluxes per unit volume:
-    //   intra1 -> intra2: K_12 (c_1 - c_2),   intra2 -> gb: K_23 (c_2 - C_eq).
-    // intra1: sphere of radius a with uniform sinks k_1^2 = 4 pi n_1 R_1 (Brailsford and Bullough), z = k_1 a:
-    //   F = 3 (coth z - 1/z) / z reaches the edge, k_GB^2 = k_1^2 F / (1 - F) (15/a^2 for z -> 0, 3 k_1/a for z >> 1).
-    // intra2: flat layer of thickness delta with uniform sinks kappa_2^2 = 4 pi n_2 R_2, theta = kappa_2 delta.
-    //   The exact steady fluxes at its two faces are reproduced with one concentration c_2: diffusion over
-    //   L = tanh(theta/2) / kappa_2 from each face to c_2, capture k_2 sinh(theta)/theta at c_2.
-    //   c_2 is the mean concentration of the layer only for theta -> 0.
-    //   Metal produced or re-dissolved in intra2 (steady solution, zero at both faces): a share f = tanh(theta/2)/theta
-    //   reaches each face directly, 1 - 2f is captured by the intra2 particles; the share reaching intra1 splits
-    //   between intra1 (w_1) and c_2 (1 - w_1) as the two resistances in series.
-    // Each length L has the resistance a L / (3 D) per unit volume: K_12 = D / (1/k_GB^2 + a L/3), K_23 = 3 D / (a L).
-    double K_12 = 0.0, K_23 = 0.0, f_face = 0.5, w_1 = 0.0;
+    // Chain intra1 -> intra2 -> gb, fluxes per unit volume K_12 (c_1 - c_2) and K_23 (c_2 - C_eq), exact steady
+    // solutions in spherical geometry (derive_transport.py). Conductances g below are per unit volume of fuel and per
+    // unit D.
+    // intra1: sphere of radius b = a - delta with uniform sinks k_1^2 = 4 pi n_1 R_1 (Brailsford and Bullough),
+    //   z = k_1 b, F = 3 (coth z - 1/z) / z reaches the edge, k_GB^2 = k_1^2 F / (1 - F) (15/b^2 for z -> 0):
+    //   flux D phi_1 k_GB^2 (c_1 - c_b) from the mean c_1 to the interface value c_b.
+    // intra2: spherical shell b < r < a with uniform sinks kappa_2^2 = 4 pi n_2 R_2, theta = kappa_2 delta.
+    //   Its exact steady fluxes at the two faces are those of a T network: conductance g_b from the interface to one
+    //   concentration c_2, capture y at c_2, conductance g_a from c_2 to the boundary. The pi form of the shell (g_ba
+    //   between the faces, g_b0 and g_a0 from each face to the sinks) is turned into the T by the star-delta rule.
+    //   c_2 is the mean concentration of the shell only for theta -> 0.
+    // gb: the boundary takes metal only through its particles, Ham sink G = 4 pi N_gb R_gb at the outer face of the
+    //   shell (reflecting while there are no gb particles).
+    // In series: K_12 = D (1/(phi_1 k_GB^2) + 1/g_b)^-1, K_23 = D (1/g_a + 1/G)^-1; the intra2 particles capture
+    // k_2 = D y. f_1, f_gb, w_1 and w_gb are used in step 4.
+    double K_12 = 0.0, K_23 = 0.0, f_1 = 0.5, f_gb = 0.5, w_1 = 0.0, w_gb = 0.0;
     if (a > 0.0)
     {
+        const double b = a * std::cbrt(phi_1);  // radius of intra1, a - delta (phi_2 limited to 0.999)
+        const double d = a - b;                 // thickness of intra2
+
         // intra1: sink strength of the particles (local density n_1 = N1 / phi_1)
         const double k1_squared = 4.0 * M_PI * (N1_old / phi_1) * R1_old;
-        // z = grain radius / diffusion length before capture in an intra1 particle
-        const double z = std::sqrt(k1_squared) * a;
-        // boundary sink strength without particles (limit z -> 0)
-        double k_gb_squared = 15.0 / (a * a);
+        // z = radius of intra1 / diffusion length before capture in an intra1 particle
+        const double z = std::sqrt(k1_squared) * b;
+        // interface sink strength without particles (limit z -> 0)
+        double k_gb_squared = 15.0 / (b * b);
         if (z > 1.0e-2)  // below this, the small-z limit is used (avoids round-off in 1 - F)
         {
-            // F = fraction of atoms reaching the boundary; coth(z) = 1 for z > 20 (avoids overflow)
+            // F = fraction of atoms reaching the interface; coth(z) = 1 for z > 20 (avoids overflow)
             const double F = 3.0 / z * (((z > 20.0) ? 1.0 : std::cosh(z) / std::sinh(z)) - 1.0 / z);
             if (F < 1.0)
-                // max: safety against round-off, k_GB^2 >= 15/a^2 analytically
+                // max: safety against round-off, k_GB^2 >= 15/b^2 analytically
                 k_gb_squared = std::max(k1_squared * F / (1.0 - F), k_gb_squared);
         }
+        const double g_1 = phi_1 * k_gb_squared;
+
         // intra2: inverse diffusion length before capture in an intra2 particle (local density n_2 = N2 / phi_2)
         const double kappa_2 = std::sqrt(4.0 * M_PI * (N2_old / phi_2) * R2_old);
-        const double theta   = kappa_2 * delta;
-        // effective diffusion length from each face to c_2; delta/2 in the limit of no particles
-        const double L = (theta > 1.0e-3) ? std::tanh(0.5 * theta) / kappa_2 : 0.5 * delta;
+        const double theta   = kappa_2 * d;
+        double       g_b = 0.0, g_a = 0.0;
         if (theta > 1.0e-3)
         {
-            k_2 *= std::sinh(theta) / theta;
-            f_face = std::tanh(0.5 * theta) / theta;
+            const double t    = kappa_2 * b * std::tanh(0.5 * theta);
+            const double g_ba = 3.0 / (a * a * a) * a * b * kappa_2 / std::sinh(theta);
+            const double g_b0 = 3.0 / (a * a * a) * b * (t + 1.0 - theta / std::sinh(theta));
+            const double g_a0 = 3.0 / (a * a * a) * a * (t + theta / std::tanh(theta) - 1.0);
+            const double P    = g_ba * (g_b0 + g_a0) + g_b0 * g_a0;
+            g_b               = P / g_a0;
+            g_a               = P / g_b0;
+            // shares of a uniform source in the shell leaving through the interface and the boundary, g_0 / (kappa^2
+            // phi_2); computed before k_2 is replaced
+            f_1  = g_b0 / (kappa_2 * kappa_2 * phi_2);
+            f_gb = g_a0 / (kappa_2 * kappa_2 * phi_2);
+            k_2  = D * P / g_ba;
         }
-        w_1  = (a * L / 3.0) / (1.0 / k_gb_squared + a * L / 3.0);
-        K_12 = D / (1.0 / k_gb_squared + a * L / 3.0);
-        K_23 = 3.0 * D / (a * L);
+        else  // no particles: limits for theta -> 0 (k_2 unchanged)
+        {
+            const double g_0 = 3.0 * b / (a * a * d);  // conductance of the shell without sinks
+            const double rho = b * (3.0 * b + d) / (a * (3.0 * b + 2.0 * d));
+            const double S   = 2.0 * (a * a + a * b + b * b);
+            g_b              = g_0 * (1.0 + rho);
+            g_a              = g_0 * (1.0 + 1.0 / rho);
+            f_1              = b * (3.0 * b + d) / S;
+            f_gb             = a * (3.0 * b + 2.0 * d) / S;
+        }
+        const double G = 4.0 * M_PI * Ngb_old * Rgb_old;
+        w_1            = g_1 / (g_1 + g_b);
+        w_gb           = G / (G + g_a);
+        K_12           = D * g_1 * g_b / (g_1 + g_b);
+        K_23           = D * g_a * G / (g_a + G);
     }
 
-    // CNT (Kashchiev)
-    // per site: nu = Z beta* exp(-dG*/kB T)
-    //           dG* = 16 pi gamma^3 Omega^2 / (3 dmu^2), spherical nucleus
-    //           dmu = kB T ln S, n* = max(n_min, 2 dG*/dmu),
-    //           r* = 2 gamma Omega / dmu,
-    //           beta* = 4 pi r* D c,
-    //           Z = [dG*/(3 pi kB T)]^(1/2) / n*;
-    // S of the zone after the production of the time step
+    // ---- 4. Sources inside intra2 -----------------------------------------------------------------------------------
+
+    // A uniform source in intra2 (production, re-solution of the intra2 particles), steady solution zero at both faces:
+    // a share f_1 leaves through the interface with intra1, f_gb through the boundary, 1 - f_1 - f_gb is captured by
+    // the intra2 particles. The share at the interface splits between intra1 (w_1) and c_2 (1 - w_1), the share at
+    // the boundary between the gb particles (w_gb) and c_2 (1 - w_gb), as the conductances in series.
+    // Shares (C_m1, C_m2, C_p2, C_gb) = (w_1 f_1, (1 - w_1) f_1 + (1 - w_gb) f_gb, 1 - f_1 - f_gb, w_gb f_gb) if intra2
+    // exchanges with its sinks (supersaturated), otherwise all to C_m2. They sum to one.
+    auto intra2_source = [&](bool active)
+    {
+        return (active && a > 0.0 && D > 0.0) ? std::array<double, 4>{w_1 * f_1,
+                                                                      (1.0 - w_1) * f_1 + (1.0 - w_gb) * f_gb,
+                                                                      1.0 - f_1 - f_gb,
+                                                                      w_gb * f_gb}
+                                              : std::array<double, 4>{0.0, 1.0, 0.0, 0.0};
+    };
+    const auto   s_P = intra2_source((C_m2_old + P_2) / phi_2 > C_eq);
+    const double q_1 = s_P[0] * P_2, q_2 = s_P[1] * P_2, q_p2 = s_P[2] * P_2, q_gb = s_P[3] * P_2;
+
+    // Local concentrations after the production of the time step
+    const double c_1 = std::max(C_m1_old + P_1 + q_1, 0.0) / phi_1;
+    const double c_2 = std::max(C_m2_old + q_2, 0.0) / phi_2;
+
+    // ---- 5. Nucleation ----------------------------------------------------------------------------------------------
+
+    // CNT (Kashchiev), per site: nu = Z beta* exp(-dG*/kB T)
+    //   dG* = 16 pi gamma^3 Omega^2 / (3 dmu^2) (spherical nucleus), dmu = kB T ln S, S = c / C_eq,
+    //   n* = max(n_min, 2 dG*/dmu), r* = 2 gamma Omega / dmu, beta* = 4 pi r* D c, Z = [dG*/(3 pi kB T)]^(1/2) / n*
     struct Nucleation
     {
         double dG = 0.0, n_crit = 2.0, nu = 0.0;
@@ -223,22 +270,10 @@ void Simulation::FiveMetalParticles()
             n.nu = Z * beta * std::exp(-n.dG / (kB * T));
         return n;
     };
-    // Shares of a uniform source in intra2 (production, re-solution) going to C_m1, C_m2 (c_2), C_p2
-    // and C_gb when intra2 exchanges with its sinks; otherwise all to C_m2
-    auto intra2_source = [&](bool active)
-    {
-        return (active && a > 0.0 && D > 0.0)
-                   ? std::array<double, 4>{w_1 * f_face, (1.0 - w_1) * f_face, 1.0 - 2.0 * f_face, f_face}
-                   : std::array<double, 4>{0.0, 1.0, 0.0, 0.0};
-    };
-    const auto   s_P = intra2_source((C_m2_old + P_2) / phi_2 > C_eq);
-    const double q_1 = s_P[0] * P_2, q_2 = s_P[1] * P_2, q_p2 = s_P[2] * P_2, q_gb = s_P[3] * P_2;
-    const double c_1 = std::max(C_m1_old + P_1 + q_1, 0.0) / phi_1;
-    const double c_2 = std::max(C_m2_old + q_2, 0.0) / phi_2;
 
-    // Nucleation: implicit dN/dt = nu (N_site - N), N never decreases; each nucleus takes n* atoms, limited by the
-    // atoms available: from the matrix of its zone for intra1 and intra2, from the metal already on the boundary for gb
-    // (supersaturation of intra2, the mass stays in the gb inventory)
+    // Implicit dN/dt = nu (N_site - N), N never decreases; each nucleus takes n* atoms (mass), limited by the atoms
+    // available: the dissolved metal of the zone. The gb nuclei form on the boundary from the dissolved metal of
+    // intra2 (its supersaturation), after the intra2 nuclei.
     auto nucleate = [&](const Nucleation& n, double sites, double N_old, double available, double& mass)
     {
         const double dN = std::max((N_old + sites * n.nu * dt) / (1.0 + n.nu * dt) - N_old, 0.0);
@@ -248,61 +283,50 @@ void Simulation::FiveMetalParticles()
     double       mass_1 = 0.0, mass_2 = 0.0, mass_gb = 0.0;
     const double N1  = nucleate(nucleation(c_1), sites_1, N1_old, C_m1_old + P_1 + q_1, mass_1);
     const double N2  = nucleate(nucleation(c_2), sites_2, N2_old, C_m2_old + q_2, mass_2);
-    const double Ngb = nucleate(nucleation(c_2), sites_gb, Ngb_old, C_gb_old, mass_gb);
+    const double Ngb = nucleate(nucleation(c_2), sites_gb, Ngb_old, C_m2_old + q_2 - mass_2, mass_gb);
 
-    // Growth J = k (c - C_eq), switched on in each zone if c > C_eq after production and nucleation; dissolution only
-    // by re-solution. Implicit 5x5 balance, X = (C_m1, C_m2, C_p1, C_p2, C_gb), P_1 + q_1 + q_2 + q_p2 + q_gb = P_1 +
-    // P_2:
-    //   dC_m1/dt = P_1 + q_1 - k_1 (c_1 - C_eq) - K_12 (c_1 - c_2) + k_res C_p1 + s_1 R_2
-    //   dC_m2/dt = q_2 - (k_2 + K_23) (c_2 - C_eq) + K_12 (c_1 - c_2) + s_2 R_2
-    //   dC_p1/dt = k_1 (c_1 - C_eq) - k_res C_p1
-    //   dC_p2/dt = q_p2 + k_2 (c_2 - C_eq) - k_res C_p2 + s_p2 R_2
-    //   dC_gb/dt = q_gb + K_23 (c_2 - C_eq) + s_gb R_2
-    // R_2 = k_res C_p2: re-solution of the intra2 particles, uniform in intra2, shares s of intra2_source.
-    // The re-solution from the grain boundary is neglected. 
-    const bool   supersaturated_2 = (C_m2_old + q_2 - mass_2) / phi_2 > C_eq;
+    // ---- 6. Growth, exchange, re-solution: implicit 5x5 balance -----------------------------------------------------
+
+    //   dC_m1/dt = P_1 + q_1 - g_1 (c_1 - C_eq) - K_12 (c_1 - c_2) + k_res C_p1 + s[0] R_2
+    //   dC_m2/dt = q_2 - (g_2 + g_gb) (c_2 - C_eq) + K_12 (c_1 - c_2)      + s[1] R_2
+    //   dC_p1/dt = g_1 (c_1 - C_eq) - k_res C_p1
+    //   dC_p2/dt = q_p2 + g_2 (c_2 - C_eq) - k_res C_p2                    + s[2] R_2
+    //   dC_gb/dt = q_gb + g_gb (c_2 - C_eq)                                + s[3] R_2
+    // with c_k = C_mk / phi_k. R_2 = k_res C_p2: the re-dissolved atoms of the intra2 particles are a uniform source
+    // in intra2, split as the production (step 4). The re-solution from the grain boundary is neglected.
+    // Growth (g_1, g_2) and the flux to the boundary (g_gb) are switched on only in a supersaturated zone after
+    // production and nucleation: no thermal dissolution.
+    const bool   supersaturated_2 = (C_m2_old + q_2 - mass_2 - mass_gb) / phi_2 > C_eq;
     const double g_1              = ((C_m1_old + P_1 + q_1 - mass_1) / phi_1 > C_eq) ? k_1 : 0.0;
     const double g_2              = supersaturated_2 ? k_2 : 0.0;
     const double g_gb             = supersaturated_2 ? K_23 : 0.0;
     const auto   s                = intra2_source(supersaturated_2);
 
+    // Backward Euler: A X = X_old + sources - nucleation mass. A is row-major: one row per equation above, columns
+    // (C_m1, C_m2, C_p1, C_p2, C_gb). Every column sums to one, so the total metal is conserved.
     const double a1 = dt / phi_1, a2 = dt / phi_2, r = k_res * dt;
-    double       A[25] = {1.0 + (g_1 + K_12) * a1,
-                          -K_12 * a2,
-                          -r,
-                          -r * s[0],
-                          0.0,
-                          -K_12 * a1,
-                          1.0 + (g_2 + g_gb + K_12) * a2,
-                          0.0,
-                          -r * s[1],
-                          0.0,
-                          -g_1 * a1,
-                          0.0,
-                          1.0 + r,
-                          0.0,
-                          0.0,
-                          0.0,
-                          -g_2 * a2,
-                          0.0,
-                          1.0 + r - r * s[2],
-                          0.0,
-                          0.0,
-                          -g_gb * a2,
-                          0.0,
-                          -r * s[3],
-                          1.0};
-    double       X[5]  = {C_m1_old + P_1 + q_1 - mass_1 + g_1 * C_eq * dt,
-                          C_m2_old + q_2 - mass_2 + (g_2 + g_gb) * C_eq * dt,
-                          C_p1_old + mass_1 - g_1 * C_eq * dt,
-                          C_p2_old + q_p2 + mass_2 - g_2 * C_eq * dt,
-                          C_gb_old + q_gb - g_gb * C_eq * dt};
+    // clang-format off
+    double A[25] = {
+        1.0 + (g_1 + K_12) * a1, -K_12 * a2,                     -r,      -r * s[0],          0.0,
+        -K_12 * a1,              1.0 + (g_2 + g_gb + K_12) * a2, 0.0,     -r * s[1],          0.0,
+        -g_1 * a1,               0.0,                            1.0 + r, 0.0,                0.0,
+        0.0,                     -g_2 * a2,                      0.0,     1.0 + r - r * s[2], 0.0,
+        0.0,                     -g_gb * a2,                     0.0,     -r * s[3],          1.0};
+    double X[5] = {
+        C_m1_old + P_1 + q_1 - mass_1 + g_1 * C_eq * dt,
+        C_m2_old + q_2 - mass_2 - mass_gb + (g_2 + g_gb) * C_eq * dt,
+        C_p1_old + mass_1 - g_1 * C_eq * dt,
+        C_p2_old + q_p2 + mass_2 - g_2 * C_eq * dt,
+        C_gb_old + q_gb + mass_gb - g_gb * C_eq * dt};
+    // clang-format on
     solver.Laplace(5, A, X);
 
     if (!std::all_of(X, X + 5, [](double x) { return std::isfinite(x); }))
         std::cerr << "ERROR FMP: non-finite concentration | T = " << T << " | dt = " << dt << " | P = " << production
                   << " | C_eq = " << C_eq << " | D = " << D << " | k_1 = " << g_1 << " | k_2 = " << g_2
                   << " | K_23 = " << g_gb << " | K_12 = " << K_12 << " | k_res = " << k_res << std::endl;
+
+    // ---- 7. Outputs -------------------------------------------------------------------------------------------------
 
     auto radius_out = [&](double atoms, double particles)
     { return (particles >= 1.0 && atoms > 0.0) ? radius(atoms, particles) : 0.0; };
