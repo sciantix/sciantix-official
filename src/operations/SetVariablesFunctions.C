@@ -431,7 +431,7 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                          "(/)",
                          Sciantix_variables[66],
                          Sciantix_variables[66],
-                         toOutputStoichiometryDeviation),
+                         toOutputStoichiometryDeviation || (toFMP && toOutputThermochimica)),  // [FMP, Nov. 2026]
         SciantixVariable("Equilibrium stoichiometry deviation", "(/)", 0.0, 0.0, toOutputStoichiometryDeviation),
 
         SciantixVariable("Fuel oxygen partial pressure",
@@ -446,7 +446,7 @@ std::vector<SciantixVariable> initializeSciantixVariable(double Sciantix_variabl
                          "(KJ/mol)",
                          Sciantix_variables[164],
                          Sciantix_variables[164],
-                         toOutputStoichiometryDeviation),
+                         toOutputStoichiometryDeviation || (toFMP && toOutputThermochimica)),  // [FMP, Nov. 2026]
         SciantixVariable("Fuel oxygen potential - Blackburn", "(KJ/mol)", 0.0, 0.0, toOutputThermochimica),
         SciantixVariable("Fuel oxygen potential - Kato", "(KJ/mol)", 0.0, 0.0, toOutputMOX),
         SciantixVariable("Fuel oxygen potential - CALPHAD", "(KJ/mol)", 0.0, 0.0, toOutputThermochimica),

@@ -90,6 +90,13 @@ System MetallicFP_in_UO2(const std::string&               element,
                          SciantixArray<SciantixVariable>& history_variable,
                          SciantixArray<InputVariable>&    scaling_factors);
 
+System Cs_in_UO2(SciantixArray<Matrix>&           matrices,  // [FMP, Nov. 2026]
+                 SciantixArray<FissionProducts>&  volatile_fp,
+                 SciantixArray<InputVariable>&    input_variable,
+                 SciantixArray<SciantixVariable>& sciantix_variable,
+                 SciantixArray<SciantixVariable>& history_variable,
+                 SciantixArray<InputVariable>&    scaling_factors);
+
 System Xe_in_MOX(SciantixArray<Matrix>&           matrices,
                  SciantixArray<FissionProducts>&  gas_fp,
                  SciantixArray<InputVariable>&    input_variable,

@@ -50,6 +50,11 @@ void Simulation::setSystem()
                                                            sciantix_variable,
                                                            history_variable,
                                                            scaling_factors));
+
+                // [FMP, Nov. 2026]: Cs for the oxygen balance at the grain boundary (Cs2MoO4 in OpenCalphad)
+                if ((int)input_variable["iThermochimica"].getValue() != 0)
+                    sciantix_system.push(Cs_in_UO2(
+                        matrices, volatile_fp, input_variable, sciantix_variable, history_variable, scaling_factors));
             }
             break;
 
@@ -72,6 +77,11 @@ void Simulation::setSystem()
                                                            sciantix_variable,
                                                            history_variable,
                                                            scaling_factors));
+
+                // [FMP, Nov. 2026]: Cs for the oxygen balance at the grain boundary (Cs2MoO4 in OpenCalphad)
+                if ((int)input_variable["iThermochimica"].getValue() != 0)
+                    sciantix_system.push(Cs_in_UO2(
+                        matrices, volatile_fp, input_variable, sciantix_variable, history_variable, scaling_factors));
             }
             break;
 
@@ -886,6 +896,30 @@ System MetallicFP_in_UO2(const std::string&               element,
     system_.setHenryConstant(0.0);
     system_.setProductionRate(1, history_variable, input_variable, sciantix_variable, scaling_factors);
     // [FMP, Nov. 2026]: metal diffusivity for the FMP growth, Turnbull et al. (1988) as for Xe (no Mo data)
+    system_.setFissionProductDiffusivity(1, sciantix_variable, history_variable, scaling_factors, matrices);
+    return system_;
+}
+
+// [FMP, Nov. 2026]: Cs in UO2 (LWR), only as a component of the OpenCalphad equilibrium at the grain boundary: no
+// diffusion, the whole production not released is available. Yield: 1.13 Cs atoms every 10 fissions at 97.7 GWd/tM
+// (Spino and Peerani 2008, Table 2), as in thermochemistry/excess_oxygen.py; Rb (0.21) is not in the database.
+System Cs_in_UO2(SciantixArray<Matrix>&           matrices,
+                 SciantixArray<FissionProducts>&  volatile_fp,
+                 SciantixArray<InputVariable>&    input_variable,
+                 SciantixArray<SciantixVariable>& sciantix_variable,
+                 SciantixArray<SciantixVariable>& history_variable,
+                 SciantixArray<InputVariable>&    scaling_factors)
+{
+    System system_;
+    system_.setName("Cs in UO2");
+    system_.setVolatileFP(volatile_fp["Cs"]);
+    system_.setMatrix(matrices["UO2"]);
+    system_.setRestructuredMatrix(0);
+    system_.setYield(0.113 * scaling_factors["Cs production"].getValue());
+    system_.setRadiusInLattice(0.21e-9);
+    system_.setVolumeInLattice(matrices["UO2"].getSchottkyVolume());
+    system_.setHenryConstant(0.0);
+    system_.setProductionRate(1, history_variable, input_variable, sciantix_variable, scaling_factors);
     system_.setFissionProductDiffusivity(1, sciantix_variable, history_variable, scaling_factors, matrices);
     return system_;
 }

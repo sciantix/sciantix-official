@@ -184,24 +184,45 @@ void Simulation::SetPhaseDiagram()
 
     const bool fmp_active = (int)input_variable["iFMP"].getValue() == 1;  // [FMP, Nov. 2026]
 
-    // [FMP, Nov. 2026]: FMP oxygen balance (UO2, Kleykamp, standalone). The excess oxygen E = x M + O_ox (M heavy metal,
-    // O_ox oxygen in the Mo oxides of the particles) is shared between the fuel and the Mo of the particles, Mo_p. If E
-    // < 2 Mo_p the Mo/MoO2 equilibrium buffers the fuel: OC is solved with the metal of all the particles and the oxygen
-    // E, and x follows from its oxygen potential (Blackburn). Otherwise all the Mo is MoO2 and the fuel takes the rest.
-    double heavy_metal = 0.0, excess_oxygen = 0.0, mo_particles = 0.0;
+    // [FMP, Nov. 2026]: FMP oxygen balance (UO2, standalone, iStoichiometryDeviation = 0: no correlation for x, which
+    // is the result of the balance). Excess oxygen E (at/m3) of a closed fuel + fission products system, method of
+    // Holleck and Kleykamp as computed by J. Spino, P. Peerani, J. Nucl. Mater. 375 (2008) 8-25, Section 4, Tables 2-3
+    // (LWR UO2, 97.7 GWd/tM). Every fission frees the 2 O of the fissioned heavy atom; per 10 fissions (Table 2, % of
+    // the initial heavy-metal atoms at ~10% FIMA, valences of Kleykamp) the oxide-forming fission products bind
+    //   Zr     2.200 atoms x 2 O (ZrO2)                             = 4.400
+    //   Y + RE 4.880 atoms x 2 O (dissolved in the fuel, valence 4) = 9.760
+    //   Sr     0.440 atoms x 1.12 O (12% SrO2, 88% SrO)             = 0.493
+    //   Ba     1.010 atoms x 1 O (BaO)                              = 1.010
+    //   total 15.66 O (Table 3), so E = 2 - 1.566 = 0.434 O per fission,
+    // with fissions = FIMA / 100 (U + Pu), as in Burnup.C. Mo and Cs are left to OpenCalphad (MoO2, Cs2MoO4); the
+    // oxygen taken by the cladding, the oxides of Sn, Rb, Sb, Cd, Tc and thermodiffusion are not included.
+    // E is shared between the fuel and all the Mo produced, Mo_tot: dissolved, in the particles or already oxidised,
+    // all at the oxygen potential of the fuel. With Cs (Cs_in_UO2), Cs2MoO4 takes 4 O per Mo: the oxides can bind up to
+    // O_max = 2 Mo_tot + min(Cs, 2 Mo_tot). If E < O_max the Mo/MoO2 equilibrium buffers the fuel: OC is solved with
+    // the metals produced and the oxygen E, and x follows from its oxygen potential (Blackburn). Otherwise all the Mo
+    // is oxidised and the fuel takes the rest. FiveMetalParticles removes the oxidised Mo from the metal.
+    double heavy_metal = 0.0, excess_oxygen = 0.0, mo_total = 0.0, oxide_oxygen_max = 0.0;
 #if !defined(COUPLING_TU)
-    if (fmp_active && (int)input_variable["iStoichiometryDeviation"].getValue() == 7 &&
+    if (fmp_active && (int)input_variable["iStoichiometryDeviation"].getValue() == 0 &&
         sciantix_variable["q"].getFinalValue() <= 0.0)
     {
+        constexpr double oxygen_bound_per_fission =
+            (2.200 * 2.0 + 4.880 * 2.0 + 0.440 * (0.12 * 2.0 + 0.88 * 1.0) + 1.010 * 1.0) / 10.0;  // 1.566
+        constexpr double excess_oxygen_per_fission = 2.0 - oxygen_bound_per_fission;               // 0.434
+
         heavy_metal =
             (sciantix_variable["U content"].getFinalValue() + sciantix_variable["Pu content"].getFinalValue()) *
             avogadro_number;
-        excess_oxygen = std::max(sciantix_variable["Stoichiometry deviation"].getFinalValue(), 0.0) * heavy_metal +
-                        sciantix_variable["FMP oxygen in Mo oxides"].getInitialValue();
-        mo_particles = OCUtilsCoupling::fmpInventoryInParticles("Mo", sciantix_variable, sciantix_system);
+        const double fissions     = sciantix_variable["FIMA"].getFinalValue() / 100.0 *
+                                    (sciantix_variable["U"].getFinalValue() + sciantix_variable["Pu"].getFinalValue());
+        excess_oxygen             = excess_oxygen_per_fission * fissions;
+        mo_total                  = sciantix_variable["Mo produced"].getFinalValue();
+        const double cs_available = std::max(
+            sciantix_variable["Cs produced"].getFinalValue() - sciantix_variable["Cs released"].getInitialValue(), 0.0);
+        oxide_oxygen_max = 2.0 * mo_total + std::min(cs_available, 2.0 * mo_total);
     }
 #endif
-    const bool closed_oxygen_gb = mo_particles > 0.0 && excess_oxygen > 0.0 && excess_oxygen < 2.0 * mo_particles;
+    const bool closed_oxygen_gb = mo_total > 0.0 && excess_oxygen > 0.0 && excess_oxygen < oxide_oxygen_max;
 
     for (const PhaseDiagramLocation location_case : {PhaseDiagramLocation::Matrix, PhaseDiagramLocation::GrainBoundary})
     {
@@ -379,9 +400,9 @@ void Simulation::SetPhaseDiagram()
                 // [FMP, Nov. 2026]: FMP oxygen balance, new stoichiometry of the fuel
                 if (at_grain_boundary && heavy_metal > 0.0 &&
                     ((closed_oxygen && solved && output_data.components.count("O")) ||
-                     (!closed_oxygen && excess_oxygen >= 2.0 * mo_particles)))
+                     (!closed_oxygen && excess_oxygen >= oxide_oxygen_max)))
                 {
-                    double x = (excess_oxygen - 2.0 * mo_particles) / heavy_metal;  // all the Mo in MoO2
+                    double x = (excess_oxygen - oxide_oxygen_max) / heavy_metal;  // all the Mo oxidised
                     if (closed_oxygen)  // Mo/MoO2 buffer: oxygen potential from OC (O2 at 1 bar), Blackburn (1 atm)
                     {
                         const double p_atm = std::exp(2.0 * output_data.components.at("O").chemical_potential_over_rt) *
