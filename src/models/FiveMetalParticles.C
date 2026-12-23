@@ -23,7 +23,26 @@
  * // [FMP, Nov. 2026]
  *
  * Five metal particles (FMP): nucleation (CNT), growth and irradiation-induced re-solution of the Mo-Tc-Ru-Rh-Pd
- * precipitates in three zones.
+ * precipitates in three zones of the grain:
+ *   intra1  grain interior, volume fraction phi_1
+ *   intra2  near-boundary shell of thickness delta, volume fraction phi_2
+ *   gb      the grain boundary: a perfect sink at C_eq, no volume
+ *
+ * State, per unit volume of fuel (c = C / phi is the local concentration in a zone):
+ *   C_m1, C_m2   dissolved metal in intra1, intra2      ("FMP in matrix" = C_m1 + C_m2)
+ *   C_p1, C_p2   metal in the particles of intra1, intra2
+ *   C_gb         metal on the grain boundary (shared among the gb particles)
+ *   N1, N2, Ngb  particle concentrations
+ *
+ * Time step:
+ *   1. inputs: production, diffusivity, re-solution rate, state at the beginning of the step without the oxidised Mo
+ *   2. zones, equilibrium concentration, nucleation sites
+ *   3. sink strengths of the particles (Ham) and exchange intra1 -> intra2 -> gb
+ *   4. split of the metal produced in intra2 between the two faces and the intra2 particles
+ *   5. nucleation (CNT) with the supersaturation after the production
+ *   6. growth, exchange and re-solution: implicit 5x5 balance, which conserves the metal
+ *   7. outputs
+ * Equations and derivations: validation/metallicinclusions/README.md ("How the code works"), derive_transport.py.
  */
 void Simulation::FiveMetalParticles()
 {
@@ -46,7 +65,10 @@ void Simulation::FiveMetalParticles()
     const double n_min  = 2.0;          // minimum nucleus, metallic dimers (at) (Hong et al. 2012)
     const double lambda = 15e-9;        // spacing of the nucleation sites (m) (V. Bellani MSc thesis)
 
-    // Production, Mo share and metal diffusivity (Mo system: Turnbull et al. 1988)
+    // ---- 1. Inputs --------------------------------------------------------------------------------------------------
+
+    // Production of the time step (sum of the five "X produced"), five metals and Mo produced at the beginning of the
+    // step, metal diffusivity (Mo system: Turnbull et al. 1988, set in SetSystem.C)
     double production = 0.0, produced_total = 0.0, produced_mo = 0.0, D = 0.0;  // (at/m3), (m2/s)
     for (auto& system : sciantix_system)
     {
@@ -54,20 +76,13 @@ void Simulation::FiveMetalParticles()
             continue;
         const std::string produced = system.getFissionProductName() + " produced";
         production += sciantix_variable[produced].getIncrement();
-        produced_total += sciantix_variable[produced].getFinalValue();
+        produced_total += sciantix_variable[produced].getInitialValue();
         if (system.getFissionProductName() == "Mo")
         {
-            produced_mo = sciantix_variable[produced].getFinalValue();
+            produced_mo = sciantix_variable[produced].getInitialValue();
             D           = system.getFissionProductDiffusivity();
         }
     }
-    const double mo_fraction = (produced_total > 0.0) ? produced_mo / produced_total : 0.0;
-
-    // Mo oxidised according to OC at the previous time step (JOGFormation)
-    double mo_oxide_fraction = 0.0;
-    if ((int)input_variable["iThermochimica"].getValue() != 0)
-        mo_oxide_fraction = std::clamp(sciantix_variable["Mo in oxide fraction"].getInitialValue(), 0.0, 1.0);
-    const double metallic_fraction = std::max(1.0 - mo_fraction * mo_oxide_fraction, 0.0);
 
     // Irradiation-induced re-solution of the intra1 and intra2 particles: FMP shrinkage of Sakib et al.
     // (R 0.91 -> 0.80 between 0.30 and 1.75 dpa, n ~ R^3, about 1 dpa/day),
@@ -75,27 +90,39 @@ void Simulation::FiveMetalParticles()
     const double k_res = 3.085078e-6 * (history_variable["Fission rate"].getFinalValue() / 1.48e19);  // (1/s)
 
     // State at the beginning of the time step
-    const double C_m2_old = sciantix_variable["FMP in near-boundary zone matrix"].getInitialValue();
-    const double C_m1_old = sciantix_variable["FMP in matrix"].getInitialValue() - C_m2_old;
-    const double C_p1_old = sciantix_variable["FMP in intragranular particles"].getInitialValue();
-    const double C_p2_old = sciantix_variable["FMP in near-boundary particles"].getInitialValue();
-    const double C_gb_old = sciantix_variable["FMP at grain boundary"].getInitialValue();
-    const double N1_old   = std::max(sciantix_variable["Intragranular FMP concentration"].getInitialValue(), 0.0);
-    const double N2_old   = std::max(sciantix_variable["Near-boundary FMP concentration"].getInitialValue(), 0.0);
-    const double Ngb_old  = std::max(sciantix_variable["Intergranular FMP concentration"].getInitialValue(), 0.0);
+    double C_m2_old = sciantix_variable["FMP in near-boundary zone matrix"].getInitialValue();
+    double C_m1_old = sciantix_variable["FMP in matrix"].getInitialValue() - C_m2_old;
+    double C_p1_old = sciantix_variable["FMP in intragranular particles"].getInitialValue();
+    double C_p2_old = sciantix_variable["FMP in near-boundary particles"].getInitialValue();
+    double C_gb_old = sciantix_variable["FMP at grain boundary"].getInitialValue();
 
-    // Zone volume fractions:
+    // Mo oxidised according to OC at the previous time step (JOGFormation, share f_ox of all the Mo produced): MoO2 is
+    // not metal and leaves the inventory, which becomes produced - f_ox Mo produced. The same share is taken from every
+    // compartment (dissolved metal and particles are at the same oxygen potential); it returns if f_ox decreases.
+    const double inventory = C_m1_old + C_m2_old + C_p1_old + C_p2_old + C_gb_old;
+    if ((int)input_variable["iThermochimica"].getValue() != 0 && inventory > 0.0)
+    {
+        const double f_ox  = std::clamp(sciantix_variable["Mo in oxide fraction"].getInitialValue(), 0.0, 1.0);
+        const double scale = std::max(produced_total - f_ox * produced_mo, 0.0) / inventory;
+        for (double* C : {&C_m1_old, &C_m2_old, &C_p1_old, &C_p2_old, &C_gb_old})
+            *C *= scale;
+    }
+    const double N1_old  = std::max(sciantix_variable["Intragranular FMP concentration"].getInitialValue(), 0.0);
+    const double N2_old  = std::max(sciantix_variable["Near-boundary FMP concentration"].getInitialValue(), 0.0);
+    const double Ngb_old = std::max(sciantix_variable["Intergranular FMP concentration"].getInitialValue(), 0.0);
+
+    // ---- 2. Zones, equilibrium concentration, nucleation sites ------------------------------------------------------
+
     // intra2 is the shell of thickness delta inside each spherical grain of radius a,
-    // phi_2 limited to 0.999 for grains smaller than the layer
+    // phi_2 limited to 0.999 for grains smaller than the layer; uniform production phi_k P in zone k
     const double a     = sciantix_variable["Grain radius"].getFinalValue();
     const double phi_2 = (a > delta) ? std::min(1.0 - std::pow(1.0 - delta / a, 3.0), 0.999) : 0.999;
     const double phi_1 = 1.0 - phi_2;
-    // uniform production
-    const double P_1 = phi_1 * production;  // (at/m3)
-    const double P_2 = phi_2 * production;  // (at/m3)
+    const double P_1   = phi_1 * production;  // (at/m3)
+    const double P_2   = phi_2 * production;  // (at/m3)
 
-    // Equilibrium concentration C_eq = x_eq N_U exp[-(H/kB)(1/T - 1/T_ref)]
-    // Mo solubility 0.006 at.% at 1900 degC (Kleykamp), 4/a_UO2^3 cation sites (a_UO2 = 547.5 pm),
+    // Equilibrium concentration C_eq = x_eq N_sites exp[-(H/kB)(1/T - 1/T_ref)]
+    // Mo solubility 0.006 at.% at 1900 degC (Kleykamp), N_sites = 4/a_UO2^3 cation sites (a_UO2 = 547.5 pm),
     // H = 1.14 eV (DFT solution energy of Mo in UO2)
     const double C_eq_ref = 6.0e-5 * (4.0 / std::pow(547.5e-12, 3.0));  // (at/m3)
     const double C_eq =
@@ -110,19 +137,18 @@ void Simulation::FiveMetalParticles()
     const double sites_2    = phi_2 * sites_disl;
     const double sites_gb   = (a > 0.0) ? 3.0 / (2.0 * a) / (lambda * lambda) : 0.0;
 
-    // Particle radius from the metallic part of the inventory
-    auto radius = [&](double atoms, double particles)
-    {
-        return std::pow(3.0 * (std::max(atoms, 0.0) * metallic_fraction) * V_eff /
-                            (4.0 * M_PI * std::max(particles, 1e-30)),
-                        1.0 / 3.0);
-    };
-    const double R1_old = radius(C_p1_old, N1_old);
-    const double R2_old = radius(C_p2_old, N2_old);
+    // ---- 3. Sink strengths and exchange between the zones (state at the beginning of the step) ----------------------
 
-    // Diffusion-limited growth k = 4 pi D N R (Ham), state at the beginning of the time step
+    // Particle radius
+    auto radius = [&](double atoms, double particles)
+    { return std::pow(3.0 * std::max(atoms, 0.0) * V_eff / (4.0 * M_PI * std::max(particles, 1e-30)), 1.0 / 3.0); };
+    const double R1_old  = radius(C_p1_old, N1_old);
+    const double R2_old  = radius(C_p2_old, N2_old);
+    const double Rgb_old = (Ngb_old >= 1.0) ? radius(C_gb_old, Ngb_old) : 0.0;
+
+    // Diffusion-limited growth k = 4 pi D N R (Ham): the particles of a zone capture k (c - C_eq)
     const double k_1 = 4.0 * M_PI * D * N1_old * R1_old;  // (1/s)
-    double       k_2 = 4.0 * M_PI * D * N2_old * R2_old;  // (1/s)
+    double       k_2 = 4.0 * M_PI * D * N2_old * R2_old;  // (1/s), corrected below for the shell
 
     // Transport intra1 -> intra2 -> grain boundary 
     // (derivation and check in validation/metallicinclusions/derive_transport.py).
